@@ -1,0 +1,28 @@
+# ความลับ
+.env
+.env.*
+!.env.example
+.secrets/
+*storage-state*.json
+*api_key*.conf
+id_ed25519*
+evidence_6?
+
+# ชุดวัดผลลับ (commit ได้เฉพาะ manifest.csv ใน hw/results/quality/)
+hidden_eval/
+
+# weights และ dataset (อยู่ใน Release hw-final)
+*.pt
+*.safetensors
+*.tar.gz
+weights/
+datasets/
+
+# build และ log ที่สร้างตอนรัน
+node_modules/
+.next/
+__pycache__/
+.venv/
+playwright-report/
+hw/app/logs/*
+!hw/app/logs/.gitkeep
