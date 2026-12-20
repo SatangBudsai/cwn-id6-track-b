@@ -270,3 +270,191 @@
 </details>
 
 ผล: [plan/REPORT.md](plan/REPORT.md) · [app/TEST.md](app/TEST.md)
+
+## ระยะ D และงานเตรียมระยะ C · ให้ทีม AI ทดสอบ แก้บั๊ก และเตรียมสคริปต์ GPU
+
+**พรอมต์จริงของผู้สอบ** (พิมพ์ในแชตกับ Claude Code ผู้ประสานงาน · คัดลอกตามที่พิมพ์):
+
+> ทำให้เลยได้ไหมที่ทำได้ฉันจะกลับมาดูอีกที
+> ทำให้เสร็จทั้งหมดทุกข้อทดสอบต่างๆให้เรียบร้อยและต้องการให้ออกแบบรายงานให้ดีดูง่าย และทำตามการบ้านทั้งหมดและถ้ามีการใช้ robot flow ให้จัดการ setting ให้หมดเลย
+> และถ้าอันไหนต้องการ key ทำให้เลย
+> โอเครถ้าโคาต้ามาแล้วทำต่อจนเสร็จ
+
+Claude Code (ผู้ประสานงาน) แปลงคำสั่งเป็นงานของทีมด้านล่าง ส่งผ่านสกิล `agent-team` · ทุกงานรันด้วยบัญชี `yolo1` (Claude Code) เพราะไม่มีบัญชี Codex · รุ่นและผลอยู่ใน `ledger.jsonl` ของแต่ละ run
+
+### ระยะ D (D1–D5) (run `cwn6b-qa`)
+
+<details><summary>D12 · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · เอกสาร /workspace/plans/cwn6b/repo/hw/docs/
+กติการ่วม:
+- โหมดจำลองเท่านั้น เปิดเว็บด้วย cd /workspace/plans/cwn6b/repo/hw/app && cp -n .env.example .env && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 docker compose up -d --build แล้วใช้ http://127.0.0.1:3472 ถ้าเปิดอยู่แล้วใช้ต่อได้ ห้ามแตะ container อื่น
+- ห้ามเปิดอ่าน hw/docs/BUGS-SECRET.md และห้ามอ่านบรรทัดที่เกี่ยวกับ BUG_MODE ในซอร์ส (ระยะ D5 ต้องล่าบั๊กโดยไม่เห็นเฉลย)
+- ห้าม git commit/push ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน ห้ามแก้โค้ดใน hw/app ถ้าพบบั๊กของเว็บให้บันทึก
+- เขียนเอกสารเป็นภาษาไทยอ่านง่าย รายงานเฉพาะสิ่งที่รันจริง ข้อที่ไม่ผ่านต้องเขียนว่าไม่ผ่าน
+- คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว ไม่ใช่สถานะรอผล
+งาน D1 และ D2:
+1) hw/test/CHARTERS.md: Test Charter อย่างน้อย 5 ใบ (ภารกิจ · ขอบเขต · ความเสี่ยง · เวลา · ข้อมูลที่ใช้)
+2) สำรวจเว็บจริงด้วย playwright-cli (npm i -g @playwright/cli ถ้ายังไม่มี ใช้ chromium ใน /ms-playwright) ทุก Charter แล้วเขียน hw/test/EXPLORATION.md โดยแต่ละข้อเขียน "ผลที่คาด" ก่อน "ผลที่พบ" รวมจอ 390 px และ /results 300 แถว
+3) hw/test/TEST-PLAN.md: 40-55 Test Case รหัส TC-... มี Test Case ขั้นต่ำของโจทย์ข้อนี้หัวข้อ 9 ครบ (18 ข้อ) โดยใช้รหัสเดิม · รวม TC-SSE-1 · ค่าขอบของ G1-G12 · ทุก FR และ BR ใน REQUIREMENTS.md มี Test Case อย่างน้อย 1 ข้อ พร้อมตาราง Traceability FR/BR → TC · แต่ละข้อมี ขั้นตอน ข้อมูลทดสอบ ผลที่คาดหวังที่ตรวจได้ · Exit Criteria เป็นตัวเลขอย่างน้อย 3 ข้อ · ระบุผู้เขียนว่า yolo1 (Claude)
+ตรวจด้วยสคริปต์ว่าทุก FR/BR ถูกอ้างถึงและรหัสไม่ซ้ำ
+```
+
+</details>
+
+<details><summary>D3 · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · เอกสาร /workspace/plans/cwn6b/repo/hw/docs/
+กติการ่วม:
+- โหมดจำลองเท่านั้น เปิดเว็บด้วย cd /workspace/plans/cwn6b/repo/hw/app && cp -n .env.example .env && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 docker compose up -d --build แล้วใช้ http://127.0.0.1:3472 ถ้าเปิดอยู่แล้วใช้ต่อได้ ห้ามแตะ container อื่น
+- ห้ามเปิดอ่าน hw/docs/BUGS-SECRET.md และห้ามอ่านบรรทัดที่เกี่ยวกับ BUG_MODE ในซอร์ส (ระยะ D5 ต้องล่าบั๊กโดยไม่เห็นเฉลย)
+- ห้าม git commit/push ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน ห้ามแก้โค้ดใน hw/app ถ้าพบบั๊กของเว็บให้บันทึก
+- เขียนเอกสารเป็นภาษาไทยอ่านง่าย รายงานเฉพาะสิ่งที่รันจริง ข้อที่ไม่ผ่านต้องเขียนว่าไม่ผ่าน
+- คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว ไม่ใช่สถานะรอผล
+งาน D3: คุณเป็นผู้ตรวจอิสระ ไม่ใช่ผู้เขียน ตรวจ hw/test/TEST-PLAN.md เทียบโจทย์ DESIGN และ REQUIREMENTS หาช่องว่าง ค่าที่คาดผิด ขั้นตอนที่ตรวจผลไม่ได้ และค่าขอบที่ขาด เขียน hw/test/PLAN-REVIEW.md เป็นตาราง รหัส · ความรุนแรง (สูง/กลาง/ต่ำ) · ปัญหา · หลักฐานอ้างอิง · ข้อเสนอ · ช่อง "ผลการแก้" เว้นไว้ให้ผู้แก้เติม
+บรรทัดแรก ๆ ต้องระบุตามจริง: ผู้เขียน yolo1 (Claude Code) · ผู้ตรวจ yolo1 (Claude Code) คนละบทสนทนา · ไม่ใช่การตรวจข้ามค่าย เพราะไม่มีบัญชี Codex · ห้ามแก้ TEST-PLAN.md เอง
+```
+
+</details>
+
+<details><summary>D4 · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · เอกสาร /workspace/plans/cwn6b/repo/hw/docs/
+กติการ่วม:
+- โหมดจำลองเท่านั้น เปิดเว็บด้วย cd /workspace/plans/cwn6b/repo/hw/app && cp -n .env.example .env && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 docker compose up -d --build แล้วใช้ http://127.0.0.1:3472 ถ้าเปิดอยู่แล้วใช้ต่อได้ ห้ามแตะ container อื่น
+- ห้ามเปิดอ่าน hw/docs/BUGS-SECRET.md และห้ามอ่านบรรทัดที่เกี่ยวกับ BUG_MODE ในซอร์ส (ระยะ D5 ต้องล่าบั๊กโดยไม่เห็นเฉลย)
+- ห้าม git commit/push ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน ห้ามแก้โค้ดใน hw/app ถ้าพบบั๊กของเว็บให้บันทึก
+- เขียนเอกสารเป็นภาษาไทยอ่านง่าย รายงานเฉพาะสิ่งที่รันจริง ข้อที่ไม่ผ่านต้องเขียนว่าไม่ผ่าน
+- คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว ไม่ใช่สถานะรอผล
+งาน D3 (แก้) และ D4:
+1) แก้ TEST-PLAN.md ตามข้อรุนแรงสูงทุกข้อและข้อกลางที่สมเหตุผล แล้วเติมช่อง "ผลการแก้" ใน PLAN-REVIEW.md ทุกข้อ
+2) hw/test/e2e/: โปรเจกต์ Playwright (TypeScript · package-lock.json) ชื่อ test ขึ้นต้นด้วยรหัส TC ตรงกับแผนทุกข้อ รันผ่านเบราว์เซอร์จริง ไม่ใช่เรียก API อย่างเดียว อ่าน BASE จาก env · reset ข้อมูลก่อนแต่ละข้อ · worker เดียว
+3) อัดวิดีโอแต่ละข้อแล้วแปลงเป็น GIF ด้วย ffmpeg-static (npm) ที่ hw/evidence/gif/<รหัส TC>.gif: 10 fps กว้าง 960 px ไม่เกิน 3 MB ยาวไม่เกิน 20 วินาที (ตัดหรือเร่งเฉพาะส่วนรอได้) รวมทุกไฟล์ต้องไม่เกิน 60 MB ภาพต้องเห็นผลที่ใช้ตัดสินของข้อนั้นจริง ไม่ใช่หน้าว่าง ให้เปิดดูเฟรมตัวอย่างอย่างน้อย 6 ไฟล์
+4) รันครบทุกข้อ แล้วเขียน hw/test/TEST-REPORT.md: สรุปจำนวน · ตารางผลรายข้อพร้อมลิงก์ GIF · ข้อที่ไม่ผ่านจัดเป็น เว็บผิด / แผนผิด / สคริปต์ผิด พร้อมหลักฐาน · เทียบ Exit Criteria · ข้อที่เคยไม่ผ่านแล้วแก้สคริปต์ต้องบันทึกประวัติ
+5) ตรวจด้วยสคริปต์ว่าจำนวน TC ในแผน รายงาน test และ GIF ตรงกันครบ · ใส่ .gitignore กัน node_modules test-results วิดีโอดิบ
+```
+
+</details>
+
+<details><summary>D5 · sonnet · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · เอกสาร /workspace/plans/cwn6b/repo/hw/docs/
+กติการ่วม:
+- โหมดจำลองเท่านั้น เปิดเว็บด้วย cd /workspace/plans/cwn6b/repo/hw/app && cp -n .env.example .env && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 docker compose up -d --build แล้วใช้ http://127.0.0.1:3472 ถ้าเปิดอยู่แล้วใช้ต่อได้ ห้ามแตะ container อื่น
+- ห้ามเปิดอ่าน hw/docs/BUGS-SECRET.md และห้ามอ่านบรรทัดที่เกี่ยวกับ BUG_MODE ในซอร์ส (ระยะ D5 ต้องล่าบั๊กโดยไม่เห็นเฉลย)
+- ห้าม git commit/push ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน ห้ามแก้โค้ดใน hw/app ถ้าพบบั๊กของเว็บให้บันทึก
+- เขียนเอกสารเป็นภาษาไทยอ่านง่าย รายงานเฉพาะสิ่งที่รันจริง ข้อที่ไม่ผ่านต้องเขียนว่าไม่ผ่าน
+- คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว ไม่ใช่สถานะรอผล
+งาน D5 ล่าบั๊ก: คุณไม่รู้ว่าบั๊กคืออะไร ห้ามเปิด BUGS-SECRET.md ห้ามอ่านซอร์สเพื่อหาบั๊ก
+1) เปิดเว็บใหม่ด้วย BUG_MODE=1 ใน project เดิม (BUG_MODE=1 COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 docker compose up -d web)
+2) รันชุดทดสอบ hw/test/e2e ทั้งชุด โดยไม่เขียนทับ GIF เดิมใน hw/evidence/gif เก็บผลดิบ (JSON reporter) ภาพหน้าจอของข้อที่ไม่ผ่าน และล็อกไว้ใน hw/test/evidence/bughunt/
+3) เขียน hw/test/BUG-HUNT.md: จับได้กี่ข้อจาก 3 · แต่ละบั๊ก: พฤติกรรมที่ผิด กติกาที่เกี่ยว รหัส TC ที่จับได้ ค่าที่คาดกับค่าที่พบ · ตัวเลขต้องตรงกับผลรัน · ถ้าคิดว่าจับไม่ครบ ให้เขียนสาเหตุและ Test Case ที่ควรเพิ่ม
+4) เปิดกลับเป็น BUG_MODE=0 ตรวจว่า TC ที่จับบั๊กกลับมาผ่าน แล้ว docker compose -p cwn6b-qa down -v
+```
+
+</details>
+
+### แก้บั๊ก · ทดสอบซ้ำ · สคริปต์ GPU · ตัวสร้างรายงาน (run `cwn6b-fix2`)
+
+<details><summary>FIX2 · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md
+กติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+งานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ
+งานแก้บั๊ก (ไฟล์ใน hw/app/nginx hw/app/docker-compose.yml hw/app/ai/train hw/app/ai/serve hw/app/ai/eval และ hw/app/TEST.md):
+1) NGINX โหมดจำลองต้องตอบ 401 เมื่อ Authorization ไม่มีหรือ key ไม่ตรงกับค่าจริงตาม DESIGN (ตอนนี้รับ key อะไรก็ได้) โดย key มาจาก AI_API_KEY มีค่าเริ่มต้นของโหมดจำลอง ต้องยังเปิดเว็บได้ด้วย cp .env.example .env && docker compose up -d --build อย่างเดียว ห้ามใส่ key จริงในไฟล์ที่ commit · ทดสอบ 3 กรณี ไม่มี/ผิด/ถูก
+2) ตรวจว่าไฟล์ asset ของ Release อยู่ใน <hw>/results/train/weights/ และ sha256 ใน model-card.json ตรงกับไฟล์จริง รัน train smoke ซ้ำให้ check_outputs ผ่านครบ · ตรวจความเข้ากันของ vllm กับ transformers รุ่น 5 ตามข้อควรระวังในโจทย์กลาง (แยก venv ของ vllm ออกจาก venv ของการเทรนถ้าจำเป็น)
+2.1) TC-R4-5 แก้เว็บ: category จาก AI ต้องตัดช่องว่างหัวท้ายและแปลงเป็นตัวพิมพ์ใหญ่ก่อนตัดสิน ตาม PROBLEM หัวข้อ 4 แก้ที่ hw/app/web/lib และ unit test ที่ขัดกับโจทย์ (rules.test.ts แถวบรรทัด 136) พร้อมอธิบายใน TEST.md
+3) ทดสอบใน git clone ชั่วคราวตามโครง hw/app จริง (COMPOSE_PROJECT_NAME=cwn6b-fix2 พอร์ตไม่ชน) รัน test/smoke.mjs V1-V17 ครบ แล้ว down -v และลบของชั่วคราว · บันทึกใน TEST.md
+```
+
+</details>
+
+<details><summary>RETEST · sonnet · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md
+กติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+งานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ
+งานทดสอบซ้ำหลังแก้บั๊ก TC-R4-5 (หมวดตัวพิมพ์เล็กต้องถูกแปลงเป็นตัวพิมพ์ใหญ่และตัดช่องว่างก่อนตัดสิน ตาม PROBLEM หัวข้อ 4): เปิดเว็บจากโค้ดที่แก้แล้วด้วย cd /workspace/plans/cwn6b/repo/hw/app && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 BUG_MODE=0 docker compose up -d --build
+1) รันชุด hw/test/e2e ทั้งชุด 1 รอบ (regression) ไม่เขียนทับ GIF เดิมของข้อที่ผลไม่เปลี่ยน · ทำ GIF ใหม่เฉพาะข้อที่ผลเปลี่ยน ให้เพดานเดิม
+2) อัปเดต hw/test/TEST-REPORT.md ตามผลจริง: สรุปจำนวน ตารางรายข้อ Exit Criteria และประวัติบั๊กที่พบแล้วแก้ (ก่อนแก้/หลังแก้ พร้อมหลักฐาน) · TC-TRN-1 ยังไม่ผ่านได้เพราะรอผลระยะ M/C ให้เขียนตามจริง ห้ามแก้ค่าที่คาดเพื่อให้ผ่าน
+3) ปรับหน้าแรกของ TEST-REPORT.md ให้อ่านจบใน 1 นาที: ข้อสรุป ตารางตัวเลขหลัก และลิงก์ไปรายละเอียด · รันสคริปต์ตรวจนับ TC = GIF = รายงาน · เปิดเว็บทิ้งไว้ให้งานถัดไป
+```
+
+</details>
+
+<details><summary>GPURUN · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md
+กติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+งานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ
+งานสคริปต์รัน GPU ครบวงจร สร้าง hw/app/ai/run/ เท่านั้น (ถ้าต้องแก้ไฟล์อื่นใน hw/app/ai หรือ hw/app/dashboard เพราะเจอบั๊กจริง ให้แก้ได้และบันทึก) อ่านหัวข้อ ระบบหลักฐาน · การวัด Serving · การวัดคุณภาพ · K1-K15 ในโจทย์กลางให้ละเอียดก่อน
+เครื่องที่เช่า: image pytorch/pytorch CUDA 12.x · 2 GPU 24 GB เท่ากัน · แอปอยู่ ~/hw/app · HW_ROOT=~/hw · ชุดวัดผลลับอยู่ ~/hidden_eval (นอก results) · recorder ถูกเปิดก่อนแล้ว
+1) hw/app/ai/run/session.sh <step> มีขั้น: install · preflight · data · train · eval · serve · load · failover · pack และ all-until-serve · ทุกขั้นเขียน ~/hw/PHASE ตรงตามตารางก่อนเริ่มงาน · รันซ้ำหลังหลุดได้โดยไม่เขียนทับผลที่สมบูรณ์ · มี log แยกนอก results · ออก exit code จริง · รันผ่าน nohup/tmux ได้
+   preflight ตรวจ: torch.cuda.is_available และ 2 GPU · /usr/bin/nvidia-smi · ดิสก์ว่าง · nginx ffmpeg · recorder ยังทำงานและ push ล่าสุดสำเร็จ · nonce และ tag ตรง · ไฟล์ hidden_eval ตรง manifest.csv ทุก sha256
+   install ติดตั้งและดาวน์โหลดโมเดลตั้งแต่ช่วง setup เพื่อไม่กินเวลา train · pin รุ่นที่เข้ากันได้
+   train จำกัดให้ช่วง train ทั้งช่วงไม่เกิน 55 นาที และมีค่าเริ่มต้นที่คาดว่าจบใน 25-40 นาทีบน RTX 3090 เพราะงบจำกัด
+   eval วัด validation (macro_f1_category และ acc_intent) และชุดลับ baseline กับ trained ผ่าน NGINX แบบที่ 3 รวมไม่เกิน 60 นาที
+   load และ failover เรียกสคริปต์เดิมให้ครบตามกติกา แล้วรัน summarize.py --check
+   pack รวมวิดีโอ timelapse ด้วย ffmpeg ตามโจทย์ก่อนเข้า teardown และตรวจว่า weights อยู่ใน heartbeat แล้ว
+2) hw/app/ai/run/local.md: ลำดับคำสั่งฝั่งเครื่องเรา (Windows 11 + Git Bash มี python node ssh scp) แบบคัดลอกวางได้: ส่งไฟล์ · tunnel · dashboard · capture · ต่อเว็บ AI_MODE=gpu · ดึงผลกลับ · ลบเครื่อง · backcheck · ห้ามใส่ key จริง
+3) ซ้อมจริงทุกขั้นด้วย FAKE_MODEL=1 ในโฟลเดอร์ HOME จำลองนอก repo (ข้าม GPU และใช้ข้อมูลสังเคราะห์ ย่อเวลาได้เฉพาะโหมดซ้อม) พร้อม recorder จำลองหรือ stub nvidia-smi แล้วเขียน hw/app/ai/run/check_evidence.py ที่ตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 จากไฟล์ผลจริงได้เอง รันกับผลซ้อมแล้วแสดงผลจริง · ลบของชั่วคราวเมื่อเสร็จ ไม่ให้ผลซ้อมหลงเหลือใน hw/results
+```
+
+</details>
+
+<details><summary>REPORTGEN · sonnet · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md
+กติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+งานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ
+งานออกแบบรายงานให้อ่านง่ายและสวย สร้าง hw/tools/report/ เท่านั้น: make_report.py (python + matplotlib) อ่านไฟล์ผลดิบจริงแล้วสร้างกราฟกับเอกสาร ห้ามพิมพ์ตัวเลขผลด้วยมือและห้ามมีตัวเลขสมมติ ถ้าไฟล์ผลยังไม่มีให้หยุดพร้อมบอกว่าขาดไฟล์ใด
+เอกสารที่สร้าง (ภาษาไทย · Markdown ที่แสดงบน GitHub ได้ทั้งโหมดสว่างและมืด):
+- hw/results/train/COMPARE.md: ตาราง Baseline กับโมเดลที่เทรนบน validation ตามทศนิยมของโจทย์ คำนวณจาก val_predictions.jsonl · กราฟ loss และ metric · Overfitting อ้างค่า ≥ 2 epoch จากล็อก · ช่องรายการชุดลับที่ตอบผิด (3-10 id) ให้คนตรวจด้วยตาเติมผ่านไฟล์ JSON แยก ห้ามเดา
+- hw/results/serving/SERVING.md: ความจุ 3 แบบ · อัตราส่วน c2÷c1 c3÷c2 · p95 · throughput · error · TTFT · ค่าที่ตั้งจริง · Failover 3 ช่วง · คอขวดอ้างตัวเลข ≥ 2 ค่า
+- hw/DELIVERY.md: หน้าเดียวที่ผู้บริหารอ่านจบใน 1 นาทีด้านบน (ข้อสรุปส่งมอบได้/ไม่ได้ · การ์ดตัวเลขหลักเป็นตาราง · ภาพสรุป 1 ภาพ) แล้วตามด้วยตาราง User Story → Requirement → Test Case → ผล ครบทุก Must · ผล Serving · สิ่งที่ยังไม่ผ่านตามจริง · ต้นทุน · ลิงก์หลักฐาน · เทียบ Exit Criteria จาก TEST-PLAN กับ TEST-REPORT และ summary.json
+กราฟ: ชุดสีเดียวทั้งหมด แยกได้สำหรับคนตาบอดสี · มีชื่อแกน หน่วย และตัวเลขกำกับ · ไม่ใช้แกน y คู่ · ฟอนต์ไทยแสดงถูก · พื้นหลังทึบอ่านได้ทั้งสองโหมด · กราฟที่อ่านไฟล์ผลเขียนที่ hw/evidence/charts/ ห้ามแก้ไฟล์ใดที่เครื่องเช่าสร้างใน hw/results
+ทดสอบด้วยข้อมูลสังเคราะห์ใน /tmp เท่านั้น เปิดดูภาพทุกภาพด้วยตาแล้วแก้จนอ่านง่าย · ห้ามทิ้งเอกสารหรือภาพที่มาจากข้อมูลสังเคราะห์ไว้ใน repo · เก็บภาพตัวอย่างไว้ที่ /workspace/plans/cwn6b/report-preview/ ให้หัวหน้าตรวจ
+```
+
+</details>
+
+### แก้ TC-R4-5 ให้ครบ (run `cwn6b-fix3`)
+
+<details><summary>FIX3 · sonnet · ผล: ok</summary>
+
+```text
+โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md
+งาน: TC-R4-5 ยังไม่ผ่านครบ (ดู hw/test/TEST-REPORT.md) เว็บตัดสินสถานะถูกแล้ว แต่ยังเก็บและแสดง category เป็นค่าดิบตัวพิมพ์เล็ก PROBLEM หัวข้อ 4 กำหนดช่อง category = ค่าที่โมเดลตอบ ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย และค่าที่ไม่อยู่ใน 11 หมวดให้เก็บตามจริงหลังแปลงแล้ว
+1) แก้ที่ต้นทางใน hw/app/web (จุดที่แปลงคำตอบของ AI ก่อนบันทึก) ให้ค่าที่เก็บ แสดง และส่งออกเป็นค่าที่แปลงแล้วตรงกันทุกที่ · เพิ่ม unit test · ห้ามอ่าน hw/docs/BUGS-SECRET.md และส่วน BUG_MODE ห้ามเปลี่ยนกติกาอื่น
+2) เปิดเว็บใหม่ cd /workspace/plans/cwn6b/repo/hw/app && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 BUG_MODE=0 docker compose up -d --build web แล้วรันชุด hw/test/e2e ทั้งชุด 1 รอบ ทำ GIF ใหม่เฉพาะข้อที่ผลเปลี่ยน
+3) อัปเดต hw/test/TEST-REPORT.md และ hw/app/TEST.md ตามผลจริง รันสคริปต์ตรวจนับ TC = GIF = รายงาน · เปิดเว็บทิ้งไว้
+ห้าม git commit/push ห้ามแตะ container อื่น ห้ามแก้ไฟล์ใน hw/app/ai/run (งานอื่นกำลังแก้) คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+```
+
+</details>
+
+### ซ้อม GPU รอบ 2 ด้วย recorder.py ตัวจริง (run `cwn6b-reh2`)
+
+<details><summary>REH2 · opus · ผล: ok</summary>
+
+```text
+โปรเจกต์ repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · recorder ตัวจริงของผู้สอนอยู่ที่ /workspace/plans/cwn6b/spec/recorder.py (sha256 954d3c36…4f3a · ห้ามแก้ ห้าม commit สำเนา)
+งานซ้อมรอบ 2: การซ้อมรอบแรก (hw/app/ai/run/REHEARSAL.md) ใช้ mock_recorder.py จึงยังไม่ยืนยันรูปแบบ heartbeat จริง
+1) ซ้อม session.sh ทุกขั้นอีกครั้งด้วย FAKE_MODEL=1 แต่ใช้ recorder.py ตัวจริง (คัดลอกเข้า HOME จำลอง ตรวจ sha256 ก่อนใช้) push ไป bare repo ในเครื่องแทน GitHub · ใช้ stub nvidia-smi เดิมที่ /usr/bin/nvidia-smi
+2) ปรับ check_evidence.py และ session.sh (การรอ heartbeat · การตรวจ push · pack) ให้ตรงรูปแบบจริงของ recorder.py จนตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 ผ่านจากผลซ้อมนี้ · ปิด recorder ด้วย kill (SIGTERM) แล้วต้องเห็น final_push=ok
+3) รัน hw/tools/report/make_report.py กับผลซ้อมใน HOME จำลอง (ส่ง path ผ่านตัวเลือก ไม่เขียนลง repo) ตรวจว่าตัวเลขในเอกสารและกราฟตรงกับ summary.json และ loadgen_raw.jsonl รวมจำนวน error ของ Failover ทั้งในการ์ดและเส้นเวลา · ถ้าไม่ตรงให้แก้ make_report.py
+4) อัปเดต REHEARSAL.md ตามผลจริง (รอบ 2) · ลบของชั่วคราว · ห้ามทิ้งผลซ้อมใน hw/results
+ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · RAM จำกัด อย่ารันงานหนักพร้อมกัน · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว
+```
+
+</details>
+

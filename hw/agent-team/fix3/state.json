@@ -1,0 +1,80 @@
+{
+ "run_id": "cwn6b-fix3",
+ "mode": "run",
+ "goal": "แก้ TC-R4-5 ให้ครบ",
+ "created": "2026-12-21T03:42:34+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 95,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "FIX3": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "FIX3",
+    "account": "yolo1",
+    "model": "sonnet",
+    "effort": "high",
+    "cwd": "/workspace/plans/cwn6b/repo",
+    "prompt": "โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo · โจทย์ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md\nงาน: TC-R4-5 ยังไม่ผ่านครบ (ดู hw/test/TEST-REPORT.md) เว็บตัดสินสถานะถูกแล้ว แต่ยังเก็บและแสดง category เป็นค่าดิบตัวพิมพ์เล็ก PROBLEM หัวข้อ 4 กำหนดช่อง category = ค่าที่โมเดลตอบ ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย และค่าที่ไม่อยู่ใน 11 หมวดให้เก็บตามจริงหลังแปลงแล้ว\n1) แก้ที่ต้นทางใน hw/app/web (จุดที่แปลงคำตอบของ AI ก่อนบันทึก) ให้ค่าที่เก็บ แสดง และส่งออกเป็นค่าที่แปลงแล้วตรงกันทุกที่ · เพิ่ม unit test · ห้ามอ่าน hw/docs/BUGS-SECRET.md และส่วน BUG_MODE ห้ามเปลี่ยนกติกาอื่น\n2) เปิดเว็บใหม่ cd /workspace/plans/cwn6b/repo/hw/app && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 BUG_MODE=0 docker compose up -d --build web แล้วรันชุด hw/test/e2e ทั้งชุด 1 รอบ ทำ GIF ใหม่เฉพาะข้อที่ผลเปลี่ยน\n3) อัปเดต hw/test/TEST-REPORT.md และ hw/app/TEST.md ตามผลจริง รันสคริปต์ตรวจนับ TC = GIF = รายงาน · เปิดเว็บทิ้งไว้\nห้าม git commit/push ห้ามแตะ container อื่น ห้ามแก้ไฟล์ใน hw/app/ai/run (งานอื่นกำลังแก้) คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว",
+    "timeout": 2400,
+    "difficulty": 3,
+    "type": "task",
+    "depends_on": [],
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:42:35+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "high",
+   "value": "TC-R4-5 ผ่านแล้ว การรันทั้งชุดได้ผ่าน 58 จาก 59 ข้อ ข้อเดียวที่ไม่ผ่านคือ TC-TRN-1 ซึ่งไม่ใช่บั๊กของเว็บ\n\n**ที่แก้ (ไม่ได้ commit)**\n- `web/dispatcher/index.ts`: `parseAnswer()` ใช้ `normalizeCategory(j.category)` แทนค่าดิบ ค่าที่บันทึกลง `answer` และ `raw` จึงเป็นตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้ายแล้ว ค่านอก 11 หมวดเก็บตามจริงหลังแปลง เช่น `BILLING`\n- `web/lib/api/items.ts`: `mapItem()` แปลงซ้ำตอนอ่านกลับ ทำให้แถวเก่าที่เคยเก็บตัวพิมพ์เล็กแสดงตรงกับแถวใหม่ด้วย ค่าเดียวกันนี้ไปถึงหน้า `/results` หน้ารายละเอียด และ `/api/items` รายงานรายวันและ CSV ไม่มีช่อง category เลยไม่ต้องแก้\n- unit test ใหม่ `TC-R4-5 parseAnswer…` ใน `web/dispatcher/dispatcher.test.ts`\n\n**ผลที่รันจริง**\n- `node --test lib/rules.test.ts` ผ่าน 89/89 `next build` ผ่าน\n- เปิดเว็บใหม่ตามคำสั่ง แล้วรัน e2e ทั้งชุด 1 รอบ (7.6 นาที) เทียบกับรอบ D ต่างกันข้อเดียวคือ TC-R4-5: `row-category` = `REFUND` จากเดิม `refund`\n- ทำ GIF ใหม่เฉพาะ TC-R4-5 และเปิดดูเฟรมท้ายแล้ว (แถบผลเขียวครบ 5 ค่า หมวด REFUND)\n- `check_counts.py` ตรงกันครบ 59 = 59 = 59 = 59 GIF รวม 35.0 MB\n- เว็บ `cwn6b-qa` เปิดทิ้งไว้ที่ `http://127.0.0.1:3472` และ healthy\n\n**ที่ยังไม่ได้รัน:** unit test ใหม่ใน `dispatcher.test.ts` ยังไม่ได้รันแยก เพราะต้องใช้ `tsx` กับ stack ครบ และเครื่องนี้ไม่มี `node_modules` ใน `web` พฤติกรรมเดียวกันตรวจผ่านเว็บจริงด้วย TC-R4-5 แล้ว ผมบันทึกข้อนี้ไว้ในรายงานแล้ว\n\n**ที่ยังไม่ได้แก้:** `intent` ที่ PROBLEM กำหนดให้เป็นตัวพิมพ์เล็กยังไม่ได้แปลงตอนเก็บ ไม่ได้ทำเพราะงานนี้ให้แก้เฉพาะ category\n\n**ไฟล์ที่อัปเดต:** `hw/test/TEST-REPORT.md` (เพิ่มรอบ E) · `hw/app/TEST.md` (เพิ่มหัวข้อ FIX3 และเอาหมายเหตุ \"ยังไม่ normalize\" ออก) · `hw/test/e2e/runs/results-E.json` · `runE.log`",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6b-fix3/out/FIX3.md",
+   "ended": "2026-12-21T03:56:12+07:00",
+   "duration_s": 816.0,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T03:42:34+07:00",
+    "source": "/usage",
+    "session_pct": 35,
+    "session_resets": "Dec 21, 8am (Asia/Bangkok)",
+    "week_pct": 82,
+    "week_resets": "Dec 22, 5am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 45
+    }
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1"
+ ]
+}

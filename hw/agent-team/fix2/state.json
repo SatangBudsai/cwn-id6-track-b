@@ -1,0 +1,187 @@
+{
+ "run_id": "cwn6b-fix2",
+ "mode": "run",
+ "goal": "แก้บั๊ก สคริปต์ GPU และรายงาน SupportTriage",
+ "created": "2026-12-21T03:01:59+07:00",
+ "done": true,
+ "options": {
+  "per_account": 3,
+  "max_total": 8,
+  "timeout": 900,
+  "threshold": 95,
+  "gate_timeout": 1800,
+  "worker_budget": {},
+  "simulate_limit": []
+ },
+ "nodes": {
+  "FIX2": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "FIX2",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "opus",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [],
+    "cwd": "/workspace/plans/cwn6b/repo",
+    "prompt": "โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานแก้บั๊ก (ไฟล์ใน hw/app/nginx hw/app/docker-compose.yml hw/app/ai/train hw/app/ai/serve hw/app/ai/eval และ hw/app/TEST.md):\n1) NGINX โหมดจำลองต้องตอบ 401 เมื่อ Authorization ไม่มีหรือ key ไม่ตรงกับค่าจริงตาม DESIGN (ตอนนี้รับ key อะไรก็ได้) โดย key มาจาก AI_API_KEY มีค่าเริ่มต้นของโหมดจำลอง ต้องยังเปิดเว็บได้ด้วย cp .env.example .env && docker compose up -d --build อย่างเดียว ห้ามใส่ key จริงในไฟล์ที่ commit · ทดสอบ 3 กรณี ไม่มี/ผิด/ถูก\n2) ตรวจว่าไฟล์ asset ของ Release อยู่ใน <hw>/results/train/weights/ และ sha256 ใน model-card.json ตรงกับไฟล์จริง รัน train smoke ซ้ำให้ check_outputs ผ่านครบ · ตรวจความเข้ากันของ vllm กับ transformers รุ่น 5 ตามข้อควรระวังในโจทย์กลาง (แยก venv ของ vllm ออกจาก venv ของการเทรนถ้าจำเป็น)\n2.1) TC-R4-5 แก้เว็บ: category จาก AI ต้องตัดช่องว่างหัวท้ายและแปลงเป็นตัวพิมพ์ใหญ่ก่อนตัดสิน ตาม PROBLEM หัวข้อ 4 แก้ที่ hw/app/web/lib และ unit test ที่ขัดกับโจทย์ (rules.test.ts แถวบรรทัด 136) พร้อมอธิบายใน TEST.md\n3) ทดสอบใน git clone ชั่วคราวตามโครง hw/app จริง (COMPOSE_PROJECT_NAME=cwn6b-fix2 พอร์ตไม่ชน) รัน test/smoke.mjs V1-V17 ครบ แล้ว down -v และลบของชั่วคราว · บันทึกใน TEST.md",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:02:01+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "FIX2 เสร็จทุกข้อแล้ว ผลทั้งหมดรันจริงและบันทึกใน `hw/app/TEST.md` หัวข้อ \"แก้ไขรอบ FIX2\" ยังไม่ได้ commit ตามกติกา เหลือจุดที่ยังไม่ตรงโจทย์อยู่ 1 จุดนอกขอบเขตไฟล์ที่ให้แก้ (ดูท้ายข้อความ)\n\n**1) NGINX ตรวจ key ได้แล้ว**\n- **ปัญหาเดิม:** key `mock-ai-key` เขียนตายตัวไว้ใน `nginx.conf` ถ้าเปลี่ยน `AI_API_KEY` ใน `.env` NGINX จะไม่รู้\n- **ที่แก้:** ให้ `nginx.conf` include `/etc/nginx/api_key.conf` แบบเดียวกับเครื่องที่เช่าตาม DESIGN ไฟล์นี้สร้างตอนเริ่ม container จาก `nginx/templates/api_key.conf.template` (ไฟล์ใหม่) โดยแทนค่า `AI_API_KEY` ค่าเริ่มต้นของโหมดจำลองคือ `mock-ai-key` ทั้ง nginx และ web ไม่มี key จริงในไฟล์ที่ commit\n- **ผลทดสอบ:** ไม่มี `Authorization` ได้ **401** · key ผิดได้ **401** · key ถูกได้ **200**\n  - ตั้ง `AI_API_KEY` เป็นค่าอื่นแล้วใช้ได้ทันทีโดยไม่ต้องแก้ไฟล์ และ key เดิมกลับได้ 401\n  - ใน `nginx_access.log` มี 401 แค่ 6 ครั้งที่ผมยิงเองด้วย key ผิด เว็บไม่เคยโดนปฏิเสธ\n  - คำว่า `Bearer` ต้องขึ้นต้นตัวใหญ่ตรงตัว ถ้าเป็น `bearer` จะได้ 401 ซึ่งตรงกับ DESIGN และ Dispatcher ส่ง `Bearer` อยู่แล้ว\n\n**2.1) TC-R4-5: category ตัดช่องว่างและแปลงเป็นตัวใหญ่ก่อนตัดสินแล้ว**\n- เพิ่ม `normalizeCategory()` ใน `web/lib/rules.ts` ไม่ได้แตะค่าคงที่ของ BUG_MODE\n- unit test เดิมแถวบรรทัด 136 คาดว่า `'order'` ได้ INVALID ซึ่งขัดกับโจทย์ จึงแก้ test นั้นและเพิ่ม test ของ TC-R4-5\n- `npm test` ผ่าน **89/89** เอา test ใหม่ไปรันกับ `rules.ts` เดิมแล้วไม่ผ่าน แปลว่า test จับบั๊กนี้ได้จริง\n- ทดสอบผ่านระบบจริงด้วยข้อความ 6 แบบ ผ่าน 6/6 เช่น `[[ refund :90:120]]` ได้ ALERT และ `[[order:90:120]]` ได้ OK\n\n**2) ไฟล์ asset ของ Release และ transformers 5**\n- ไฟล์ asset อยู่ที่ `<hw>/results/train/weights/adapter.tar.gz` sha256 และขนาดไฟล์ใน `model-card.json` ตรงกับไฟล์จริง\n- train smoke ผ่านทั้ง transformers **5.27.1** และ **5.25.1** ซึ่งเป็นรุ่นสูงสุดที่ vllm ยอมรับ `check_outputs` ได้ 68/0 และเมื่อรันขั้น `eval_val` กับ `fake_vllm` ด้วยได้ **81/0**\n- vllm 0.35.0 ล็อก `torch==2.14.0` และ `transformers<5.26` ไว้ (ดูจาก metadata บน PyPI) ถ้าติดตั้งรวมกับ venv ของการเทรน torch ของ image จะถูกแทนที่ จึงต้องแยก venv\n  - เขียนวิธีแยก venv ไว้ใน `ai/train/README.md` และเพิ่มไฟล์ `ai/serve/requirements-vllm.txt`\n  - สคริปต์ serve เรียก vllm ผ่าน `VLLM_BIN` ได้อยู่แล้ว ไม่ต้องแก้โค้ดเทรน\n\n**3) ทดสอบใน git clone ชั่วคราว**\n- เปิดระบบด้วย `cp .env.example .env && docker compose up -d --build` อย่างเดียว ใช้ project `cwn6b-fix2` พอร์ต 3482 ทั้ง 5 service healthy\n- smoke ได้ **PASS 17 · FAIL 0 · SKIP 0** ใน 38 วินาที\n- smoke รอบแรกได้ FAIL 17 เพราะผมพลาดเอง: ตอนคืนค่า key ผมเปิด web ใหม่โดยไม่ได้ตั้ง `WEB_PORT` เว็บเลยไปอยู่ที่พอร์ต 3430 ไม่ใช่บั๊กของแอป แก้แล้วรันใหม่ทั้งชุด บันทึกไว้ใน TEST.md แล้ว\n- สั่ง `down -v` แล้ว ไม่เหลือ container, volume, network หรือ image ของ `cwn6b-fix2` และลบ clone กับ venv ชั่วคราวแล้ว\n\n**ยังเหลือ / ยังไม่ได้รัน**\n- **`answer.category` ที่บันทึกยังเป็นค่าดิบ:** สถานะตัดสินถูกแล้ว แต่สิ่งที่เก็บและแสดงบนหน้าเว็บยังเป็น `\" refund \"` ซึ่งไม่ตรง schema ในโจทย์ จุดที่ต้องแก้คือ `parseAnswer()` ใน `web/dispatcher/index.ts:449` ซึ่งอยู่นอกไฟล์ที่งานนี้ให้แก้ จึงยังไม่ได้แตะ แก้ได้ 1 บรรทัดด้วย `normalizeCategory(j.category)` ส่วน `intent` ที่โจทย์ให้เป็นตัวเล็กก็ยังไม่ได้แปลงเช่นกัน\n- ยังไม่ได้รัน vLLM และ QLoRA บน GPU จริง เพราะไม่มี GPU และห้ามเช่าเครื่อง",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6b-fix2/out/FIX2.md",
+   "ended": "2026-12-21T03:26:24+07:00",
+   "duration_s": 1462.7,
+   "review": null
+  },
+  "RETEST": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "RETEST",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [
+     "FIX2"
+    ],
+    "cwd": "/workspace/plans/cwn6b/repo",
+    "prompt": "โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานทดสอบซ้ำหลังแก้บั๊ก TC-R4-5 (หมวดตัวพิมพ์เล็กต้องถูกแปลงเป็นตัวพิมพ์ใหญ่และตัดช่องว่างก่อนตัดสิน ตาม PROBLEM หัวข้อ 4): เปิดเว็บจากโค้ดที่แก้แล้วด้วย cd /workspace/plans/cwn6b/repo/hw/app && COMPOSE_PROJECT_NAME=cwn6b-qa WEB_PORT=3472 BUG_MODE=0 docker compose up -d --build\n1) รันชุด hw/test/e2e ทั้งชุด 1 รอบ (regression) ไม่เขียนทับ GIF เดิมของข้อที่ผลไม่เปลี่ยน · ทำ GIF ใหม่เฉพาะข้อที่ผลเปลี่ยน ให้เพดานเดิม\n2) อัปเดต hw/test/TEST-REPORT.md ตามผลจริง: สรุปจำนวน ตารางรายข้อ Exit Criteria และประวัติบั๊กที่พบแล้วแก้ (ก่อนแก้/หลังแก้ พร้อมหลักฐาน) · TC-TRN-1 ยังไม่ผ่านได้เพราะรอผลระยะ M/C ให้เขียนตามจริง ห้ามแก้ค่าที่คาดเพื่อให้ผ่าน\n3) ปรับหน้าแรกของ TEST-REPORT.md ให้อ่านจบใน 1 นาที: ข้อสรุป ตารางตัวเลขหลัก และลิงก์ไปรายละเอียด · รันสคริปต์ตรวจนับ TC = GIF = รายงาน · เปิดเว็บทิ้งไว้ให้งานถัดไป",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "FIX2"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:26:25+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "high",
+   "value": "TC-R4-5 ยังไม่ผ่าน แก้บั๊กได้แค่ครึ่งเดียว ส่วน TC-TRN-1 ยังไม่ผ่านเพราะรอผลระยะ M/C ผมรันชุด e2e ทั้ง 59 ข้อ 1 รอบกับเว็บที่ build ใหม่ ได้ผ่าน 57 ไม่ผ่าน 2 ใช้เวลา 7.8 นาที ผ่าน/ไม่ผ่านของทั้ง 59 ข้อเหมือนรอบ C ทุกข้อ\n\n## TC-R4-5 (บั๊กที่แก้)\n- **หลังแก้:** ส่ง `[[refund:90:120]] refund please` แล้ว `data-status` และ `data-original-status` เป็น `ALERT` ถูกแล้ว (เดิมได้ `INVALID`)\n- **ที่ยังผิด:** `row-category` ยังเป็น `refund` ไม่ใช่ `REFUND` ผลต่างเหลือ 1 ค่าจากเดิม 3 ค่า\n- **สาเหตุ:** อ่านจากโค้ดว่า `parseAnswer()` ใน `web/dispatcher/index.ts:449` ยังเก็บ `category` เป็นค่าดิบ ผมยังไม่ได้ลองแก้เพื่อยืนยัน\n- **ผู้ที่ต้องแก้:** งานนี้ไม่ได้แตะโค้ดแอป จึงต้องให้ผู้พัฒนาแก้ แล้วรัน `npx playwright test -g TC-R4-5` ซ้ำ\n- **ผลตามนิยามส่งมอบ:** `make_report.py` นับว่า \"ไม่ได้\" จนกว่าข้อนี้จะผ่าน\n- **GIF:** ทำใหม่เฉพาะ TC-R4-5 ภายในเพดานเดิม (545 KB · 6.4 วินาที) ผมเปิดดูเฟรมท้ายแล้ว ตรงกับผล\n- **GIF ก่อนแก้:** GIF ก่อนแก้ถูกเขียนทับ ค่าก่อนแก้ยังดูได้จาก `runs/results-C.json`\n\n## TC-TRN-1\nไม่มี `NONCE` และไม่มี `hw/results/train/split.json` ผลเหมือนรอบ C ผมไม่ได้แก้ค่าที่คาด\n\n## TEST-REPORT.md\n- **หน้าแรก:** มีข้อสรุปและตารางตัวเลขหลัก (รอบ D เทียบรอบ C) พร้อมลิงก์ไปหัวข้อรายละเอียด\n- **หัวข้อ 2–4:** ตารางผลรายข้อใช้เวลารอบ D (GIF ของ 58 ข้อที่เหลือยังเป็นของรอบ C) กับตาราง Exit Criteria ผ่าน 7/7 ตามเกณฑ์ในแผน\n- **หัวข้อ 5.1:** ประวัติบั๊กพร้อมหลักฐานก่อนแก้/หลังแก้\n- **ผลดิบ:** เก็บไว้ที่ `e2e/runs/results-D.json` และ `runD.log`\n- **ตรวจนับ:** สคริปต์ตรวจนับได้ แผน 59 = Playwright 59 = รายงาน 59 = GIF 59 เพดานของ GIF ผ่านทั้งหมด ทดสอบกลับด้านแล้ว: ย้าย GIF ออก 1 ไฟล์ สคริปต์ขึ้น FAIL และ exit 1 แล้วผมคืนไฟล์\n- **unit test:** ของผู้พัฒนาตอนนี้ 89 จาก 89 ผ่าน\n- **หมายเหตุ:** build-stamp บนเว็บยังแสดง `b8f7bb1` เพราะโค้ดที่แก้ยังไม่ commit\n\nเว็บเปิดทิ้งไว้ที่ `http://127.0.0.1:3472` (project `cwn6b-qa`) ทุก container healthy ผมไม่ได้ commit หรือแตะ container ของงานอื่น",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6b-fix2/out/RETEST.md",
+   "ended": "2026-12-21T03:37:02+07:00",
+   "duration_s": 636.7,
+   "review": null
+  },
+  "GPURUN": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "GPURUN",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "opus",
+    "effort": "high",
+    "timeout": 3600,
+    "depends_on": [
+     "FIX2"
+    ],
+    "cwd": "/workspace/plans/cwn6b/repo",
+    "prompt": "โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานสคริปต์รัน GPU ครบวงจร สร้าง hw/app/ai/run/ เท่านั้น (ถ้าต้องแก้ไฟล์อื่นใน hw/app/ai หรือ hw/app/dashboard เพราะเจอบั๊กจริง ให้แก้ได้และบันทึก) อ่านหัวข้อ ระบบหลักฐาน · การวัด Serving · การวัดคุณภาพ · K1-K15 ในโจทย์กลางให้ละเอียดก่อน\nเครื่องที่เช่า: image pytorch/pytorch CUDA 12.x · 2 GPU 24 GB เท่ากัน · แอปอยู่ ~/hw/app · HW_ROOT=~/hw · ชุดวัดผลลับอยู่ ~/hidden_eval (นอก results) · recorder ถูกเปิดก่อนแล้ว\n1) hw/app/ai/run/session.sh <step> มีขั้น: install · preflight · data · train · eval · serve · load · failover · pack และ all-until-serve · ทุกขั้นเขียน ~/hw/PHASE ตรงตามตารางก่อนเริ่มงาน · รันซ้ำหลังหลุดได้โดยไม่เขียนทับผลที่สมบูรณ์ · มี log แยกนอก results · ออก exit code จริง · รันผ่าน nohup/tmux ได้\n   preflight ตรวจ: torch.cuda.is_available และ 2 GPU · /usr/bin/nvidia-smi · ดิสก์ว่าง · nginx ffmpeg · recorder ยังทำงานและ push ล่าสุดสำเร็จ · nonce และ tag ตรง · ไฟล์ hidden_eval ตรง manifest.csv ทุก sha256\n   install ติดตั้งและดาวน์โหลดโมเดลตั้งแต่ช่วง setup เพื่อไม่กินเวลา train · pin รุ่นที่เข้ากันได้\n   train จำกัดให้ช่วง train ทั้งช่วงไม่เกิน 55 นาที และมีค่าเริ่มต้นที่คาดว่าจบใน 25-40 นาทีบน RTX 3090 เพราะงบจำกัด\n   eval วัด validation (macro_f1_category และ acc_intent) และชุดลับ baseline กับ trained ผ่าน NGINX แบบที่ 3 รวมไม่เกิน 60 นาที\n   load และ failover เรียกสคริปต์เดิมให้ครบตามกติกา แล้วรัน summarize.py --check\n   pack รวมวิดีโอ timelapse ด้วย ffmpeg ตามโจทย์ก่อนเข้า teardown และตรวจว่า weights อยู่ใน heartbeat แล้ว\n2) hw/app/ai/run/local.md: ลำดับคำสั่งฝั่งเครื่องเรา (Windows 11 + Git Bash มี python node ssh scp) แบบคัดลอกวางได้: ส่งไฟล์ · tunnel · dashboard · capture · ต่อเว็บ AI_MODE=gpu · ดึงผลกลับ · ลบเครื่อง · backcheck · ห้ามใส่ key จริง\n3) ซ้อมจริงทุกขั้นด้วย FAKE_MODEL=1 ในโฟลเดอร์ HOME จำลองนอก repo (ข้าม GPU และใช้ข้อมูลสังเคราะห์ ย่อเวลาได้เฉพาะโหมดซ้อม) พร้อม recorder จำลองหรือ stub nvidia-smi แล้วเขียน hw/app/ai/run/check_evidence.py ที่ตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 จากไฟล์ผลจริงได้เอง รันกับผลซ้อมแล้วแสดงผลจริง · ลบของชั่วคราวเมื่อเสร็จ ไม่ให้ผลซ้อมหลงเหลือใน hw/results",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [
+    "FIX2"
+   ],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:26:25+07:00",
+   "account": "yolo1",
+   "model": "opus",
+   "effort": "high",
+   "value": "`hw/app/ai/run/` เสร็จแล้ว ซ้อมครบทุกขั้นด้วย `FAKE_MODEL=1` ใน container แยก ทุกขั้นได้ exit 0 ส่วน `check_evidence.py` ผ่าน K2 K4 K5 K7 K8 K11 K15 แต่ K9 ไม่ผ่านในส่วนเทียบคะแนน และ K10 ได้ WARN ทั้งสองข้อมีสาเหตุจากการซ้อม (อธิบายด้านล่าง) ยังไม่ได้รันบน GPU จริง ยังไม่ได้ commit และลบของซ้อมหมดแล้ว\n\n## สิ่งที่สร้าง\n- **`session.sh <step>`**: มีขั้น install · preflight · data · train · eval · serve · load · failover · pack · all-until-serve และเพิ่ม status ไว้ดูสถานะ\n  - ทุกขั้นเขียน `~/hw/PHASE` ก่อนเริ่มงานและไม่ยอมถอย phase\n  - ล็อกอยู่ที่ `~/hw-run/logs` นอก results\n  - ถ้ามีขั้นอื่นรันอยู่จะออกด้วย exit 75\n  - งานยาวรันแยก process group ถ้า session หลุด งานยังทำต่อ และสั่งซ้ำจะต่อกับงานเดิม\n  - **train**: รอให้ heartbeat มี phase train ก่อนเริ่ม ช่วง train ทั้งช่วงไม่เกิน 55 นาที ค่าเริ่มต้นคือ LoRA bf16 1 epoch และ `train.py` หยุดเองที่ 38 นาที จบแล้วรอ heartbeat อีกรอบก่อนเปลี่ยนเป็น eval ทันที (K5)\n  - **eval**: เปิดแบบที่ 3 → ชุดลับ baseline → trained → validation ทั้งช่วงไม่เกิน 58 นาที\n  - **load**: รันทีละขั้น N ตามกติกาหยุด ถ้าหลุดจะทำต่อจากขั้นถัดไป จบด้วย `summarize.py --check`\n  - **pack**: ปิด NGINX ก่อนให้ล็อกนิ่ง → ffmpeg → ตรวจว่า sha256 ของ weights และไฟล์ผลอยู่ใน heartbeat → ทำ tar พร้อม sha256sums แล้วจึงเขียน teardown\n- **`preflight.py`** ตรวจครบทุกข้อตามที่สั่ง (GPU 2 ใบ · nvidia-smi · ดิสก์ · nginx/ffmpeg · recorder และ push · nonce/tag · hidden_eval กับ manifest) เพิ่มการตรวจ sha256 ของ recorder · HF cache · พอร์ตว่าง\n- **`check_evidence.py`** ตรวจ K2 K4 K5 K7 K8 K9 K10 K11 K15 โดยเขียนสูตรใหม่ ไม่ import โค้ดที่สร้างไฟล์ผล\n- **`local.md`** คำสั่งฝั่ง Windows + Git Bash แบบคัดลอกวาง ใช้ placeholder ไม่มี key จริง\n- ไฟล์เสริม:\n  - `backcheck.py` อัดวิดีโอ `vast_backcheck.mp4`\n  - `compose.gpu.yml` ส่ง `INSTANCE_ID` ให้เว็บ\n  - `requirements-train.txt` pin รุ่น\n  - `rehearsal/` recorder จำลอง · nvidia-smi stub · ข้อมูลลับสังเคราะห์\n\n## ผลซ้อมที่รันจริง (FAKE_MODEL=1)\n- **หลุดกลางเทรน:** ฆ่า session ตอนเทรนไป 41 step แล้วสั่งซ้ำ ต่อกับ `train.py` ตัวเดิมได้ ช่วง train ใช้ 6.1 นาที\n- **สั่งซ้ำหลังครบ:** ทุกขั้นข้าม และ sha256 ของไฟล์ผล 4 ไฟล์ไม่เปลี่ยน\n- **ตัด load กลางทาง:** ทำต่อได้ ความจุ c1 = 2 · c2 = 8 · c3 = 16\n- **Failover:** error ช่วง [40,90) = 0 · หยุด GPU 1 ที่วินาทีที่ 30.03\n- **preflight** จับ hidden_eval ที่ถูกแก้ 1 ไฟล์ได้ (exit 1)\n- **K9:** ไม่ผ่านเฉพาะส่วนเทียบคะแนน เพราะโมเดลจำลองให้หมวดเดียวกันทั้ง base และ triage (0.909 = 0.909) ตัวตรวจจับได้ถูกต้อง ส่วนอื่นของ K9 ผ่าน\n- **K10:** ได้ WARN เพราะย่อเวลาต่อขั้นเหลือ 2+8 วินาที ค่าที่คำนวณซ้ำตรงกับ summary ทุกขั้น\n- **K11:** พบบรรทัด `connect() failed (111)` ของ 8002 ที่วินาทีหยุด และหน่วยความจำ GPU 1 ลดลงภายใน 0.2 วินาที\n\n## แก้นอก `run/` เพราะเจอปัญหาจริง\n- `ai/serve/cluster.sh` เพิ่มตัวเลือก `KEEP_GPU1=1` ช่วง c1/c2 จึงไม่ปิด GPU 1 ไว้ให้มีหน่วยความจำใช้ตลอดช่วง load (K4) ค่าเริ่มต้นยังทำงานแบบเดิม\n- เพิ่ม `dashboard/.gitignore` เพราะ `capture.py` เขียนภาพ frames และภาพหน้า Vast.ai ไว้ใน repo\n\n## ยังไม่ได้ทดสอบ\n- การติดตั้งจริงบน GPU (pip, vLLM, ดาวน์โหลดโมเดล) ทดสอบได้แค่ว่ารุ่นที่ pin เข้ากันได้ ด้วย `uv pip compile` (เช็กเฉพาะ metadata ไม่ได้ติดตั้งจริง)\n- เวลาเทรนบน RTX 3090 เป็นค่าประมาณ ยังไม่ได้วัด\n- `backcheck.py` ยังไม่ได้ลองกับเบราว์เซอร์ เพราะเครื่องนี้ไม่มี Playwright\n- คำสั่งใน `local.md` ยังไม่ได้รันบน Windows",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6b-fix2/out/GPURUN.md",
+   "ended": "2026-12-21T04:08:45+07:00",
+   "duration_s": 2539.9,
+   "review": null
+  },
+  "REPORTGEN": {
+   "status": "ok",
+   "spec": "yolo1",
+   "kind": null,
+   "type": "task",
+   "pinned": true,
+   "difficulty": 3,
+   "spec_node": {
+    "id": "REPORTGEN",
+    "account": "yolo1",
+    "difficulty": 3,
+    "model": "sonnet",
+    "effort": "high",
+    "timeout": 2700,
+    "depends_on": [],
+    "cwd": "/workspace/plans/cwn6b/repo",
+    "prompt": "โปรเจกต์ SupportTriage (hw-6b-lraogo) · repo clone ที่ /workspace/plans/cwn6b/repo (ต้นฉบับโค้ดตอนนี้คือ /workspace/plans/cwn6b/repo/hw/app) · โจทย์กลาง /workspace/plans/cwn6b/spec/README_hw.md · โจทย์ข้อนี้ /workspace/plans/cwn6b/spec/PROBLEM.md · สเปก /workspace/plans/cwn6b/spec/DESIGN.md\nกติกาการทำงาน: ห้าม git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ห้ามแตะ container ของงานอื่น · ห้ามแก้ recorder.py · ห้ามเปลี่ยนกติกาธุรกิจ · ห้ามเปิดหรือแก้ hw/docs/BUGS-SECRET.md และส่วน BUG_MODE · เครื่องมี RAM จำกัด อย่ารันงานหนักพร้อมกัน · รายงานเฉพาะผลที่รันจริง · คำตอบสุดท้ายต้องเป็นผลที่จบแล้ว\nงานอื่นรันพร้อมกันใน repo เดียวกัน แก้เฉพาะไฟล์ที่งานนี้ระบุ\nงานออกแบบรายงานให้อ่านง่ายและสวย สร้าง hw/tools/report/ เท่านั้น: make_report.py (python + matplotlib) อ่านไฟล์ผลดิบจริงแล้วสร้างกราฟกับเอกสาร ห้ามพิมพ์ตัวเลขผลด้วยมือและห้ามมีตัวเลขสมมติ ถ้าไฟล์ผลยังไม่มีให้หยุดพร้อมบอกว่าขาดไฟล์ใด\nเอกสารที่สร้าง (ภาษาไทย · Markdown ที่แสดงบน GitHub ได้ทั้งโหมดสว่างและมืด):\n- hw/results/train/COMPARE.md: ตาราง Baseline กับโมเดลที่เทรนบน validation ตามทศนิยมของโจทย์ คำนวณจาก val_predictions.jsonl · กราฟ loss และ metric · Overfitting อ้างค่า ≥ 2 epoch จากล็อก · ช่องรายการชุดลับที่ตอบผิด (3-10 id) ให้คนตรวจด้วยตาเติมผ่านไฟล์ JSON แยก ห้ามเดา\n- hw/results/serving/SERVING.md: ความจุ 3 แบบ · อัตราส่วน c2÷c1 c3÷c2 · p95 · throughput · error · TTFT · ค่าที่ตั้งจริง · Failover 3 ช่วง · คอขวดอ้างตัวเลข ≥ 2 ค่า\n- hw/DELIVERY.md: หน้าเดียวที่ผู้บริหารอ่านจบใน 1 นาทีด้านบน (ข้อสรุปส่งมอบได้/ไม่ได้ · การ์ดตัวเลขหลักเป็นตาราง · ภาพสรุป 1 ภาพ) แล้วตามด้วยตาราง User Story → Requirement → Test Case → ผล ครบทุก Must · ผล Serving · สิ่งที่ยังไม่ผ่านตามจริง · ต้นทุน · ลิงก์หลักฐาน · เทียบ Exit Criteria จาก TEST-PLAN กับ TEST-REPORT และ summary.json\nกราฟ: ชุดสีเดียวทั้งหมด แยกได้สำหรับคนตาบอดสี · มีชื่อแกน หน่วย และตัวเลขกำกับ · ไม่ใช้แกน y คู่ · ฟอนต์ไทยแสดงถูก · พื้นหลังทึบอ่านได้ทั้งสองโหมด · กราฟที่อ่านไฟล์ผลเขียนที่ hw/evidence/charts/ ห้ามแก้ไฟล์ใดที่เครื่องเช่าสร้างใน hw/results\nทดสอบด้วยข้อมูลสังเคราะห์ใน /tmp เท่านั้น เปิดดูภาพทุกภาพด้วยตาแล้วแก้จนอ่านง่าย · ห้ามทิ้งเอกสารหรือภาพที่มาจากข้อมูลสังเคราะห์ไว้ใน repo · เก็บภาพตัวอย่างไว้ที่ /workspace/plans/cwn6b/report-preview/ ให้หัวหน้าตรวจ",
+    "type": "task",
+    "board": true
+   },
+   "depends_on": [],
+   "planned": "yolo1",
+   "started": "2026-12-21T03:02:01+07:00",
+   "account": "yolo1",
+   "model": "sonnet",
+   "effort": "high",
+   "value": "สร้าง `hw/tools/report/` เสร็จแล้ว แต่ยังสร้างเอกสารจริงไม่ได้ เพราะไฟล์ผลดิบของ `hw/results/train/` และ `hw/results/serving/` ยังไม่มี. ผมทดสอบด้วยข้อมูลสังเคราะห์ใน `/tmp` เท่านั้น. ตัวเลข Test Case และ User Story ในตัวอย่างมาจาก TEST-PLAN/TEST-REPORT ของจริง ส่วนตัวเลขโมเดลกับ Serving เป็นข้อมูลสังเคราะห์.\n\n**ผลที่รันจริง**\n- รันบน repo จริง สคริปต์หยุดด้วย exit 2 ก่อนเขียนอะไร และบอกไฟล์ที่ขาด 12 ไฟล์. ไฟล์ที่ขาดคือ:\n  - `val_predictions.jsonl`, `train-log.csv`, `val-log.csv`\n  - `quality/predictions.jsonl`, `quality/baseline_predictions.jsonl`\n  - `serving/summary.json`, `loadgen_raw.jsonl`, `failover_timeline.json`, `nginx.conf`, `nginx_c1.conf`, `nginx_c2.conf`\n  - `cost.md`\n- รันกับข้อมูลสังเคราะห์ ได้ `COMPARE.md`, `SERVING.md`, `DELIVERY.md` และกราฟ 7 ภาพ. ผมเปิดดูทุกภาพด้วยตาและแก้ป้ายชนกัน ป้ายถูกตัด ลำดับแท่ง และตัวเลขแกน จนอ่านได้.\n- ตัวเลข Serving ที่สคริปต์คำนวณซ้ำจาก `loadgen_raw.jsonl` ตรงกับ `summary.json` ที่สร้างด้วย `app/ai/loadgen/summarize.py` ของ repo.\n- ลองกรณีขอบแล้ว:\n  - Failover ไม่ผ่าน\n  - `summary.json` ถูกแก้ให้ไม่ตรง (จับได้ 2 ค่า)\n  - ไม่มีไฟล์รายการตอบผิด\n  - ไฟล์ขาด (หยุดตามที่ตั้งใจ)\n  - มีคะแนนชุดลับ\n  - ตรวจจำนวนช่องของตาราง Markdown ทุกแถวตรงกัน\n- ภาพตัวอย่างและเอกสารสังเคราะห์อยู่ที่ `/workspace/plans/cwn6b/report-preview/` (`ok/` กับ `fail-case/`) ให้หัวหน้าตรวจ.\n- ไม่มีไฟล์หรือภาพสังเคราะห์เหลือใน repo.\n\n**สิ่งที่ต้องเติมก่อนใช้จริง**\n- `results/train/hidden_wrong_ids.json`: รายการชุดลับที่ตอบผิด 3–10 id ที่คนตรวจด้วยตา. สคริปต์ไม่เดาให้ ถ้าไม่มีจะเขียนเตือนใน COMPARE และ DELIVERY. ตัวอย่างรูปแบบอยู่ใน `README.md`.\n- `results/serving/serve_settings.json`: ค่า `--max-num-seqs` ที่ใช้จริง เพราะไฟล์ผลดิบไม่มีค่านี้. ถ้าไม่มี ช่องนั้นใน `SERVING.md` จะเตือนไว้. ผมทำตัวอย่างไว้ในโฟลเดอร์.\n- `results/quality/hidden_score.json`: ใส่เมื่อผู้สอนแจ้งผลชุดลับ. ถ้าไม่มี DELIVERY จะเขียนว่า \"ยังไม่ทราบ\".\n- ต้องมี matplotlib: `pip install -r hw/tools/report/requirements.txt`. ฟอนต์ไทยใช้ Garuda/Loma ที่มีในเครื่อง.\n\n**สิ่งที่ DELIVERY จะสรุปจากข้อมูลจริง**\n- กับเอกสารทดสอบปัจจุบัน ข้อสรุปจะออกมาเป็น \"ส่งมอบไม่ได้\". สาเหตุคือ TC-R4-5 ไม่ผ่านและอยู่ใน User Story ระดับ Must (US-03, US-07, US-10). ตัวสคริปต์ใช้เกณฑ์ที่ผมกำหนดเอง ไม่ใช่เกณฑ์ที่โจทย์ระบุ: Must ต้องผ่านทุก Test Case ไม่ใช่แค่ Exit Criteria ของแผน (ซึ่งผ่านครบ 7/7) และมีหมายเหตุอธิบายไว้ในเอกสาร. เกณฑ์ทั้งหมดอยู่ในหัวข้อ 2 ของ DELIVERY และใน README.\n- การจับคู่ User Story กับ Test Case ใช้ตาราง Traceability ใน TEST-PLAN §4: เรื่องที่อ้างกติกาเฉพาะ (G/R) ใช้ Test Case ของกติกานั้น.\n- เอกสารเหล่านี้จะอ่านไฟล์ที่เพิ่มหลังผมทำเสร็จได้ ถ้าเว็บถูกแก้และรัน D4 ใหม่ ก็รันสคริปต์ซ้ำได้.",
+   "error": "",
+   "out": "/workspace/.agent-team/cwn6b-fix2/out/REPORTGEN.md",
+   "ended": "2026-12-21T03:16:31+07:00",
+   "duration_s": 869.9,
+   "review": null
+  }
+ },
+ "accounts": {
+  "yolo1": {
+   "check": "ready",
+   "check_detail": "ตอบ OK ใน 2.5s",
+   "role": "ลูกทีม",
+   "stopped": false,
+   "quota": {
+    "account": "yolo1",
+    "as_of": "2026-12-21T03:01:59+07:00",
+    "source": "/usage",
+    "session_pct": 0,
+    "session_resets": "Dec 21, 8am (Asia/Bangkok)",
+    "week_pct": 80,
+    "week_resets": "Dec 22, 5am (Asia/Bangkok)",
+    "week_other": {
+     "Fable": 45
+    }
+   }
+  }
+ },
+ "running": [],
+ "switches": [],
+ "lead_history": [],
+ "events": [],
+ "leader": {},
+ "final": null,
+ "pool": [
+  "yolo1"
+ ]
+}
