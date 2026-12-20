@@ -1,0 +1,11 @@
+# compose.gpu.yml · override ของเว็บโหมด GPU (ใช้คู่กับ hw/app/docker-compose.yml · ไม่แก้ไฟล์หลัก)
+#   cd hw/app && docker compose -p supporttriage-gpu -f docker-compose.yml -f ai/run/compose.gpu.yml up -d --build db web
+# - INSTANCE_ID: build-stamp โหมด GPU ต้องแสดง instance id ของ Vast.ai (web/app/_lib/build.ts อ่าน INSTANCE_ID)
+#   docker-compose.yml หลักไม่ส่งตัวแปรนี้ให้ web จึงเติมที่นี่ · ค่าอยู่ใน .env (ไม่ commit)
+# - host.docker.internal: container web เรียก SSH tunnel ที่ฟังบนเครื่องเรา (AI_BASE_URL=http://host.docker.internal:18080)
+services:
+  web:
+    environment:
+      INSTANCE_ID: ${INSTANCE_ID:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

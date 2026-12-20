@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""nvidia-smi จำลอง (ซ้อมเท่านั้น · mount เป็น /usr/bin/nvidia-smi ใน container ซ้อม) · 2× "RTX 3090" 24 GB
+
+ค่าคิดจาก process ที่ทำงานจริงใน container (แทร็ก B):
+  replica ของ GPU g = process fake_vllm.py ที่ฟัง --port 800{g+1}  → หน่วยความจำ +20500 MiB
+      util = 15 + 12 × จำนวนการเชื่อมต่อ ESTABLISHED ที่พอร์ตนั้น (สูงสุด 97) · ไม่มีการเชื่อมต่อ = 0
+  ai/train/train.py ทำงาน → GPU 0 util 92 · หน่วยความจำ +14000 MiB
+รองรับ: --query-gpu=<list> --format=csv[,noheader][,nounits] · -i <idx> · --query-compute-apps=pid,… · -L · ไม่มีอาร์กิวเมนต์
+"""
+import os
+import sys
+from pathlib import Path
+
+UUID = ["GPU-7a1c0b6e-0000-4b00-8000-rehearsal0000", "GPU-7a1c0b6e-0001-4b00-8000-rehearsal0001"]
+NAME = "NVIDIA GeForce RTX 3090"
+
+
+def procs():
+    out = []
+    for d in Path("/proc").iterdir():
+        if d.name.isdigit():
+            try:
+                argv = (d / "cmdline").read_bytes().split(b"\0")
+            except OSError:
+                continue
+            out.append((int(d.name), [a.decode(errors="replace") for a in argv if a]))
+    return out
+
+
+def conns(port: int) -> int:
+    n = 0
+    for f in ("/proc/net/tcp", "/proc/net/tcp6"):
+        try:
+            lines = Path(f).read_text().splitlines()[1:]
+        except OSError:
+            continue
+        for ln in lines:
+            p = ln.split()
+            if len(p) > 3 and p[3] == "01" and int(p[1].rsplit(":", 1)[1], 16) == port:
+                n += 1
+    return n
+
+
+def state():
+    ps = procs()
+    rows = []
+    for g in (0, 1):
+        port = 8001 + g
+        rep = [pid for pid, a in ps if any(x.endswith("fake_vllm.py") for x in a) and str(port) in a]
+        trn = [pid for pid, a in ps if g == 0 and any(x.endswith("ai/train/train.py") for x in a)]
+        mem, util, apps = 3, 0, []
+        if rep:
+            mem += 20500
+            c = conns(port)
+            util = min(97, 15 + 12 * c) if c else 0
+            apps.append((rep[0], 20500))
+        if trn:
+            mem += 14000
+            util = max(util, 92)
+            apps.append((trn[0], 14000))
+        rows.append({"index": g, "uuid": UUID[g], "name": NAME, "utilization.gpu": util, "memory.used": mem,
+                     "memory.total": 24576, "memory.free": 24576 - mem, "power.draw": 30 + 3 * util,
+                     "temperature.gpu": 35 + util // 3, "pstate": "P2", "apps": apps})
+    return rows
+
+
+def main(argv):
+    rows = state()
+    if "-i" in argv:
+        sel = argv[argv.index("-i") + 1]
+        rows = [r for r in rows if str(r["index"]) == sel]
+    if "-L" in argv:
+        for r in rows:
+            print(f"GPU {r['index']}: {r['name']} (UUID: {r['uuid']})")
+        return 0
+    fmt = next((x.split("=", 1)[1] for x in argv if x.startswith("--format=")), "csv")
+    qa = next((x.split("=", 1)[1] for x in argv if x.startswith("--query-compute-apps=")), None)
+    if qa:
+        keys = [k.strip() for k in qa.split(",")]
+        if "noheader" not in fmt:
+            print(", ".join(keys))
+        for r in rows:
+            for pid, mem in r["apps"]:
+                vals = {"pid": pid, "used_memory": mem if "nounits" in fmt else f"{mem} MiB", "gpu_uuid": r["uuid"],
+                        "process_name": "python3"}
+                print(", ".join(str(vals.get(k, "[N/A]")) for k in keys))
+        return 0
+    q = next((x.split("=", 1)[1] for x in argv if x.startswith("--query-gpu=")), None)
+    if q:
+        keys = [k.strip() for k in q.split(",")]
+        if "noheader" not in fmt:
+            print(", ".join(keys))
+        for r in rows:
+            vals = []
+            for k in keys:
+                v = r.get(k, "[N/A]")
+                if "nounits" not in fmt and k.startswith("memory"):
+                    v = f"{v} MiB"
+                elif "nounits" not in fmt and k.startswith("utilization"):
+                    v = f"{v} %"
+                vals.append(str(v))
+            print(", ".join(vals))
+        return 0
+    print("NVIDIA-SMI (rehearsal stub)   Driver Version: 000.00   CUDA Version: 12.4")
+    for r in rows:
+        print(f"| {r['index']}  {r['name']:<26} | {r['memory.used']:>5}MiB / {r['memory.total']}MiB | {r['utilization.gpu']:>3}% |")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

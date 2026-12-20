@@ -1,0 +1,15 @@
+# venv ของการเทรนบนเครื่องที่เช่า (session.sh install): python3 -m venv --system-site-packages ~/venv-train
+# torch ใช้ของ image pytorch/pytorch (CUDA 12.x · ต้อง ≥ 2.6 เพราะ accelerate 1.16) · session.sh ล็อกด้วย constraint
+# torch==<รุ่นของ image> ไม่ให้ pip เปลี่ยน · ตรวจด้วย uv pip compile 2026-12-21: torch 2.6–2.16 resolve ได้ · 2.5 ไม่ได้
+# รุ่นเหล่านี้คือชุดเดียวกับที่ train.py --smoke / check_outputs.py ผ่านบน CPU (ai/train/README.md · transformers 5.27.1)
+# vLLM อยู่ venv แยก (ai/serve/requirements-vllm.txt) เพราะ vllm ล็อก torch และ transformers ของตัวเอง
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.8.0
+peft==0.22.0
+accelerate==1.16.0
+datasets==5.2.0
+matplotlib==3.11.2
+# QLoRA (--method qlora) เท่านั้น · ค่าเริ่มต้นของ session.sh คือ LoRA bf16 · รุ่นล่าสุดบน PyPI 2026-12-21 (ยังไม่ได้ลองบน GPU)
+bitsandbytes==0.51.0

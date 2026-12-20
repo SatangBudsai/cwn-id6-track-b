@@ -930,7 +930,8 @@ def chart_failover(path: Path, fo: dict, tag: str, stop_rel_s: float):
     # ผลรวม error ของแท่งในแต่ละช่วง = ตัวเลขของแท่งซ้าย (ตรวจด้วยตาได้)
     for (lo, hi), k in zip(((0, 30), (30, 40), (40, 90)), ks):
         n_er = sum(er[lo // 5:hi // 5])
-        a2.text((lo + hi) / 2, 0.80, f"error {n_er}", transform=a2.get_xaxis_transform(), ha="center", va="center",
+        xc = (lo + hi) / 2 if hi <= 40 else 50          # [40, 90) วางทางซ้ายของ legend มุมขวาบน
+        a2.text(xc, 0.80, f"error {n_er}", transform=a2.get_xaxis_transform(), ha="center", va="center",
                 fontsize=9.5, fontweight="bold", color=BAD if (k == "40_90" and n_er) else INK2)
     a2.legend(loc="upper right", ncols=2, fontsize=9.5, bbox_to_anchor=(1.0, 0.88))
     st_ok, st_er = fo.get("straddle", [0, 0])
@@ -1284,9 +1285,11 @@ def chart_summary(path: Path, d: dict):
         ax.annotate(f"เป้าชุดลับ ≥ {float(TARGET_F1):.3f}", (0.0, float(TARGET_F1)), xycoords=("axes fraction", "data"), xytext=(4, 5), textcoords="offset points",
                     ha="left", color=BAD, fontsize=9.5, fontweight="bold")
     else:
-        ax.annotate(f"ชุดวัดผลลับ: รอผู้สอนแจ้ง\n(เป้า ≥ {float(TARGET_F1):.3f})", (0.02, 0.96), xycoords="axes fraction", ha="left", va="top", fontsize=10, color=INK2,
-                    bbox=dict(boxstyle="round,pad=0.4", fc=SURF, ec=AXIS))
-    ax.set_ylim(0, 1.15)
+        # บรรทัดเดียวกลางขอบบน เหนือป้ายตัวเลขของแท่งที่สูงสุด 1.0 (ไม่ทับป้ายของแท่งใด)
+        ax.annotate(f"ชุดวัดผลลับ: รอผู้สอนแจ้ง (เป้า ≥ {float(TARGET_F1):.3f})", (0.5, 0.97), xycoords="axes fraction", ha="center", va="top", fontsize=10,
+                    color=INK2, bbox=dict(boxstyle="round,pad=0.35", fc=SURF, ec=AXIS))
+    ax.set_ylim(0, 1.15 if d.get("hid_b") is not None else 1.32)
+    ax.set_yticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
     ax.set_ylabel("macro_f1_category (0–1)")
     ax.set_title(f"คุณภาพโมเดล: ผลต่าง {'+' if d['gain'] >= 0 else ''}{float(d['gain']):.3f} (เกณฑ์ ≥ {float(MIN_GAIN_F1):.3f})")
     # 3 capacity
