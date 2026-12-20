@@ -17,7 +17,7 @@
 #   KEY_CONF            /etc/nginx/api_key.conf (ไฟล์ที่ nginx*.conf include · ไม่ commit)
 #   LOG_DIR             <hw>/results/serving (nginx_access.log · nginx_error.log · สำเนา nginx*.conf)
 #   RUN_DIR             ai/serve/.run (pid · ล็อกของ replica · config ที่ใช้งานอยู่)
-#   C2_MAX_NUM_SEQS=256 C3_MAX_NUM_SEQS=256 READY_TIMEOUT=900 (วินาที)
+#   C2_MAX_NUM_SEQS=256 C3_MAX_NUM_SEQS=256 READY_TIMEOUT=900 (วินาที) · KEEP_GPU1=1 (c1/c2 ไม่ปิด GPU 1)
 #   NGINX_BIN=nginx     NGINX_PORT=8080 (ต้องตรงกับ listen ใน nginx*.conf)
 #   ตัวแปรของ vllm_replica.sh: BASE_MODEL ADAPTER_DIR MAX_LORA_RANK GPU_MEM_UTIL MAX_MODEL_LEN VLLM_EXTRA_ARGS
 set -euo pipefail
@@ -38,6 +38,8 @@ C1_MAX_NUM_SEQS=1
 C2_MAX_NUM_SEQS="${C2_MAX_NUM_SEQS:-256}"
 C3_MAX_NUM_SEQS="${C3_MAX_NUM_SEQS:-256}"
 READY_TIMEOUT="${READY_TIMEOUT:-900}"
+# KEEP_GPU1=1: up-c1/up-c2 ไม่ปิด replica ของ GPU 1 (NGINX c1/c2 ไม่ส่งงานไปหา แต่ GPU 1 ยังมีหน่วยความจำใช้ตลอดช่วง load · K4)
+KEEP_GPU1="${KEEP_GPU1:-0}"
 STOP_TIMEOUT="${STOP_TIMEOUT:-60}"
 
 # ค่าตายตัวใน nginx*.conf ที่ cluster.sh แทนตอน render (ไฟล์ที่ commit ไม่ถูกแก้)
@@ -63,7 +65,7 @@ preflight() {
   mkdir -p "$RUN_DIR" "$LOG_DIR"
   if [[ "$FAKE_MODEL" != "1" ]]; then
     need nvidia-smi
-    command -v "${VLLM_BIN:-vllm}" >/dev/null 2>&1 || die "ไม่พบ vllm (pip install vllm) หรือใช้ FAKE_MODEL=1"
+    command -v "${VLLM_BIN:-vllm}" >/dev/null 2>&1 || die "ไม่พบ ${VLLM_BIN:-vllm} (ติดตั้งใน venv แยก: python3 -m venv ~/venv-vllm && ~/venv-vllm/bin/pip install -r ai/serve/requirements-vllm.txt แล้วตั้ง VLLM_BIN=~/venv-vllm/bin/vllm) หรือใช้ FAKE_MODEL=1"
   fi
 }
 
@@ -233,8 +235,8 @@ wait_proxy_ready() {  # ยิง /v1/models ผ่าน NGINX พร้อม 
 cmd_up() {  # $1 = c1|c2|c3
   local cfg="$1"; preflight
   case "$cfg" in
-    c1) stop_replica 1 TERM; start_replica 0 "$C1_MAX_NUM_SEQS" ;;
-    c2) stop_replica 1 TERM; start_replica 0 "$C2_MAX_NUM_SEQS" ;;
+    c1) [[ "$KEEP_GPU1" == 1 ]] || stop_replica 1 TERM; start_replica 0 "$C1_MAX_NUM_SEQS" ;;
+    c2) [[ "$KEEP_GPU1" == 1 ]] || stop_replica 1 TERM; start_replica 0 "$C2_MAX_NUM_SEQS" ;;
     c3) start_replica 0 "$C3_MAX_NUM_SEQS"; start_replica 1 "$C3_MAX_NUM_SEQS" ;;
   esac
   wait_replica_ready 0

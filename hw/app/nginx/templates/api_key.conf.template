@@ -1,0 +1,8 @@
+# SupportTriage · ตรวจ API key ของ NGINX โหมดจำลอง (ป้ายเครื่อง hw-6b-lraogo)
+# ไฟล์นี้เป็นแม่แบบ: ตอนเริ่ม container สคริปต์ 20-envsubst-on-templates.sh ของ image nginx
+# แทน AI_API_KEY ด้วยค่าจาก env (docker-compose.yml · ค่าเริ่มต้น mock-ai-key) แล้วเขียน /etc/nginx/api_key.conf
+# รูปแบบเดียวกับ ai/serve/api_key.conf.example ของเครื่องที่เช่า (include ในบล็อก server · ตั้ง $key_ok)
+set $key_ok 0;
+if ($http_authorization = "Bearer ${AI_API_KEY}") {
+    set $key_ok 1;
+}

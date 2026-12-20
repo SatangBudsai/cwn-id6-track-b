@@ -1,0 +1,20 @@
+{
+  "name": "supporttriage-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright E2E ของ SupportTriage (hw-6b-lraogo) · ระยะ D4",
+  "scripts": {
+    "test": "playwright test",
+    "gif": "node scripts/make-gifs.mjs",
+    "summary": "node scripts/summarize.mjs",
+    "check": "python3 scripts/check_counts.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "^22.10.0",
+    "ffmpeg-static": "^5.2.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

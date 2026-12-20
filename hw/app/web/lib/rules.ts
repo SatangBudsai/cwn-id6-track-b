@@ -122,6 +122,14 @@ export function isCategory(c: unknown): c is Category {
   return typeof c === 'string' && (CATEGORIES as readonly string[]).includes(c);
 }
 
+/**
+ * PROBLEM หัวข้อ 4 (schema ของ answer): category = ค่าที่โมเดลตอบ "ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย"
+ * ต้องแปลงก่อนตัดสิน R1–R4 (TC-R4-5: ' refund ' → REFUND) · ไม่ใช่ string → null · ค่านอก 11 หมวดคงไว้ (เข้า R4)
+ */
+export function normalizeCategory(c: unknown): string | null {
+  return typeof c === 'string' ? c.trim().toUpperCase() : null;
+}
+
 export function isMoneyCategory(c: unknown): boolean {
   return isCategory(c) && MONEY_CATEGORIES.includes(c);
 }
@@ -134,7 +142,7 @@ export function worstStatus(...statuses: RuleStatus[]): RuleStatus {
 }
 
 export interface StatusInput {
-  /** ค่าของช่อง category จากโมเดล (อาจไม่อยู่ใน 11 หมวด หรือไม่มี) */
+  /** ค่าของช่อง category จากโมเดล (อาจไม่อยู่ใน 11 หมวด หรือไม่มี) · ตัดช่องว่างหัวท้ายและแปลงเป็นตัวพิมพ์ใหญ่ก่อนตัดสิน */
   category: string | null | undefined;
   /** จำนวนเต็ม 0–100 จาก logprobs (confPctFromLogprob) */
   conf_pct: number;
@@ -147,7 +155,8 @@ export interface StatusInput {
 /** สถานะของแต่ละกติกา (ใช้แสดง/ดีบัก) และผลรวมตาม G7 */
 export function evaluateRules(input: StatusInput): { status: RuleStatus; hits: Partial<Record<'R1' | 'R2' | 'R3' | 'R4', RuleStatus>> } {
   const hits: Partial<Record<'R1' | 'R2' | 'R3' | 'R4', RuleStatus>> = {};
-  const { category, conf_pct, reply_len, length } = input;
+  const { conf_pct, reply_len, length } = input;
+  const category = normalizeCategory(input.category);
 
   // R4
   if (length < MIN_MESSAGE_LEN || !isCategory(category)) hits.R4 = 'INVALID';

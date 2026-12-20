@@ -133,10 +133,27 @@ describe('R1–R4 · G7 (TEST-DATA §1)', () => {
     assert.equal(R.computeStatus({ category: 'REFUND', conf_pct: 90, reply_len: 19, length: 10 }), 'ALERT');
   });
 
-  test('R4: หมวดว่าง/null/ตัวพิมพ์เล็ก → INVALID', () => {
-    for (const cat of [null, undefined, '', 'order', 'BILLING']) {
+  test('R4: หมวดว่าง/null/ช่องว่างล้วน/นอก 11 หมวด → INVALID', () => {
+    for (const cat of [null, undefined, '', '   ', 'BILLING', ' billing ']) {
       assert.equal(R.computeStatus({ category: cat, conf_pct: 99, reply_len: 120, length: 10 }), 'INVALID', String(cat));
     }
+  });
+
+  // PROBLEM หัวข้อ 4: category = ค่าที่โมเดลตอบ (ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย) → แปลงก่อนตัดสิน
+  // (เดิมข้อบนคาดว่า 'order' → INVALID ซึ่งขัดกับโจทย์)
+  test('TC-R4-5: category ตัวพิมพ์เล็ก/มีช่องว่างหัวท้าย แปลงก่อนตัดสิน (ไม่เป็น INVALID)', () => {
+    assert.equal(R.normalizeCategory(' refund \n'), 'REFUND');
+    assert.equal(R.normalizeCategory('Billing'), 'BILLING');
+    assert.equal(R.normalizeCategory(null), null);
+    assert.equal(R.normalizeCategory(42), null);
+    assert.equal(R.computeStatus({ category: 'order', conf_pct: 99, reply_len: 120, length: 10 }), 'OK');
+    assert.equal(R.computeStatus({ category: ' Order ', conf_pct: 59, reply_len: 120, length: 10 }), 'WARN');
+    assert.equal(R.computeStatus({ category: ' refund ', conf_pct: 75, reply_len: 120, length: 10 }), 'ALERT');
+    assert.equal(R.computeStatus({ category: 'payment\t', conf_pct: 74, reply_len: 120, length: 10 }), 'WARN');
+    assert.equal(R.computeStatus({ category: '\tcancel', conf_pct: 90, reply_len: 10, length: 10 }), 'ALERT');
+    assert.deepEqual(R.evaluateRules({ category: ' refund ', conf_pct: 90, reply_len: 120, length: 10 }).hits, { R1: 'ALERT' });
+    // L < 5 ยังเป็น INVALID แม้หมวดถูก
+    assert.equal(R.computeStatus({ category: ' refund ', conf_pct: 90, reply_len: 120, length: 2 }), 'INVALID');
   });
 
   test('G7 ลำดับ INVALID > ALERT > WARN > OK', () => {

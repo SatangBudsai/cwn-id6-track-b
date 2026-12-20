@@ -1,0 +1,20 @@
+npm notice run supporttriage-e2e@1.0.0 npx
+npm notice run 'playwright' test --reporter=list,json --output=../evidence/bughunt/raw-out-fixed -g TC-R1-2|TC-R1-4|TC-R1-5|TC-R4-1|TC-R4-5|TC-R4-6|TC-G6-1|TC-G6-2|TC-G6-3|TC-G6-4|TC-G9-1|TC-G11-1
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests/01-rules.spec.ts:28:3 › TC-R1-2 R1 เท่ากับเส้น 75 (4.6s)
+  ✓   2 tests/01-rules.spec.ts:28:3 › TC-R1-4 R1 หมวด CANCEL (4.5s)
+  ✓   3 tests/01-rules.spec.ts:28:3 › TC-R1-5 R1 หมวด PAYMENT (4.5s)
+  ✓   4 tests/01-rules.spec.ts:28:3 › TC-R4-1 R4 L = 4 (4.6s)
+  ✓   5 tests/01-rules.spec.ts:28:3 › TC-R4-5 หมวดตัวพิมพ์เล็ก (4.5s)
+  ✓   6 tests/01-rules.spec.ts:52:1 › TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L (4.5s)
+  ✓   7 tests/04-g4-g6.spec.ts:141:1 › TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน (7.1s)
+  ✓   8 tests/04-g4-g6.spec.ts:176:1 › TC-G6-2 G6 สูตร Retry-After (2.8s)
+  ✓   9 tests/04-g4-g6.spec.ts:199:1 › TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ (20.9s)
+  ✓  10 tests/04-g4-g6.spec.ts:239:1 › TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน (7.1s)
+  ✓  11 tests/05-g8-g12.spec.ts:165:1 › TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0 (10.8s)
+  ✓  12 tests/05-g8-g12.spec.ts:302:1 › TC-G11-1 G11 ไฟล์ CSV (15.6s)
+
+  12 passed (1.6m)
+done

@@ -1,0 +1,3184 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/cwn6b/repo/hw/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "--reporter=list,json",
+      "--output=../evidence/bughunt/raw-out"
+    ],
+    "configFile": "/workspace/plans/cwn6b/repo/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3472",
+          "browserName": "chromium",
+          "headless": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "acceptDownloads": true,
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-1 R1 ต่ำกว่าเส้น 75",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4731,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:16.445Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-1-R1-ต่ำกว่าเส้น-75/attachments/marks-d6529abcceeaf1b9a98569b7cf89930ce483f55e.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-1-R1-ต่ำกว่าเส้น-75/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-812f30d8bb0497f73bf9",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น 75",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4549,
+                  "error": {
+                    "message": "Error: TC-R1-2 · [[REFUND:75:120]] refund please → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R1-2 · [[REFUND:75:120]] refund please → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-R1-2 · [[REFUND:75:120]] refund please → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:21.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/attachments/marks-0f9b675a372df096fdc3bef9ae56d45f3147ced9.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-98875cb1e20a1ee248ef",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-3 R1 สูงกว่าเส้น 75",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4729,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:27.327Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-3-R1-สูงกว่าเส้น-75/attachments/marks-025b18c00f10e0ebb5930ca857a014befc46660e.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-3-R1-สูงกว่าเส้น-75/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-54951edd22a35373fee9",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 หมวด CANCEL",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4577,
+                  "error": {
+                    "message": "Error: TC-R1-4 · [[CANCEL:75:120]] cancellation fee → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R1-4 · [[CANCEL:75:120]] cancellation fee → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-R1-4 · [[CANCEL:75:120]] cancellation fee → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:32.155Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/attachments/marks-c0620c60966bee7f5753ecfecbda4ddb3ca93801.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-d10811bf221f6ec0815e",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 R1 หมวด PAYMENT",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4578,
+                  "error": {
+                    "message": "Error: TC-R1-5 · [[PAYMENT:75:120]] card declined → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R1-5 · [[PAYMENT:75:120]] card declined → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-R1-5 · [[PAYMENT:75:120]] card declined → ALERT\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"WARN\\\" คาด \\\"ALERT\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:38.151Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/attachments/marks-8863e04427bd846f25a0b20f7f82a5129361c465.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-57edd11013891ca1f6c5",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-1 R2 ต่ำกว่าเส้น 60",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4540,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:44.278Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-1-R2-ต่ำกว่าเส้น-60/attachments/marks-59ceb173d4d27e1f0953a4f60284fbbfc0b154db.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-1-R2-ต่ำกว่าเส้น-60/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-e6a4fa0f409550ea10fc",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-2 R2 เท่ากับเส้น 60",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:48.922Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-2-R2-เท่ากับเส้น-60/attachments/marks-822aefc571f35202a9e057a057e4a5eccbc37b25.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-2-R2-เท่ากับเส้น-60/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-c9eb546c9cac1472619a",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R2-3 R2 สูงกว่าเส้น 60",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4491,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:53.486Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-3-R2-สูงกว่าเส้น-60/attachments/marks-bab1bd5ce89f5e90ae8a0d54a2453edf6bb8ec40.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R2-3-R2-สูงกว่าเส้น-60/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-a9062735a4db103d0af2",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-1 R3 ต่ำกว่าเส้น 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3501,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:09:57.989Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-1-R3-ต่ำกว่าเส้น-20/attachments/marks-7ce6d08d44acae7306babc15e78ceb1a39b688ca.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-1-R3-ต่ำกว่าเส้น-20/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-ecb4cda37080924430e0",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-2 R3 เท่ากับเส้น 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3673,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:01.499Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-2-R3-เท่ากับเส้น-20/attachments/marks-499e4868840956dccb3db4976adcb9854ba1cd19.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-2-R3-เท่ากับเส้น-20/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-8d2db63fb7afc43f41cb",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R3-3 R3 สูงกว่าเส้น 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:05.180Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-3-R3-สูงกว่าเส้น-20/attachments/marks-a56a94a629977b97e4c8e47030e9003900dc42c1.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R3-3-R3-สูงกว่าเส้น-20/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-4e54aaf2215b75f3f116",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 L = 4",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4625,
+                  "error": {
+                    "message": "Error: TC-R4-1 · help → INVALID\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R4-1 · help → INVALID\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-R4-1 · help → INVALID\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"data-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"data-original-status: ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:09.437Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/attachments/marks-41a2a70b29f5304bd0ccdcc72e4c3ddb55ad81d9.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-724deffa667fc3a92d1d",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-2 R4 L = 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4781,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:16.667Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-2-R4-L-5/attachments/marks-f5b000b6bea460be27ffe2d41fd3e94cca7f54fe.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-2-R4-L-5/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-eee9520d7497e21da856",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-3 R4 L = 6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4539,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:21.608Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-3-R4-L-6/attachments/marks-eb0416913409e6bf3dcdff8a5ad9268bc1c2d9c7.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-3-R4-L-6/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-84c425ea2c37ceeae909",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-4 R4 หมวดนอกรายการ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4552,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:26.156Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-4-R4-หมวดนอกรายการ/attachments/marks-a23eacbadd1ebb3af0b60406199cb6ec1c1c7b25.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-4-R4-หมวดนอกรายการ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-f083fce995acd9ffdfa3",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-1 G7 R1 ชนกับ R3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3563,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:30.716Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-PRI-1-G7-R1-ชนกับ-R3/attachments/marks-a78349d39e21c67e05fb3dbe2734bc98856fbb98.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-PRI-1-G7-R1-ชนกับ-R3/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-3411243204766ac15a74",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-PRI-2 G7 R1 ชนกับ R4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4564,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:34.287Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-PRI-2-G7-R1-ชนกับ-R4/attachments/marks-9855024fe83f784a3b7ffb18073678c74916d770.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-PRI-2-G7-R1-ชนกับ-R4/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-5dbbb4da2a6cc3d873b8",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-5 หมวดตัวพิมพ์เล็ก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4592,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:38.864Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/attachments/marks-b61656dc14b7d81ffd5804791ab1c2b7e0ec0ec6.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-584aa16fc18d64e37edb",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4567,
+                  "error": {
+                    "message": "Error: TC-R4-6 · ตัดช่องว่างหัวท้ายก่อนนับ L\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"บรรทัด 2 \\\"␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"บรรทัด 3 \\\"[[ORDER:90:120]]␣␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-R4-6 · ตัดช่องว่างหัวท้ายก่อนนับ L\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"บรรทัด 2 \\\"␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"บรรทัด 3 \\\"[[ORDER:90:120]]␣␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:67:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-R4-6 · ตัดช่องว่างหัวท้ายก่อนนับ L\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"บรรทัด 2 \\\"␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+   \"บรรทัด 3 \\\"[[ORDER:90:120]]␣␣␣help␣␣\\\": ได้ \\\"OK\\\" คาด \\\"INVALID\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:67:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:43.464Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/attachments/marks-39c41a60cdd6362151c3014c8fef654dfd57560a.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-df8a1f7a16c9efae902d",
+          "file": "01-rules.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "TC-RX-1 ค่าขอบเสริมของ R1–R3",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4666,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:49.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-RX-1-ค่าขอบเสริมของ-R1–R3/attachments/marks-47462c6572fb8d79ddd15d283eed179e24e2148e.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/01-rules-TC-RX-1-ค่าขอบเสริมของ-R1–R3/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-a46d84f810ce60fdcb2a",
+          "file": "01-rules.spec.ts",
+          "line": 70,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02-sse-ui.spec.ts",
+      "file": "02-sse-ui.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SSE-1 สตรีมคำตอบร่าง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:54.719Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-SSE-1-สตรีมคำตอบร่าง/attachments/marks-83ffa9c030ba4247e41a649c60ce4402cfbec571.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-SSE-1-สตรีมคำตอบร่าง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a2d4560877fcfdd0d04-07fb6e8d74f01d16da4d",
+          "file": "02-sse-ui.spec.ts",
+          "line": 39,
+          "column": 1
+        },
+        {
+          "title": "TC-SSE-2 เปิดหน้ารายละเอียดกลางคัน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:10:58.780Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-SSE-2-เปิดหน้ารายละเอียดกลางคัน/attachments/marks-921949c86b6ca7775e29c918ac031bae0fbbc663.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-SSE-2-เปิดหน้ารายละเอียดกลางคัน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a2d4560877fcfdd0d04-c4112554613cee01a24d",
+          "file": "02-sse-ui.spec.ts",
+          "line": 75,
+          "column": 1
+        },
+        {
+          "title": "TC-UI-1 แถวผลครบและอัปเดตเอง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6081,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:07.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-UI-1-แถวผลครบและอัปเดตเอง/attachments/marks-58a4d0e9bc235d5d52322001bbf71d3539142dfc.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-UI-1-แถวผลครบและอัปเดตเอง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a2d4560877fcfdd0d04-38d074cac5d96f14989d",
+          "file": "02-sse-ui.spec.ts",
+          "line": 106,
+          "column": 1
+        },
+        {
+          "title": "TC-UI-2 300 แถวในหน้าเดียว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14472,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:14.015Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-UI-2-300-แถวในหน้าเดียว/attachments/marks-65767d841796908756c3be1ed2f9a1fd635250f1.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02-sse-ui-TC-UI-2-300-แถวในหน้าเดียว/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7a2d4560877fcfdd0d04-002f11eb343a53f9e13c",
+          "file": "02-sse-ui.spec.ts",
+          "line": 147,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "02b-ui390.spec.ts",
+      "file": "02b-ui390.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-UI-3 จอ 390 px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 13,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 14184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:17:53.912Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02b-ui390-TC-UI-3-จอ-390-px/attachments/marks-bd2a8ad2beb67003e0ac1bbc125f695a1df8061e.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/02b-ui390-TC-UI-3-จอ-390-px/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1c82d825fef62496319c-ad74ca7a17322732f641",
+          "file": "02b-ui390.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "03-auth-g1-g3.spec.ts",
+      "file": "03-auth-g1-g3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-AUTH-1 ล็อกอินและ cookie",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5579,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:28.511Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-AUTH-1-ล็อกอินและ-cookie/attachments/marks-f9d7c64908d62445770d392b369f1f66b927b646.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-AUTH-1-ล็อกอินและ-cookie/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-bb27646a41f6b18642c5",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-1 G1 เส้นล่าง 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:34.101Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-1-G1-เส้นล่าง-0/attachments/marks-71bdc14018faba39aa179071abc215f38a03d4b1.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-1-G1-เส้นล่าง-0/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-ab5e7a14d4ea97d8bb83",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-2 G1 รับ 1 · 29 · 30",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9635,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:38.092Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-2-G1-รับ-1-·-29-·-30/attachments/marks-17220fd0b75b5d492e0007c1fbd6891c75811e28.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-2-G1-รับ-1-·-29-·-30/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-7e442d5349100f765d9b",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "TC-G1-3 G1 เส้นบน 31",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:47.734Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-3-G1-เส้นบน-31/attachments/marks-2014be10746dbbff91186999024788a8acefaefb.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G1-3-G1-เส้นบน-31/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-342478029c2352f768c1",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 115,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-1 G2 เส้นบน 499 · 500 · 501",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3369,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:50.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-1-G2-เส้นบน-499-·-500-·-501/attachments/marks-afa203baf8970c97ce9d590fa9e648965d91d4e6.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-1-G2-เส้นบน-499-·-500-·-501/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-e43c26c29ae16af88e7b",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 130,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-2 G2 เส้นล่าง บรรทัดว่าง 1 ตัวอักษร และ CRLF",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4809,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:54.126Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-2-G2-เ-357bc-ทัดว่าง-1-ตัวอักษร-และ-CRLF/attachments/marks-39d3b6d35b429b0ad7b737b527cbbac34085c53b.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-2-G2-เ-357bc-ทัดว่าง-1-ตัวอักษร-และ-CRLF/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-2087c0446b230fed0032",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 149,
+          "column": 1
+        },
+        {
+          "title": "TC-G2-3 G2 ส่วนนำไม่นับ และนับ code point",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5375,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:11:58.942Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-3-G2-ส่วนนำไม่นับ-และนับ-code-point/attachments/marks-44d9d84abcae003734a60b8d55b9ceb98cd35723.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G2-3-G2-ส่วนนำไม่นับ-และนับ-code-point/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-c127e748d5935d5edaca",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 180,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-1 G3 ด่วน 4 · 5 และชุดปกติเทียบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5268,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:04.325Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G3-1-G3-ด่วน-4-·-5-และชุดปกติเทียบ/attachments/marks-71bc79f95c7275b5e1a088aa48c0dfb1b3bd8c1f.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G3-1-G3-ด่วน-4-·-5-และชุดปกติเทียบ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-1face8798666110ac8e6",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 210,
+          "column": 1
+        },
+        {
+          "title": "TC-G3-2 G3 ด่วน 6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:09.600Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G3-2-G3-ด่วน-6/attachments/marks-4d436d4f08bc23295c16d31dbd129f5790c1be52.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/03-auth-g1-g3-TC-G3-2-G3-ด่วน-6/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "602b128f4901bfbb6d9a-e9ebdcffa1afc783d8b6",
+          "file": "03-auth-g1-g3.spec.ts",
+          "line": 234,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-g4-g6.spec.ts",
+      "file": "04-g4-g6.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G4-1 G4 ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:13.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G4-1-G4-ด่วนติดกันไม่เกิน-4-ขณะมีปกติรอ/attachments/marks-a9c7b4496be224844ec46ba7da1aded034068687.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G4-1-G4-ด่วนติดกันไม่เกิน-4-ขณะมีปกติรอ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-b20851c68c022d244337",
+          "file": "04-g4-g6.spec.ts",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "TC-G4-2 G4 ไม่มีปกติรอ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6031,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:20.980Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G4-2-G4-ไม่มีปกติรอ/attachments/marks-77af28ff9457d4966960414948d4d43a4579ee7d.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G4-2-G4-ไม่มีปกติรอ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-e91177c8c6eb330292bf",
+          "file": "04-g4-g6.spec.ts",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-1 G5 ลองซ้ำ 3 ครั้ง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8027,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:27.018Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G5-1-G5-ลองซ้ำ-3-ครั้ง/attachments/marks-158767e80be84f6c2639afcad817b28e3abc64a1.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G5-1-G5-ลองซ้ำ-3-ครั้ง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-b679eedfe5cc1db8e0b8",
+          "file": "04-g4-g6.spec.ts",
+          "line": 78,
+          "column": 1
+        },
+        {
+          "title": "TC-G5-2 G5 ส่งรายการ ERROR ใหม่",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7705,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:35.056Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G5-2-G5-ส่งรายการ-ERROR-ใหม่/attachments/marks-8b93bc34d6b23a35194792df401dc239040bb171.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G5-2-G5-ส่งรายการ-ERROR-ใหม่/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-705e65a35c03c8ad41ce",
+          "file": "04-g4-g6.spec.ts",
+          "line": 108,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7007,
+                  "error": {
+                    "message": "Error: TC-G6-1 · ด่วนไม่ถูกกัน · P = 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 30×6 + 19 + 1: ได้ \\\"201,201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"199\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด (reviewer): ได้ \\\"204\\\" คาด \\\"205\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-1 · ด่วนไม่ถูกกัน · P = 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 30×6 + 19 + 1: ได้ \\\"201,201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"199\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด (reviewer): ได้ \\\"204\\\" คาด \\\"205\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:166:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G6-1 · ด่วนไม่ถูกกัน · P = 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 30×6 + 19 + 1: ได้ \\\"201,201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"199\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด (reviewer): ได้ \\\"204\\\" คาด \\\"205\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:166:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:42.769Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/attachments/marks-869981f4afd4eac7064a9880ff025238b3e45ec4.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-b9ec1a4de932abc2d3b2",
+          "file": "04-g4-g6.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 G6 สูตร Retry-After",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33639,
+                  "error": {
+                    "message": "Error: TC-G6-2 · Retry-After = max(60, ⌈เกิน÷8⌉×60)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"เติม P = 200: ได้ \\\"201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 8: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 9: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 120\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error บอก 2 นาที: ได้ \\\"\\\" คาด \\\"มี \\\"2 นาที\\\"\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด: ได้ \\\"197\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-2 · Retry-After = max(60, ⌈เกิน÷8⌉×60)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"เติม P = 200: ได้ \\\"201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 8: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 9: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 120\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error บอก 2 นาที: ได้ \\\"\\\" คาด \\\"มี \\\"2 นาที\\\"\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด: ได้ \\\"197\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:190:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G6-2 · Retry-After = max(60, ⌈เกิน÷8⌉×60)\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"เติม P = 200: ได้ \\\"201,201,201,201,201,201,429\\\" คาด \\\"201 ทุกชุด\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 8: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 9: HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 120\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error บอก 2 นาที: ได้ \\\"\\\" คาด \\\"มี \\\"2 นาที\\\"\\\"\",\u001b[39m\n\u001b[31m+   \"รายการทั้งหมด: ได้ \\\"197\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:190:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:12:51.357Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/attachments/marks-69ede7e906748059776f55914a8be860749365ba.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-a8ab52ccf49fb0f9a279",
+          "file": "04-g4-g6.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 37341,
+                  "error": {
+                    "message": "Error: TC-G6-3 · telemetry-pending = 16 PROCESSING + 184 QUEUED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 4 (P + n = 200): ได้ \\\"429\\\" คาด \\\"201\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 1 (P + n = 201) HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error: ได้ \\\"\\\" คาด \\\"มีข้อความ\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"181\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-3 · telemetry-pending = 16 PROCESSING + 184 QUEUED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 4 (P + n = 200): ได้ \\\"429\\\" คาด \\\"201\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 1 (P + n = 201) HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error: ได้ \\\"\\\" คาด \\\"มีข้อความ\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"181\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:226:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G6-3 · telemetry-pending = 16 PROCESSING + 184 QUEUED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"ปกติ 4 (P + n = 200): ได้ \\\"429\\\" คาด \\\"201\\\"\",\u001b[39m\n\u001b[31m+   \"ปกติ 1 (P + n = 201) HTTP / Retry-After: ได้ \\\"201 / null\\\" คาด \\\"429 / 60\\\"\",\u001b[39m\n\u001b[31m+   \"submit-error: ได้ \\\"\\\" คาด \\\"มีข้อความ\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"181\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:226:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:13:26.803Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/attachments/marks-24c72d8fee6eed57c00efd0abad6b5d2c780e078.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-adf28a245b03c253243b",
+          "file": "04-g4-g6.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 8,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 22343,
+                  "error": {
+                    "message": "Error: TC-G6-4 · ล็อกกันรับเกิน 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff1 20 / staff2 20 พร้อมกัน: ได้ \\\"429 / 429\\\" คาด \\\"201 + 429\\\"\",\u001b[39m\n\u001b[31m+   \"result-row (reviewer1): ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G6-4 · ล็อกกันรับเกิน 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff1 20 / staff2 20 พร้อมกัน: ได้ \\\"429 / 429\\\" คาด \\\"201 + 429\\\"\",\u001b[39m\n\u001b[31m+   \"result-row (reviewer1): ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:259:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G6-4 · ล็อกกันรับเกิน 200\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 5\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"staff1 20 / staff2 20 พร้อมกัน: ได้ \\\"429 / 429\\\" คาด \\\"201 + 429\\\"\",\u001b[39m\n\u001b[31m+   \"result-row (reviewer1): ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+   \"telemetry-pending: ได้ \\\"180\\\" คาด \\\"200\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:259:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:14:05.919Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/attachments/marks-1c7989d97c67ee5c3e4975562067a3b64e172473.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-9f85d72e0a005f516c35",
+          "file": "04-g4-g6.spec.ts",
+          "line": 239,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-g8-g12.spec.ts",
+      "file": "05-g8-g12.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G8-1 G8 ความยาวเหตุผล และเก็บประวัติ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:14:30.194Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G8-1-G8-ความยาวเหตุผล-และเก็บประวัติ/attachments/marks-8aa01d7a9eb39ada5dc15ab0137aba07c16383d0.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G8-1-G8-ความยาวเหตุผล-และเก็บประวัติ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-e1231d7cdade38f4fcc3",
+          "file": "05-g8-g12.spec.ts",
+          "line": 64,
+          "column": 1
+        },
+        {
+          "title": "TC-G8-2 G8 ผู้ตรวจทานเท่านั้น และสถานะที่แก้ได้",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5574,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:14:38.110Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G8-2-G8-ผู้ตรวจทานเท่านั้น-และสถานะที่แก้ได้/attachments/marks-dec064e8ec0779ce350347b0f3bb7b780892756d.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G8-2-G8-ผู้ตรวจทานเท่านั้น-และสถานะที่แก้ได้/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-9f1cbc68eedcb987759b",
+          "file": "05-g8-g12.spec.ts",
+          "line": 119,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 9,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10779,
+                  "error": {
+                    "message": "Error: TC-G9-1 · U1 60.0 · U2 NA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2 total / invalid: ได้ \\\"2 / 0\\\" คาด \\\"2 / 2\\\"\",\u001b[39m\n\u001b[31m+   \"U2 ok-rate / alert: ได้ \\\"100.0 / none\\\" คาด \\\"NA / none\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G9-1 · U1 60.0 · U2 NA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2 total / invalid: ได้ \\\"2 / 0\\\" คาด \\\"2 / 2\\\"\",\u001b[39m\n\u001b[31m+   \"U2 ok-rate / alert: ได้ \\\"100.0 / none\\\" คาด \\\"NA / none\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:177:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G9-1 · U1 60.0 · U2 NA\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2 total / invalid: ได้ \\\"2 / 0\\\" คาด \\\"2 / 2\\\"\",\u001b[39m\n\u001b[31m+   \"U2 ok-rate / alert: ได้ \\\"100.0 / none\\\" คาด \\\"NA / none\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:177:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:14:43.695Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/attachments/marks-e0f902dbd8df4f2a8207850d3612ea94733aed90.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-869d7f8c7251690226cb",
+          "file": "05-g8-g12.spec.ts",
+          "line": 165,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-2 G9 ใช้สถานะหลังแก้ผล และสีแดง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7123,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:14:55.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-2-G9-ใช้สถานะหลังแก้ผล-และสีแดง/attachments/marks-46530446422fab3765ba02631683b0c62d85cb54.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-2-G9-ใช้สถานะหลังแก้ผล-และสีแดง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-b4f905b34da24148f209",
+          "file": "05-g8-g12.spec.ts",
+          "line": 187,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-3 G9 การปัดครึ่งขึ้น ผ่านหน้าเว็บ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10316,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:15:03.198Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-3-G9-การปัดครึ่งขึ้น-ผ่านหน้าเว็บ/attachments/marks-b925b4660a6039501375e9fdfe88e498a7af9957.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-3-G9-การปัดครึ่งขึ้น-ผ่านหน้าเว็บ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-b899f0bce835f661992e",
+          "file": "05-g8-g12.spec.ts",
+          "line": 205,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-4 G9 เส้นวันตามเวลาไทย",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15640,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:15:13.525Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-4-G9-เส้นวันตามเวลาไทย/attachments/marks-bcc07c707d3b71a4afcd7f4715fa25d7afb37316.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-4-G9-เส้นวันตามเวลาไทย/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-3a05b6efc78474a608d8",
+          "file": "05-g8-g12.spec.ts",
+          "line": 231,
+          "column": 1
+        },
+        {
+          "title": "TC-G9-5 G9 ไม่นับ ERROR และรายการที่ยังไม่จบ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10288,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:15:29.173Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-5-G9-ไม่นับ-ERROR-และรายการที่ยังไม่จบ/attachments/marks-87049b7bc08f6b335904e15f0c498a70cb010326.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G9-5-G9-ไม่นับ-ERROR-และรายการที่ยังไม่จบ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-f911e51b66a918209db2",
+          "file": "05-g8-g12.spec.ts",
+          "line": 258,
+          "column": 1
+        },
+        {
+          "title": "TC-G10-1 G10 เส้น 59.9 และ 60.1 ผ่านหน้าเว็บ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10837,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:15:39.469Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G10-1-G10-เส้น-59-9-และ-60-1-ผ่านหน้าเว็บ/attachments/marks-79c7a3b272feb78f8d08af5e693a3e54bf67f8e0.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G10-1-G10-เส้น-59-9-และ-60-1-ผ่านหน้าเว็บ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-62aab4911e44e3d1c839",
+          "file": "05-g8-g12.spec.ts",
+          "line": 284,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 G11 ไฟล์ CSV",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 10,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15656,
+                  "error": {
+                    "message": "Error: TC-G11-1 · CSV ตรงกับ report-row\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2: ได้ \\\"2026-12-21,U2,2,2,0,0,0,0,100.0\\\" คาด \\\"2026-12-21,U2,2,0,0,0,2,0,NA\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-G11-1 · CSV ตรงกับ report-row\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2: ได้ \\\"2026-12-21,U2,2,2,0,0,0,0,100.0\\\" คาด \\\"2026-12-21,U2,2,0,0,0,2,0,NA\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:338:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-G11-1 · CSV ตรงกับ report-row\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"U2: ได้ \\\"2026-12-21,U2,2,2,0,0,0,0,100.0\\\" คาด \\\"2026-12-21,U2,2,0,0,0,2,0,NA\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:338:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:15:50.314Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/attachments/marks-2aa2c187b0d4af1e2e9ba4d638774abdc749a0d1.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-aceab113b89871984d47",
+          "file": "05-g8-g12.spec.ts",
+          "line": 302,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-1 G12 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7034,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:16:07.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-1-G12-ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง/attachments/marks-f996cfc7f274f0016b2397d5737ca3ee2fbdd998.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-1-G12-ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-a81afa0e01df5cb8e832",
+          "file": "05-g8-g12.spec.ts",
+          "line": 341,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-2 G12 ผู้ดูแลระบบดู telemetry อย่างเดียว",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5700,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:16:14.575Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-2-G12-ผู้ดูแลระบบดู-telemetry-อย่างเดียว/attachments/marks-969448b334817ac49428f9fba43bd426616bb0dc.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-2-G12-ผู้ดูแลระบบดู-telemetry-อย่างเดียว/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-e3e913010a635c8e69ef",
+          "file": "05-g8-g12.spec.ts",
+          "line": 381,
+          "column": 1
+        },
+        {
+          "title": "TC-G12-3 G12 หน้าที่ไม่ใช่สิทธิ์",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:16:20.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-3-G12-หน้าที่ไม่ใช่สิทธิ์/attachments/marks-87b01c9d90cf08ee759f213db5457439ecefdc69.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/05-g8-g12-TC-G12-3-G12-หน้าที่ไม่ใช่สิทธิ์/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-760e7ea23b7f2e9aecfd",
+          "file": "05-g8-g12.spec.ts",
+          "line": 421,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "06-tel-sec-trn.spec.ts",
+      "file": "06-tel-sec-trn.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-TEL-1 กระจายงาน 2 upstream และ telemetry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10339,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:16:24.158Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TEL-1-กระจายงาน-2-upstream-และ-telemetry/attachments/marks-23399564ba0a4cad118430c41564dcc6098e7168.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TEL-1-กระจายงาน-2-upstream-และ-telemetry/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4ad4a6e1309db3b0fdf-899e1b0c44b56b06d67c",
+          "file": "06-tel-sec-trn.spec.ts",
+          "line": 18,
+          "column": 1
+        },
+        {
+          "title": "TC-TEL-2 Failover เมื่อ upstream ดับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34611,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:16:34.506Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TEL-2-Failover-เมื่อ-upstream-ดับ/attachments/marks-f37f08ddf0ab6a4e9c8ab90dbe0daa2cc80eb77c.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TEL-2-Failover-เมื่อ-upstream-ดับ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4ad4a6e1309db3b0fdf-6daf075e77591d08a74d",
+          "file": "06-tel-sec-trn.spec.ts",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "TC-SEC-1 key ความลับ และ config ฝั่ง GPU",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:17:09.124Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-SEC-1-key-ความลับ-และ-config-ฝั่ง-GPU/attachments/marks-66c0d0f962e098cbbb4ef43fe959e12fb5a27152.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-SEC-1-key-ความลับ-และ-config-ฝั่ง-GPU/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f4ad4a6e1309db3b0fdf-34817172a08ffcc34e13",
+          "file": "06-tel-sec-trn.spec.ts",
+          "line": 100,
+          "column": 1
+        },
+        {
+          "title": "TC-TRN-1 split จาก SEED คำนวณซ้ำได้",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 11,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3357,
+                  "error": {
+                    "message": "Error: TC-TRN-1 · split.json เทียบกับ SEED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"NONCE (env NONCE หรือ hw/NONCE): ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+   \"hw/results/train/split.json: ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: TC-TRN-1 · split.json เทียบกับ SEED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"NONCE (env NONCE หรือ hw/NONCE): ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+   \"hw/results/train/split.json: ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/06-tel-sec-trn.spec.ts:196:3",
+                    "location": {
+                      "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                      "column": 37,
+                      "line": 286
+                    },
+                    "snippet": "   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                        "column": 37,
+                        "line": 286
+                      },
+                      "message": "Error: TC-TRN-1 · split.json เทียบกับ SEED\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"NONCE (env NONCE หรือ hw/NONCE): ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+   \"hw/results/train/split.json: ได้ \\\"ไม่มี\\\" คาด \\\"มี\\\"\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n   at ../lib/helpers.ts:286\n\n  284 |   if (assert) {\n  285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ \"${r.actual}\" คาด \"${r.expected}\"`);\n> 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);\n      |                                     ^\n  287 |   }\n  288 | }\n  289 |\n    at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)\n    at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/06-tel-sec-trn.spec.ts:196:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:17:18.903Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/attachments/marks-5be414b1260eb9cbb1c1ec55bab0da113f39d9e8.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/video.webm"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts",
+                    "column": 37,
+                    "line": 286
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "f4ad4a6e1309db3b0fdf-4322688f38b3a0e59552",
+          "file": "06-tel-sec-trn.spec.ts",
+          "line": 160,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "99-env.spec.ts",
+      "file": "99-env.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ENV-1 เปิดระบบ 3 คำสั่ง และ build-stamp",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 1200000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 12,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28008,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:17:23.933Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/99-env-TC-ENV-1-เปิดระบบ-3-คำสั่ง-และ-build-stamp/attachments/marks-7850d7f52b5bf14e3b5d70e966778e94062fc21c.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out/99-env-TC-ENV-1-เปิดระบบ-3-คำสั่ง-และ-build-stamp/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6624d57b3419e3b1961c-3d4cb77f264bc1c27201",
+          "file": "99-env.spec.ts",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T21:09:14.467Z",
+    "duration": 533919.25,
+    "expected": 47,
+    "skipped": 0,
+    "unexpected": 12,
+    "flaky": 0
+  }
+}

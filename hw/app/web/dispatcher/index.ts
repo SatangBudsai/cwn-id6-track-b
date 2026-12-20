@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import type { PoolClient } from 'pg';
 import {
   ATTEMPT_TIMEOUT_MS, MAX_ATTEMPTS, RETRY_DELAY_MS,
-  chooseGroup, computeStatus, confPctFromLogprob, messageLength, nextUrgentStreak, replyLength,
+  chooseGroup, computeStatus, confPctFromLogprob, messageLength, nextUrgentStreak, normalizeCategory, replyLength,
   type AiMode, type Group,
 } from '../lib/rules';
 import { emitItem, getBus, onControl } from '../lib/bus';
@@ -446,7 +446,8 @@ export function parseAnswer(rawText: string, tokens: readonly TokenSpan[]) {
   let j: any;
   try { j = JSON.parse(rawText.trim()); } catch { return null; }
   if (!j || typeof j !== 'object' || Array.isArray(j)) return null;
-  const category = typeof j.category === 'string' ? j.category : null;
+  // PROBLEM หัวข้อ 4: เก็บค่าที่แปลงแล้ว (ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย) · ค่านอก 11 หมวดเก็บตามจริงหลังแปลง
+  const category = normalizeCategory(j.category);
   const intent = typeof j.intent === 'string' ? j.intent : null;
   const reply = typeof j.reply === 'string' ? j.reply : '';
   const conf_pct = confPctFromTokens(rawText, tokens);

@@ -1,4 +1,8 @@
 # ai/train · ติดตั้งบนเครื่องที่เช่า (torch มากับ image CUDA แล้ว)
+# ติดตั้งใน venv ของการเทรน แยกจาก venv ของ vLLM (ดู README.md หัวข้อ "ติดตั้ง"):
+#   python3 -m venv --system-site-packages ~/venv-train && ~/venv-train/bin/pip install -r requirements.txt
+# vllm 0.35.0 ล็อก torch==2.14.0 และ transformers>=5.16.1,<5.26 · ถ้าติดตั้งรวมกันจะถอด torch ของ image ออก
+# โค้ดเทรนรองรับ transformers 5 (ใช้ warmup_steps · ไม่ตั้ง HF_HUB_OFFLINE · ส่ง dtype= แทน torch_dtype=)
 # eval_val.py · check_outputs.py · common.py ใช้แค่ไลบรารีมาตรฐาน
 torch>=2.3
 transformers>=4.51

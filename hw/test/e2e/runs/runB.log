@@ -1,0 +1,146 @@
+npm notice run supporttriage-e2e@1.0.0 npx
+npm notice run 'playwright' test
+
+Running 59 tests using 1 worker
+
+  ✓   1 tests/01-rules.spec.ts:28:3 › TC-R1-1 R1 ต่ำกว่าเส้น 75 (4.9s)
+  ✓   2 tests/01-rules.spec.ts:28:3 › TC-R1-2 R1 เท่ากับเส้น 75 (4.8s)
+  ✓   3 tests/01-rules.spec.ts:28:3 › TC-R1-3 R1 สูงกว่าเส้น 75 (4.9s)
+  ✓   4 tests/01-rules.spec.ts:28:3 › TC-R1-4 R1 หมวด CANCEL (7.0s)
+  ✓   5 tests/01-rules.spec.ts:28:3 › TC-R1-5 R1 หมวด PAYMENT (8.5s)
+  ✓   6 tests/01-rules.spec.ts:28:3 › TC-R2-1 R2 ต่ำกว่าเส้น 60 (6.2s)
+  ✓   7 tests/01-rules.spec.ts:28:3 › TC-R2-2 R2 เท่ากับเส้น 60 (5.1s)
+  ✓   8 tests/01-rules.spec.ts:28:3 › TC-R2-3 R2 สูงกว่าเส้น 60 (5.0s)
+  ✓   9 tests/01-rules.spec.ts:28:3 › TC-R3-1 R3 ต่ำกว่าเส้น 20 (3.8s)
+  ✓  10 tests/01-rules.spec.ts:28:3 › TC-R3-2 R3 เท่ากับเส้น 20 (3.7s)
+  ✓  11 tests/01-rules.spec.ts:28:3 › TC-R3-3 R3 สูงกว่าเส้น 20 (4.1s)
+  ✓  12 tests/01-rules.spec.ts:28:3 › TC-R4-1 R4 L = 4 (5.0s)
+  ✓  13 tests/01-rules.spec.ts:28:3 › TC-R4-2 R4 L = 5 (5.1s)
+  ✓  14 tests/01-rules.spec.ts:28:3 › TC-R4-3 R4 L = 6 (4.9s)
+  ✓  15 tests/01-rules.spec.ts:28:3 › TC-R4-4 R4 หมวดนอกรายการ (5.0s)
+  ✓  16 tests/01-rules.spec.ts:28:3 › TC-PRI-1 G7 R1 ชนกับ R3 (3.7s)
+  ✓  17 tests/01-rules.spec.ts:28:3 › TC-PRI-2 G7 R1 ชนกับ R4 (4.8s)
+  ✘  18 tests/01-rules.spec.ts:28:3 › TC-R4-5 หมวดตัวพิมพ์เล็ก (4.8s)
+  ✓  19 tests/01-rules.spec.ts:52:1 › TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L (6.0s)
+  ✓  20 tests/01-rules.spec.ts:70:1 › TC-RX-1 ค่าขอบเสริมของ R1–R3 (5.3s)
+  ✓  21 tests/02-sse-ui.spec.ts:39:1 › TC-SSE-1 สตรีมคำตอบร่าง (4.5s)
+  ✓  22 tests/02-sse-ui.spec.ts:75:1 › TC-SSE-2 เปิดหน้ารายละเอียดกลางคัน (9.3s)
+  ✓  23 tests/02-sse-ui.spec.ts:106:1 › TC-UI-1 แถวผลครบและอัปเดตเอง (6.2s)
+  ✓  24 tests/02-sse-ui.spec.ts:147:1 › TC-UI-2 300 แถวในหน้าเดียว (16.8s)
+  ✓  25 tests/03-auth-g1-g3.spec.ts:19:1 › TC-AUTH-1 ล็อกอินและ cookie (7.8s)
+  ✓  26 tests/03-auth-g1-g3.spec.ts:65:1 › TC-G1-1 G1 เส้นล่าง 0 (5.2s)
+  ✓  27 tests/03-auth-g1-g3.spec.ts:87:1 › TC-G1-2 G1 รับ 1 · 29 · 30 (10.6s)
+  ✓  28 tests/03-auth-g1-g3.spec.ts:115:1 › TC-G1-3 G1 เส้นบน 31 (3.4s)
+  ✓  29 tests/03-auth-g1-g3.spec.ts:130:1 › TC-G2-1 G2 เส้นบน 499 · 500 · 501 (4.0s)
+  ✓  30 tests/03-auth-g1-g3.spec.ts:149:1 › TC-G2-2 G2 เส้นล่าง บรรทัดว่าง 1 ตัวอักษร และ CRLF (5.2s)
+  ✓  31 tests/03-auth-g1-g3.spec.ts:180:1 › TC-G2-3 G2 ส่วนนำไม่นับ และนับ code point (5.8s)
+  ✓  32 tests/03-auth-g1-g3.spec.ts:210:1 › TC-G3-1 G3 ด่วน 4 · 5 และชุดปกติเทียบ (5.6s)
+  ✓  33 tests/03-auth-g1-g3.spec.ts:234:1 › TC-G3-2 G3 ด่วน 6 (3.9s)
+  ✓  34 tests/04-g4-g6.spec.ts:28:1 › TC-G4-1 G4 ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ (9.2s)
+  ✓  35 tests/04-g4-g6.spec.ts:57:1 › TC-G4-2 G4 ไม่มีปกติรอ (7.4s)
+  ✓  36 tests/04-g4-g6.spec.ts:78:1 › TC-G5-1 G5 ลองซ้ำ 3 ครั้ง (8.3s)
+  ✓  37 tests/04-g4-g6.spec.ts:108:1 › TC-G5-2 G5 ส่งรายการ ERROR ใหม่ (9.0s)
+  ✓  38 tests/04-g4-g6.spec.ts:141:1 › TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน (7.5s)
+  ✓  39 tests/04-g4-g6.spec.ts:176:1 › TC-G6-2 G6 สูตร Retry-After (3.0s)
+  ✓  40 tests/04-g4-g6.spec.ts:199:1 › TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ (11.1s)
+  ✓  41 tests/04-g4-g6.spec.ts:239:1 › TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน (7.9s)
+  ✓  42 tests/05-g8-g12.spec.ts:64:1 › TC-G8-1 G8 ความยาวเหตุผล และเก็บประวัติ (8.1s)
+  ✓  43 tests/05-g8-g12.spec.ts:119:1 › TC-G8-2 G8 ผู้ตรวจทานเท่านั้น และสถานะที่แก้ได้ (5.9s)
+  ✓  44 tests/05-g8-g12.spec.ts:165:1 › TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0 (11.4s)
+  ✓  45 tests/05-g8-g12.spec.ts:187:1 › TC-G9-2 G9 ใช้สถานะหลังแก้ผล และสีแดง (7.3s)
+  ✓  46 tests/05-g8-g12.spec.ts:205:1 › TC-G9-3 G9 การปัดครึ่งขึ้น ผ่านหน้าเว็บ (10.7s)
+  ✓  47 tests/05-g8-g12.spec.ts:231:1 › TC-G9-4 G9 เส้นวันตามเวลาไทย (16.1s)
+  ✓  48 tests/05-g8-g12.spec.ts:258:1 › TC-G9-5 G9 ไม่นับ ERROR และรายการที่ยังไม่จบ (10.8s)
+  ✓  49 tests/05-g8-g12.spec.ts:284:1 › TC-G10-1 G10 เส้น 59.9 และ 60.1 ผ่านหน้าเว็บ (12.2s)
+  ✓  50 tests/05-g8-g12.spec.ts:302:1 › TC-G11-1 G11 ไฟล์ CSV (16.2s)
+  ✓  51 tests/05-g8-g12.spec.ts:341:1 › TC-G12-1 G12 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง (7.2s)
+  ✓  52 tests/05-g8-g12.spec.ts:381:1 › TC-G12-2 G12 ผู้ดูแลระบบดู telemetry อย่างเดียว (6.1s)
+  ✓  53 tests/05-g8-g12.spec.ts:421:1 › TC-G12-3 G12 หน้าที่ไม่ใช่สิทธิ์ (4.3s)
+  ✓  54 tests/06-tel-sec-trn.spec.ts:18:1 › TC-TEL-1 กระจายงาน 2 upstream และ telemetry (13.8s)
+  ✓  55 tests/06-tel-sec-trn.spec.ts:52:1 › TC-TEL-2 Failover เมื่อ upstream ดับ (42.1s)
+  ✓  56 tests/06-tel-sec-trn.spec.ts:100:1 › TC-SEC-1 key ความลับ และ config ฝั่ง GPU (10.6s)
+  ✘  57 tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ (3.4s)
+  ✓  58 tests/99-env.spec.ts:50:1 › TC-ENV-1 เปิดระบบ 3 คำสั่ง และ build-stamp (30.8s)
+  ✓  59 tests/02b-ui390.spec.ts:7:1 › TC-UI-3 จอ 390 px (14.8s)
+
+
+  1) tests/01-rules.spec.ts:28:3 › TC-R4-5 หมวดตัวพิมพ์เล็ก ────────────────────────────────────────
+
+    Error: TC-R4-5 · [[refund:90:120]] refund please → ALERT
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "data-status: ได้ \"INVALID\" คาด \"ALERT\"",
+    +   "data-original-status: ได้ \"INVALID\" คาด \"ALERT\"",
+    +   "row-category: ได้ \"refund\" คาด \"REFUND\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    test-results/out/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/attachments/marks-abaa8bba991e4b1a08e9878be085acd71b569640.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/out/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/out/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/error-context.md
+
+  2) tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ ──────────────────────
+
+    Error: TC-TRN-1 · split.json เทียบกับ SEED
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "NONCE (env NONCE หรือ hw/NONCE): ได้ \"ไม่มี\" คาด \"มี\"",
+    +   "hw/results/train/split.json: ได้ \"ไม่มี\" คาด \"มี\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/06-tel-sec-trn.spec.ts:196:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    test-results/out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/attachments/marks-6385d12db050a64027a7b754405ab9673679abbc.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    test-results/out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/error-context.md
+
+  2 failed
+    tests/01-rules.spec.ts:28:3 › TC-R4-5 หมวดตัวพิมพ์เล็ก ─────────────────────────────────────────
+    tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ ───────────────────────
+  57 passed (8.4m)
+exit 1

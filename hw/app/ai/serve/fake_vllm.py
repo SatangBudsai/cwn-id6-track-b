@@ -9,6 +9,8 @@
 คำตอบ (raw.text) = {"category": "...", "intent": "...", "reply": "..."}
   - ข้อความขึ้นต้น [[CAT:conf:len]] → ใช้ค่านั้น (conf_pct คิดจาก logprob ได้ค่านั้นพอดี)
   - ไม่มีส่วนนำ → เดาหมวดจากคำสำคัญ (triage มั่นใจกว่า base)
+  - FAKE_VLLM_BASE_MISS=DELIVERY,SHIPPING (ซ้อมเท่านั้น · ค่าเริ่มว่าง) → base ไม่รู้จักคำสำคัญของหมวดเหล่านี้
+    เพื่อจำลองว่า trained ดีกว่า baseline (ทางผ่านของ K9 · ไม่มีผลกับ triage)
 จำลอง --max-num-seqs ด้วย semaphore (คำขอเกินจำนวนจะรอคิวแบบ vLLM)
 ใช้แค่ไลบรารีมาตรฐาน: python3 fake_vllm.py --port 8001 --gpu 0 --max-num-seqs 256
 """
@@ -81,6 +83,7 @@ REPLY_BODY = {
     "CANCEL": "The cancellation fee depends on your plan and how early you cancel. I can look up the exact amount "
               "for your account before you decide.",
 }
+BASE_MISS = {c.strip().upper() for c in os.environ.get("FAKE_VLLM_BASE_MISS", "").split(",") if c.strip()}
 PREFIX_RE = re.compile(r"^\s*\[\[([A-Za-z_]+):(\d{1,3}):(\d{1,4})\]\]\s?")
 TOKEN_RE = re.compile(r" ?[A-Za-z]{1,5}| ?\d{1,3}|\\.|\s+|[^A-Za-z\d\s\\]{1,2}|.", re.S)
 
@@ -102,6 +105,8 @@ def classify(text, model):
         return cat, intent, conf, int(m.group(3))
     low = text.lower()
     for kw, cat, intent in KEYWORDS:
+        if model != "triage" and cat in BASE_MISS:
+            continue
         if kw in low:
             return cat, intent, (93 if model == "triage" else 71), None
     return "ORDER", "track_order", (64 if model == "triage" else 48), None

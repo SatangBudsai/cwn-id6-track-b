@@ -1,0 +1,13 @@
+# Playwright e2e · ไม่ commit ของที่สร้างใหม่ได้
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+# วิดีโอดิบ (ใช้ทำ GIF ใน hw/evidence/gif/ เท่านั้น)
+*.webm
+*.mp4
+# storage state / ค่าลับ
+.auth/
+*.storageState.json
+.env

@@ -1,0 +1,5 @@
+{
+  "c1": {"max_num_seqs": 1},
+  "c2": {"max_num_seqs": "<ค่าที่ใช้จริง · C2_MAX_NUM_SEQS>"},
+  "c3": {"max_num_seqs": "<ค่าที่ใช้จริง · C3_MAX_NUM_SEQS>"}
+}

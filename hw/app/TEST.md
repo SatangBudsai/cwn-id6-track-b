@@ -80,3 +80,62 @@ smoke รอบนี้: V1 5 service healthy + 4 บัญชี · V2–V6 �
 
 ### เก็บกวาด
 `docker compose -p cwn6b-fix down -v` (ลบ container · volume · network และ image `cwn6b-fix-*`) · ลบ `/workspace/plans/_tmp_b` · ลบ `web/node_modules` · `web/.next` · `__pycache__` ในโฟลเดอร์แอป
+
+## แก้ไขรอบ FIX2
+
+วันที่ 2026-12-21 · project `cwn6b-fix2` · WEB_PORT 3482 · ผลทุกข้อด้านล่างรันจริง แล้ว `docker compose -p cwn6b-fix2 down -v --rmi local` และลบของชั่วคราวทั้งหมด
+
+### สิ่งที่แก้
+| เรื่อง | ไฟล์ | แก้อะไร |
+|---|---|---|
+| 1 · NGINX ตรวจ key จาก `AI_API_KEY` | `nginx/nginx.conf` · `nginx/templates/api_key.conf.template` (ใหม่) · `docker-compose.yml` | เดิม key `mock-ai-key` เขียนตายตัวใน `map` ของ `nginx.conf` ถ้าเปลี่ยน `AI_API_KEY` ใน `.env` แล้ว NGINX จะไม่รู้ ตอนนี้ `nginx.conf` ทำแบบเดียวกับเครื่องที่เช่า (DESIGN 5.3 · `ai/serve/api_key.conf.example`) คือ `include /etc/nginx/api_key.conf` ในบล็อก server แล้ว `if ($key_ok = 0) { return 401; }` · ไฟล์ `api_key.conf` สร้างตอนเริ่ม container โดย `20-envsubst-on-templates.sh` ของ image nginx จากแม่แบบ (`NGINX_ENVSUBST_OUTPUT_DIR=/etc/nginx` · `NGINX_ENVSUBST_FILTER=^AI_API_KEY$` ให้แทนเฉพาะตัวแปรนี้) · ค่าเริ่มต้นโหมดจำลอง `${AI_API_KEY:-mock-ai-key}` ทั้ง nginx และ web (เดิม web เป็น `${AI_API_KEY:-}`) · ไม่มี key จริงในไฟล์ที่ commit |
+| 2.1 · TC-R4-5 | `web/lib/rules.ts` · `web/lib/rules.test.ts` | เพิ่ม `normalizeCategory()` (ตัดช่องว่างหัวท้าย + ตัวพิมพ์ใหญ่ · ไม่ใช่ string → `null`) และให้ `evaluateRules`/`computeStatus` แปลงก่อนตัดสิน R1–R4 ตาม PROBLEM หัวข้อ 4 (`category` = "ค่าที่โมเดลตอบ (ตัวพิมพ์ใหญ่ ตัดช่องว่างหัวท้าย)") · ค่านอก 11 หมวดยังเป็น `INVALID` (R4) · ไม่แตะค่าคงที่ของ BUG_MODE |
+| 2.1 · unit test ที่ขัดกับโจทย์ | `web/lib/rules.test.ts` (เดิมบรรทัด 136) | test เดิม `R4: หมวดว่าง/null/ตัวพิมพ์เล็ก → INVALID` คาดว่า `'order'` → `INVALID` ซึ่งขัดกับ PROBLEM หัวข้อ 4 (ต้องแปลงเป็น `ORDER` ก่อน จึงได้ `OK`) จึงเอา `'order'` ออก แล้วเพิ่ม `'   '` และ `' billing '` (ยัง `INVALID`) · เพิ่ม test `TC-R4-5` (`' refund '` 75 → ALERT · `'order'` → OK · `' Order '` 59 → WARN · `'payment\t'` 74 → WARN · `'\tcancel'` + reply 10 → ALERT · `' refund '` แต่ L 2 → INVALID) |
+| 2 · แยก venv ของ vLLM | `ai/train/README.md` · `ai/train/requirements.txt` · `ai/serve/requirements-vllm.txt` (ใหม่) · `ai/serve/cluster.sh` (ข้อความแจ้งเมื่อไม่พบ vllm) | metadata ของ vllm 0.35.0 บน PyPI (ตรวจ 2026-12-21) ล็อก `torch==2.14.0` และ `transformers>=5.16.1,<5.26.0` ถ้าติดตั้งรวมกับ venv ของการเทรน torch CUDA ของ image จะถูกแทนที่ จึงเขียนวิธีแยก `~/venv-train` (`--system-site-packages`) กับ `~/venv-vllm` แล้วเรียกผ่าน `VLLM_BIN=~/venv-vllm/bin/vllm` (ทั้ง `cluster.sh` และ `vllm_replica.sh` รองรับ `VLLM_BIN` อยู่แล้ว) · ไม่ได้แก้โค้ดเทรน |
+
+### ผลที่รันจริง
+| ขั้น | คำสั่ง | ผล |
+|---|---|---|
+| unit test | `cd web && npm test` | ผ่าน **89/89** (เดิม 88 + TC-R4-5) · test ใหม่รันกับ `rules.ts` ของ HEAD เดิม **ไม่ผ่าน** (pass 88 · fail 1) จึงยืนยันว่าจับบั๊กได้ |
+| train smoke (transformers 5) | `rm -rf ai/train/.smoke && HF_HOME=/tmp/b09hf python train.py --smoke` (venv: torch 2.16.0+cpu · transformers **5.27.1** · peft 0.22.0 · ไม่ตั้ง `HF_HUB_OFFLINE`) | เสร็จใน 48 วินาที · เลือก `epoch-2` · มีแค่ FutureWarning ว่า `gradient_checkpointing_enable` จะถูกเอาออกใน transformers 6 |
+| check_outputs | `python check_outputs.py --smoke` | **PASS 68 · FAIL 0** |
+| M3 + check ครบ | `fake_vllm.py --port 18731` แล้ว `eval_val.py --smoke --base-url http://127.0.0.1:18731` แล้ว `check_outputs.py --smoke --require-val-predictions` | **PASS 81 · FAIL 0** |
+| asset ของ Release | ตรวจ `.smoke/results/train/` (ชุดจริงคือ `<hw>/results/train/` = `C.default_out_dir(False)` · บนเครื่องเช่าตั้ง `HW_ROOT=~/hw` ได้) | `weights/adapter.tar.gz` (ภายในเป็น `adapter/` · `adapter_config.json` · `adapter_model.safetensors`) · sha256 `ed96a5fc…f87` และ bytes 44654 ใน `model-card.json` ตรงกับ `sha256sum` ของไฟล์จริง · `weights/` ถูก ignore ใน `.gitignore` ของ repository |
+| transformers ในช่วงของ vllm | venv ซ้อนที่ใช้ torch/peft ชุดเดิม + `transformers 5.25.1` (รุ่นสูงสุดที่ vllm 0.35.0 ยอมรับ) · `train.py --smoke` + `check_outputs.py --smoke` | ผ่าน **68/0** (29 วินาที) |
+| clone ชั่วคราว | `git clone` repository นี้ → คัดลอก `hw/app` ของ working tree (ไม่เอา `node_modules` `.next` `.smoke` `.env` `logs/*.log`) → commit ใน clone ชั่วคราวเท่านั้น → `git clone` อีกชั้น | commit ของ clone `53f9abd` · `git status --short --ignored` ว่าง |
+| เปิดระบบ | ใน `clone/hw/app`: `cp .env.example .env` · `COMPOSE_PROJECT_NAME=cwn6b-fix2 WEB_PORT=3482 docker compose up -d --build` (ไม่แก้ไฟล์ใด) | 5 service healthy · log ของ nginx: `Running envsubst on /etc/nginx/templates/api_key.conf.template to /etc/nginx/api_key.conf` · `nginx -t` ผ่าน |
+| NGINX 3 กรณี | `wget` ใน container nginx → `POST :8080/v1/chat/completions` | ไม่มี `Authorization` → **401** · `Bearer wrong-key` → **401** · `Bearer mock-ai-key` → **200** · เพิ่มเติม: `mock-ai-key` (ไม่มี Bearer) → 401 · `Bearer mock-ai-key-extra` → 401 · `bearer mock-ai-key` (ตัวเล็ก) → 401 · `/healthz` ไม่ใช้ key → 200 |
+| เปลี่ยน key ผ่าน env | `AI_API_KEY=fix2-custom-key docker compose up -d nginx web` | `api_key.conf` เปลี่ยนเป็น key ใหม่เอง · `Bearer mock-ai-key` → 401 · `Bearer fix2-custom-key` → 200 · web ได้ key เดียวกัน · แล้วสร้างกลับเป็นค่าเริ่มต้น |
+| smoke ครบชุด | `node test/smoke.mjs --base http://127.0.0.1:3482 --compose "docker compose -p cwn6b-fix2"` (export `COMPOSE_PROJECT_NAME` และ `WEB_PORT`) | **PASS 17 · FAIL 0 · SKIP 0** (38 วินาที) · V15 30 รายการ 2.8 วินาที upstream 14/16 nginx log 30/30 · V16 20/20 OK หลัง kill mock-ai-0 · V17 BUG_MODE=1 จับได้ 3 ข้อ |
+| nginx_access.log ของ clone | นับ status ของ `/v1/` | 200 ×105 · 401 ×6 (ตรงกับที่ยิงเองด้วย key ผิดพอดี เว็บไม่เคยได้ 401) · 500 ×6 (V10 fail2/poison) · 499 ×16 (V16 kill) |
+| TC-R4-5 end-to-end | สคริปต์ชั่วคราว: staff1 ส่ง 6 บรรทัดผ่าน `/api/submit` (mock-ai ส่ง category ตามส่วนนำตรง ๆ) | **6/6** `[[ refund :90:120]]` → ALERT · `[[order:90:120]]` → OK · `[[Payment:74:120]]` → WARN · `[[ order :59:120]]` → WARN · `[[ billing :90:120]]` → INVALID · `[[REFUND:90:120]]` → ALERT |
+
+หมายเหตุ: smoke รอบแรกได้ FAIL 17 เพราะผมสั่ง `docker compose up -d nginx web` (ตอนคืนค่า key) โดยไม่ได้ export `WEB_PORT` เว็บจึงไปเปิดที่ 3430 ตาม `.env` แทน 3482 ทุกข้อจึงต่อไม่ได้ (`fetch failed`) ไม่ใช่บั๊กของแอป · สร้าง web ใหม่ที่ 3482 แล้วรันใหม่ทั้งชุด ได้ 17/17 ตามตาราง
+
+### สิ่งที่ยังไม่ได้แก้หรือยังไม่ได้รัน
+- `Authorization` ต้องเป็น `Bearer` ตัว B ใหญ่ตรงตัว (`bearer …` ได้ 401) ตรงกับ DESIGN 5.1 และ Dispatcher ส่ง `Bearer` อยู่แล้ว · key ที่มี `"` หรือ `$` จะทำให้ config เสีย (key ที่ `cluster.sh` สร้างเป็นเลขฐาน 16 จึงไม่มีปัญหา)
+- vLLM จริงบน GPU ยังไม่ได้ติดตั้งหรือรัน (ไม่มี GPU และห้ามเช่าเครื่อง) · ข้อมูลรุ่นที่ vllm ล็อกได้จาก metadata บน PyPI เท่านั้น · ยังไม่ได้ทดสอบเทรนกับ torch 2.14.0 (ถ้าแยก venv ตามที่เขียนไว้จะไม่ต้องใช้)
+- QLoRA บน GPU จริงยังไม่ได้รัน (smoke บน CPU ใช้ LoRA กับโมเดลจิ๋ว)
+
+## แก้ไขรอบ FIX3 · TC-R4-5 ส่วนค่าที่เก็บและแสดง
+
+วันที่ 2026-12-21 · เว็บ project `cwn6b-qa` ที่ `http://127.0.0.1:3472` (`BUG_MODE=0`) · เปิดทิ้งไว้ · ยังไม่ commit
+
+### สิ่งที่แก้
+| เรื่อง | ไฟล์ | แก้อะไร |
+|---|---|---|
+| ต้นทางของค่าที่เก็บ | `web/dispatcher/index.ts` (`parseAnswer`) | เปลี่ยน `category = j.category` เป็น `normalizeCategory(j.category)` (ตัดช่องว่างหัวท้าย + ตัวพิมพ์ใหญ่ · ไม่ใช่ string → `null` · ค่านอก 11 หมวดเก็บตามจริงหลังแปลง) · ค่านี้ถูกใช้ทั้งตอนตัดสินสถานะ และบันทึกลง `answer`/`raw` จึงตรงกันทุกที่ |
+| ตอนอ่านกลับ | `web/lib/api/items.ts` (`mapItem`) | แปลงด้วยฟังก์ชันเดียวกัน ครอบคลุมแถวเก่าที่เคยเก็บตัวพิมพ์เล็ก · `/results` `/results/[id]` `/api/items` เห็นค่าเดียวกัน |
+| unit test | `web/dispatcher/dispatcher.test.ts` | เพิ่ม `TC-R4-5 parseAnswer เก็บ category ที่แปลงแล้ว` (`refund`→`REFUND` · `  Order \n`→`ORDER` · `REFUND` คงเดิม · ` billing `→`BILLING` · `   `→`''` · ไม่ใช่ string/ไม่มีช่อง→`null` · JSON เสีย→`null`) |
+
+### ผลที่รันจริง
+| ขั้น | ผล |
+|---|---|
+| `node --test lib/rules.test.ts` | ผ่าน 89/89 |
+| `docker compose up -d --build web` (รวม `next build` + type check) | build ผ่าน · เว็บ healthy |
+| Playwright ทั้งชุด 59 ข้อ 1 รอบ (7.6 นาที) | **ผ่าน 58 · ไม่ผ่าน 1** · TC-R4-5 เปลี่ยนจากไม่ผ่านเป็นผ่าน (`row-category` = `REFUND`) · TC-TRN-1 ไม่ผ่านเหมือนเดิม (แผนผิด · รอผลระยะ M/C) · อีก 57 ข้อเหมือนรอบ D |
+| `check_counts.py` | ตรงกันครบ 59 = 59 = 59 = 59 · GIF รวม 35.0 MB |
+
+### ที่ยังไม่ได้รัน
+- test ใหม่ใน `dispatcher/dispatcher.test.ts` ยังไม่ได้รันแยก (ต้องใช้ `tsx` + stack ครบ ซึ่งเครื่องนี้ไม่มี `node_modules` ในโฟลเดอร์ `web`) · พฤติกรรมเดียวกันยืนยันแล้วผ่าน TC-R4-5 บนเว็บจริง
+- `intent` ที่ PROBLEM หัวข้อ 4 ให้เป็นตัวพิมพ์เล็ก ยังไม่ได้แปลงตอนเก็บ (นอกขอบเขตงาน FIX3 ซึ่งแก้เฉพาะ `category` · ไม่มีกติกา R1–R4 ใช้ `intent`)

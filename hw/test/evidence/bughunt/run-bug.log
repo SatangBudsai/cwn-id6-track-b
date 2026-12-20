@@ -1,0 +1,531 @@
+npm notice run supporttriage-e2e@1.0.0 npx
+npm notice run 'playwright' test --reporter=list,json --output=../evidence/bughunt/raw-out
+
+Running 59 tests using 1 worker
+
+  ✓   1 tests/01-rules.spec.ts:28:3 › TC-R1-1 R1 ต่ำกว่าเส้น 75 (4.7s)
+  ✘   2 tests/01-rules.spec.ts:28:3 › TC-R1-2 R1 เท่ากับเส้น 75 (4.5s)
+  ✓   3 tests/01-rules.spec.ts:28:3 › TC-R1-3 R1 สูงกว่าเส้น 75 (4.7s)
+  ✘   4 tests/01-rules.spec.ts:28:3 › TC-R1-4 R1 หมวด CANCEL (4.6s)
+  ✘   5 tests/01-rules.spec.ts:28:3 › TC-R1-5 R1 หมวด PAYMENT (4.6s)
+  ✓   6 tests/01-rules.spec.ts:28:3 › TC-R2-1 R2 ต่ำกว่าเส้น 60 (4.5s)
+  ✓   7 tests/01-rules.spec.ts:28:3 › TC-R2-2 R2 เท่ากับเส้น 60 (4.6s)
+  ✓   8 tests/01-rules.spec.ts:28:3 › TC-R2-3 R2 สูงกว่าเส้น 60 (4.5s)
+  ✓   9 tests/01-rules.spec.ts:28:3 › TC-R3-1 R3 ต่ำกว่าเส้น 20 (3.5s)
+  ✓  10 tests/01-rules.spec.ts:28:3 › TC-R3-2 R3 เท่ากับเส้น 20 (3.7s)
+  ✓  11 tests/01-rules.spec.ts:28:3 › TC-R3-3 R3 สูงกว่าเส้น 20 (4.2s)
+  ✘  12 tests/01-rules.spec.ts:28:3 › TC-R4-1 R4 L = 4 (4.6s)
+  ✓  13 tests/01-rules.spec.ts:28:3 › TC-R4-2 R4 L = 5 (4.8s)
+  ✓  14 tests/01-rules.spec.ts:28:3 › TC-R4-3 R4 L = 6 (4.5s)
+  ✓  15 tests/01-rules.spec.ts:28:3 › TC-R4-4 R4 หมวดนอกรายการ (4.6s)
+  ✓  16 tests/01-rules.spec.ts:28:3 › TC-PRI-1 G7 R1 ชนกับ R3 (3.6s)
+  ✓  17 tests/01-rules.spec.ts:28:3 › TC-PRI-2 G7 R1 ชนกับ R4 (4.6s)
+  ✓  18 tests/01-rules.spec.ts:28:3 › TC-R4-5 หมวดตัวพิมพ์เล็ก (4.6s)
+  ✘  19 tests/01-rules.spec.ts:52:1 › TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L (4.6s)
+  ✓  20 tests/01-rules.spec.ts:70:1 › TC-RX-1 ค่าขอบเสริมของ R1–R3 (4.7s)
+  ✓  21 tests/02-sse-ui.spec.ts:39:1 › TC-SSE-1 สตรีมคำตอบร่าง (4.1s)
+  ✓  22 tests/02-sse-ui.spec.ts:75:1 › TC-SSE-2 เปิดหน้ารายละเอียดกลางคัน (9.1s)
+  ✓  23 tests/02-sse-ui.spec.ts:106:1 › TC-UI-1 แถวผลครบและอัปเดตเอง (6.1s)
+  ✓  24 tests/02-sse-ui.spec.ts:147:1 › TC-UI-2 300 แถวในหน้าเดียว (14.5s)
+  ✓  25 tests/03-auth-g1-g3.spec.ts:19:1 › TC-AUTH-1 ล็อกอินและ cookie (5.6s)
+  ✓  26 tests/03-auth-g1-g3.spec.ts:65:1 › TC-G1-1 G1 เส้นล่าง 0 (4.0s)
+  ✓  27 tests/03-auth-g1-g3.spec.ts:87:1 › TC-G1-2 G1 รับ 1 · 29 · 30 (9.6s)
+  ✓  28 tests/03-auth-g1-g3.spec.ts:115:1 › TC-G1-3 G1 เส้นบน 31 (3.0s)
+  ✓  29 tests/03-auth-g1-g3.spec.ts:130:1 › TC-G2-1 G2 เส้นบน 499 · 500 · 501 (3.4s)
+  ✓  30 tests/03-auth-g1-g3.spec.ts:149:1 › TC-G2-2 G2 เส้นล่าง บรรทัดว่าง 1 ตัวอักษร และ CRLF (4.8s)
+  ✓  31 tests/03-auth-g1-g3.spec.ts:180:1 › TC-G2-3 G2 ส่วนนำไม่นับ และนับ code point (5.4s)
+  ✓  32 tests/03-auth-g1-g3.spec.ts:210:1 › TC-G3-1 G3 ด่วน 4 · 5 และชุดปกติเทียบ (5.3s)
+  ✓  33 tests/03-auth-g1-g3.spec.ts:234:1 › TC-G3-2 G3 ด่วน 6 (3.4s)
+  ✓  34 tests/04-g4-g6.spec.ts:28:1 › TC-G4-1 G4 ด่วนติดกันไม่เกิน 4 ขณะมีปกติรอ (7.8s)
+  ✓  35 tests/04-g4-g6.spec.ts:57:1 › TC-G4-2 G4 ไม่มีปกติรอ (6.0s)
+  ✓  36 tests/04-g4-g6.spec.ts:78:1 › TC-G5-1 G5 ลองซ้ำ 3 ครั้ง (8.0s)
+  ✓  37 tests/04-g4-g6.spec.ts:108:1 › TC-G5-2 G5 ส่งรายการ ERROR ใหม่ (7.7s)
+  ✘  38 tests/04-g4-g6.spec.ts:141:1 › TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน (7.0s)
+  ✘  39 tests/04-g4-g6.spec.ts:176:1 › TC-G6-2 G6 สูตร Retry-After (33.6s)
+  ✘  40 tests/04-g4-g6.spec.ts:199:1 › TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ (37.3s)
+  ✘  41 tests/04-g4-g6.spec.ts:239:1 › TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน (22.3s)
+  ✓  42 tests/05-g8-g12.spec.ts:64:1 › TC-G8-1 G8 ความยาวเหตุผล และเก็บประวัติ (7.8s)
+  ✓  43 tests/05-g8-g12.spec.ts:119:1 › TC-G8-2 G8 ผู้ตรวจทานเท่านั้น และสถานะที่แก้ได้ (5.6s)
+  ✘  44 tests/05-g8-g12.spec.ts:165:1 › TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0 (10.8s)
+  ✓  45 tests/05-g8-g12.spec.ts:187:1 › TC-G9-2 G9 ใช้สถานะหลังแก้ผล และสีแดง (7.1s)
+  ✓  46 tests/05-g8-g12.spec.ts:205:1 › TC-G9-3 G9 การปัดครึ่งขึ้น ผ่านหน้าเว็บ (10.3s)
+  ✓  47 tests/05-g8-g12.spec.ts:231:1 › TC-G9-4 G9 เส้นวันตามเวลาไทย (15.6s)
+  ✓  48 tests/05-g8-g12.spec.ts:258:1 › TC-G9-5 G9 ไม่นับ ERROR และรายการที่ยังไม่จบ (10.3s)
+  ✓  49 tests/05-g8-g12.spec.ts:284:1 › TC-G10-1 G10 เส้น 59.9 และ 60.1 ผ่านหน้าเว็บ (10.8s)
+  ✘  50 tests/05-g8-g12.spec.ts:302:1 › TC-G11-1 G11 ไฟล์ CSV (15.7s)
+  ✓  51 tests/05-g8-g12.spec.ts:341:1 › TC-G12-1 G12 ผู้ส่งงานเห็นเฉพาะหน่วยงานตัวเอง (7.0s)
+  ✓  52 tests/05-g8-g12.spec.ts:381:1 › TC-G12-2 G12 ผู้ดูแลระบบดู telemetry อย่างเดียว (5.7s)
+  ✓  53 tests/05-g8-g12.spec.ts:421:1 › TC-G12-3 G12 หน้าที่ไม่ใช่สิทธิ์ (3.8s)
+  ✓  54 tests/06-tel-sec-trn.spec.ts:18:1 › TC-TEL-1 กระจายงาน 2 upstream และ telemetry (10.3s)
+  ✓  55 tests/06-tel-sec-trn.spec.ts:52:1 › TC-TEL-2 Failover เมื่อ upstream ดับ (34.6s)
+  ✓  56 tests/06-tel-sec-trn.spec.ts:100:1 › TC-SEC-1 key ความลับ และ config ฝั่ง GPU (9.8s)
+  ✘  57 tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ (3.4s)
+  ✓  58 tests/99-env.spec.ts:50:1 › TC-ENV-1 เปิดระบบ 3 คำสั่ง และ build-stamp (28.0s)
+  ✓  59 tests/02b-ui390.spec.ts:7:1 › TC-UI-3 จอ 390 px (14.2s)
+
+
+  1) tests/01-rules.spec.ts:28:3 › TC-R1-2 R1 เท่ากับเส้น 75 ───────────────────────────────────────
+
+    Error: TC-R1-2 · [[REFUND:75:120]] refund please → ALERT
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: ได้ \"WARN\" คาด \"ALERT\"",
+    +   "data-original-status: ได้ \"WARN\" คาด \"ALERT\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/attachments/marks-0f9b675a372df096fdc3bef9ae56d45f3147ced9.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/error-context.md
+
+  2) tests/01-rules.spec.ts:28:3 › TC-R1-4 R1 หมวด CANCEL ──────────────────────────────────────────
+
+    Error: TC-R1-4 · [[CANCEL:75:120]] cancellation fee → ALERT
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: ได้ \"WARN\" คาด \"ALERT\"",
+    +   "data-original-status: ได้ \"WARN\" คาด \"ALERT\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/attachments/marks-c0620c60966bee7f5753ecfecbda4ddb3ca93801.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/01-rules-TC-R1-4-R1-หมวด-CANCEL/error-context.md
+
+  3) tests/01-rules.spec.ts:28:3 › TC-R1-5 R1 หมวด PAYMENT ─────────────────────────────────────────
+
+    Error: TC-R1-5 · [[PAYMENT:75:120]] card declined → ALERT
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: ได้ \"WARN\" คาด \"ALERT\"",
+    +   "data-original-status: ได้ \"WARN\" คาด \"ALERT\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/attachments/marks-8863e04427bd846f25a0b20f7f82a5129361c465.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/01-rules-TC-R1-5-R1-หมวด-PAYMENT/error-context.md
+
+  4) tests/01-rules.spec.ts:28:3 › TC-R4-1 R4 L = 4 ────────────────────────────────────────────────
+
+    Error: TC-R4-1 · help → INVALID
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "data-status: ได้ \"OK\" คาด \"INVALID\"",
+    +   "data-original-status: ได้ \"OK\" คาด \"INVALID\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:48:5
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/attachments/marks-41a2a70b29f5304bd0ccdcc72e4c3ddb55ad81d9.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/01-rules-TC-R4-1-R4-L-4/error-context.md
+
+  5) tests/01-rules.spec.ts:52:1 › TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L ─────────────────────────────
+
+    Error: TC-R4-6 · ตัดช่องว่างหัวท้ายก่อนนับ L
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "บรรทัด 2 \"␣␣help␣␣\": ได้ \"OK\" คาด \"INVALID\"",
+    +   "บรรทัด 3 \"[[ORDER:90:120]]␣␣␣help␣␣\": ได้ \"OK\" คาด \"INVALID\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/01-rules.spec.ts:67:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/attachments/marks-39c41a60cdd6362151c3014c8fef654dfd57560a.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/error-context.md
+
+  6) tests/04-g4-g6.spec.ts:141:1 › TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน ──────────────────────────
+
+    Error: TC-G6-1 · ด่วนไม่ถูกกัน · P = 200
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "ปกติ 30×6 + 19 + 1: ได้ \"201,201,201,201,201,201,201,429\" คาด \"201 ทุกชุด\"",
+    +   "telemetry-pending: ได้ \"199\" คาด \"200\"",
+    +   "รายการทั้งหมด (reviewer): ได้ \"204\" คาด \"205\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:166:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/attachments/marks-869981f4afd4eac7064a9880ff025238b3e45ec4.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/error-context.md
+
+  7) tests/04-g4-g6.spec.ts:176:1 › TC-G6-2 G6 สูตร Retry-After ────────────────────────────────────
+
+    Error: TC-G6-2 · Retry-After = max(60, ⌈เกิน÷8⌉×60)
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "เติม P = 200: ได้ \"201,201,201,201,201,201,429\" คาด \"201 ทุกชุด\"",
+    +   "ปกติ 8: HTTP / Retry-After: ได้ \"201 / null\" คาด \"429 / 60\"",
+    +   "ปกติ 9: HTTP / Retry-After: ได้ \"201 / null\" คาด \"429 / 120\"",
+    +   "submit-error บอก 2 นาที: ได้ \"\" คาด \"มี \"2 นาที\"\"",
+    +   "รายการทั้งหมด: ได้ \"197\" คาด \"200\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:190:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/attachments/marks-69ede7e906748059776f55914a8be860749365ba.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/error-context.md
+
+  8) tests/04-g4-g6.spec.ts:199:1 › TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ ─────────
+
+    Error: TC-G6-3 · telemetry-pending = 16 PROCESSING + 184 QUEUED
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   "ปกติ 4 (P + n = 200): ได้ \"429\" คาด \"201\"",
+    +   "ปกติ 1 (P + n = 201) HTTP / Retry-After: ได้ \"201 / null\" คาด \"429 / 60\"",
+    +   "submit-error: ได้ \"\" คาด \"มีข้อความ\"",
+    +   "telemetry-pending: ได้ \"181\" คาด \"200\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:226:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/attachments/marks-24c72d8fee6eed57c00efd0abad6b5d2c780e078.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/error-context.md
+
+  9) tests/04-g4-g6.spec.ts:239:1 › TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน ───────────────────────────────────
+
+    Error: TC-G6-4 · ล็อกกันรับเกิน 200
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "staff1 20 / staff2 20 พร้อมกัน: ได้ \"429 / 429\" คาด \"201 + 429\"",
+    +   "result-row (reviewer1): ได้ \"180\" คาด \"200\"",
+    +   "telemetry-pending: ได้ \"180\" คาด \"200\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/04-g4-g6.spec.ts:259:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/attachments/marks-1c7989d97c67ee5c3e4975562067a3b64e172473.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/error-context.md
+
+  10) tests/05-g8-g12.spec.ts:165:1 › TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0 ─────────
+
+    Error: TC-G9-1 · U1 60.0 · U2 NA
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "U2 total / invalid: ได้ \"2 / 0\" คาด \"2 / 2\"",
+    +   "U2 ok-rate / alert: ได้ \"100.0 / none\" คาด \"NA / none\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:177:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/attachments/marks-e0f902dbd8df4f2a8207850d3612ea94733aed90.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/error-context.md
+
+  11) tests/05-g8-g12.spec.ts:302:1 › TC-G11-1 G11 ไฟล์ CSV ────────────────────────────────────────
+
+    Error: TC-G11-1 · CSV ตรงกับ report-row
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "U2: ได้ \"2026-12-21,U2,2,2,0,0,0,0,100.0\" คาด \"2026-12-21,U2,2,0,0,0,2,0,NA\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/05-g8-g12.spec.ts:338:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/attachments/marks-2aa2c187b0d4af1e2e9ba4d638774abdc749a0d1.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/error-context.md
+
+  12) tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ ─────────────────────
+
+    Error: TC-TRN-1 · split.json เทียบกับ SEED
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "NONCE (env NONCE หรือ hw/NONCE): ได้ \"ไม่มี\" คาด \"มี\"",
+    +   "hw/results/train/split.json: ได้ \"ไม่มี\" คาด \"มี\"",
+    + ]
+
+       at ../lib/helpers.ts:286
+
+      284 |   if (assert) {
+      285 |     const bad = rows.filter((r) => !r.ok).map((r) => `${r.label}: ได้ "${r.actual}" คาด "${r.expected}"`);
+    > 286 |     expect(bad, `${tc} · ${title}`).toEqual([]);
+          |                                     ^
+      287 |   }
+      288 | }
+      289 |
+        at verdict (/workspace/plans/cwn6b/repo/hw/test/e2e/lib/helpers.ts:286:37)
+        at /workspace/plans/cwn6b/repo/hw/test/e2e/tests/06-tel-sec-trn.spec.ts:196:3
+
+    attachment #1: marks (application/json) ────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/attachments/marks-5be414b1260eb9cbb1c1ec55bab0da113f39d9e8.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: video (video/webm) ──────────────────────────────────────────────────────────────
+    ../evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/video.webm
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/bughunt/raw-out/06-tel-sec-trn-TC-TRN-1-split-จาก-SEED-คำนวณซ้ำได้/error-context.md
+
+  12 failed
+    tests/01-rules.spec.ts:28:3 › TC-R1-2 R1 เท่ากับเส้น 75 ────────────────────────────────────────
+    tests/01-rules.spec.ts:28:3 › TC-R1-4 R1 หมวด CANCEL ───────────────────────────────────────────
+    tests/01-rules.spec.ts:28:3 › TC-R1-5 R1 หมวด PAYMENT ──────────────────────────────────────────
+    tests/01-rules.spec.ts:28:3 › TC-R4-1 R4 L = 4 ─────────────────────────────────────────────────
+    tests/01-rules.spec.ts:52:1 › TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L ──────────────────────────────
+    tests/04-g4-g6.spec.ts:141:1 › TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน ───────────────────────────
+    tests/04-g4-g6.spec.ts:176:1 › TC-G6-2 G6 สูตร Retry-After ─────────────────────────────────────
+    tests/04-g4-g6.spec.ts:199:1 › TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ ──────────
+    tests/04-g4-g6.spec.ts:239:1 › TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน ────────────────────────────────────
+    tests/05-g8-g12.spec.ts:165:1 › TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0 ───────────
+    tests/05-g8-g12.spec.ts:302:1 › TC-G11-1 G11 ไฟล์ CSV ──────────────────────────────────────────
+    tests/06-tel-sec-trn.spec.ts:160:1 › TC-TRN-1 split จาก SEED คำนวณซ้ำได้ ───────────────────────
+  47 passed (8.9m)
+done

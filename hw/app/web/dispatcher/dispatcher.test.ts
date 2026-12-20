@@ -9,7 +9,7 @@ import { q, tx } from '../lib/api/db';
 import { getPool } from '../lib/db';
 import { emitControl, getBus, type ItemEvent } from '../lib/bus';
 import {
-  ReplyStreamParser, acceptBatch, confPctFromTokens, parseUpstreams, startDispatcher, stopDispatcher,
+  ReplyStreamParser, acceptBatch, confPctFromTokens, parseAnswer, parseUpstreams, startDispatcher, stopDispatcher,
   setPaused,
 } from './index';
 
@@ -84,6 +84,17 @@ async function main() {
     ];
     assert.equal(confPctFromTokens(raw, toks), Math.floor(0.95 * 0.9 * 100));
     assert.equal(confPctFromTokens(raw, []), 0);
+  });
+  await test('TC-R4-5 parseAnswer เก็บ category ที่แปลงแล้ว (ตัวพิมพ์ใหญ่ ตัดช่องว่าง · นอก 11 หมวดเก็บตามจริง)', () => {
+    const mk = (cat: unknown) => JSON.stringify({ category: cat, intent: 'x', reply: 'hello' });
+    assert.equal(parseAnswer(mk('refund'), [])?.category, 'REFUND');
+    assert.equal(parseAnswer(mk('  Order \n'), [])?.category, 'ORDER');
+    assert.equal(parseAnswer(mk('REFUND'), [])?.category, 'REFUND');
+    assert.equal(parseAnswer(mk(' billing '), [])?.category, 'BILLING');
+    assert.equal(parseAnswer(mk('   '), [])?.category, '');
+    assert.equal(parseAnswer(mk(42), [])?.category, null);
+    assert.equal(parseAnswer('{"intent":"x","reply":"y"}', [])?.category, null);
+    assert.equal(parseAnswer('not json', []), null);
   });
   await test('X-Upstream หลายที่อยู่', () => {
     assert.deepEqual(parseUpstreams('172.20.0.6:8000, 172.20.0.5:8000'), ['172.20.0.6:8000', '172.20.0.5:8000']);

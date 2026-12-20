@@ -59,9 +59,14 @@ services:
       mock-ai-1:
         condition: service_healthy
     environment:
+      # NGINX ตรวจ Authorization: Bearer <AI_API_KEY> · ไม่มีหรือไม่ตรงตอบ 401 (DESIGN 5.1)
+      # entrypoint ของ image แทนค่าใน templates/api_key.conf.template แล้วเขียน /etc/nginx/api_key.conf
       AI_API_KEY: ${AI_API_KEY:-mock-ai-key}
+      NGINX_ENVSUBST_OUTPUT_DIR: /etc/nginx
+      NGINX_ENVSUBST_FILTER: ^AI_API_KEY$$
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/templates:/etc/nginx/templates:ro
       - ./logs:/var/log/hw
     healthcheck:
       test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null 2>&1 || exit 1"]
@@ -84,7 +89,7 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-triage}
       AI_MODE: ${AI_MODE:-mock}
       AI_BASE_URL: ${AI_BASE_URL:-http://nginx:8080}
-      AI_API_KEY: ${AI_API_KEY:-}
+      AI_API_KEY: ${AI_API_KEY:-mock-ai-key}
       ENABLE_TEST_API: ${ENABLE_TEST_API:-0}
       TEST_KEY: ${TEST_KEY:-}
       BUG_MODE: ${BUG_MODE:-0}

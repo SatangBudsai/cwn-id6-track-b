@@ -1,6 +1,6 @@
 // งานฐานข้อมูลของ API: รับชุด (G3 · G6) · อ่านรายการตามสิทธิ์ (G12) · แก้ผล (G8)
 import {
-  checkQueueCapacity, OVERRIDE_STATUSES, resultsScope,
+  checkQueueCapacity, normalizeCategory, OVERRIDE_STATUSES, resultsScope,
   type Principal, type RuleStatus,
 } from '../rules';
 import { emitControl } from '../bus';
@@ -88,7 +88,7 @@ function mapItem(r: any): ItemRow {
     seq: intOrNull(r.seq), attempts: Number(r.attempts ?? 0),
     upstream: r.upstream ?? null, request_id: r.request_id ?? null,
     ttft_ms: intOrNull(r.ttft_ms), error: r.error ?? null,
-    category: r.category ?? null, intent: r.intent ?? null,
+    category: normalizeCategory(r.category), intent: r.intent ?? null,
     conf_pct: intOrNull(r.conf_pct), reply_len: intOrNull(r.reply_len),
     submitted_at: iso(r.submitted_at) as string, picked_at: iso(r.picked_at) as string | null,
     finished_at: iso(r.finished_at) as string | null,

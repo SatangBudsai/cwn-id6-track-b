@@ -1,0 +1,683 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/plans/cwn6b/repo/hw/test/e2e/node_modules/.bin/playwright",
+      "test",
+      "--reporter=list,json",
+      "--output=../evidence/bughunt/raw-out-fixed",
+      "-g",
+      "TC-R1-2|TC-R1-4|TC-R1-5|TC-R4-1|TC-R4-5|TC-R4-6|TC-G6-1|TC-G6-2|TC-G6-3|TC-G6-4|TC-G9-1|TC-G11-1"
+    ],
+    "configFile": "/workspace/plans/cwn6b/repo/hw/test/e2e/playwright.config.ts",
+    "rootDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 240000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "",
+        "testDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "snapshotDir": "/workspace/plans/cwn6b/repo/hw/test/e2e/tests",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 240000,
+        "use": {
+          "baseURL": "http://127.0.0.1:3472",
+          "browserName": "chromium",
+          "headless": true,
+          "locale": "th-TH",
+          "timezoneId": "Asia/Bangkok",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "video": {
+            "mode": "on",
+            "size": {
+              "width": 1280,
+              "height": 720
+            }
+          },
+          "acceptDownloads": true,
+          "actionTimeout": 15000,
+          "navigationTimeout": 30000
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": ""
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-rules.spec.ts",
+      "file": "01-rules.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-R1-2 R1 เท่ากับเส้น 75",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:21.818Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/attachments/marks-86f36170decdc341d176fe1bc7f5e8db2ef70f20.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-2-R1-เท่ากับเส้น-75/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-98875cb1e20a1ee248ef",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-4 R1 หมวด CANCEL",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4463,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:26.496Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-4-R1-หมวด-CANCEL/attachments/marks-813a5e7958286f81d0293a8d8cf80dbe671a9bf7.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-4-R1-หมวด-CANCEL/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-d10811bf221f6ec0815e",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R1-5 R1 หมวด PAYMENT",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4526,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:30.972Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-5-R1-หมวด-PAYMENT/attachments/marks-62f268919bbc524ba47ef3e7a8f2b2176e878000.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R1-5-R1-หมวด-PAYMENT/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-57edd11013891ca1f6c5",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-1 R4 L = 4",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:35.508Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-1-R4-L-4/attachments/marks-4954405b3b458e6cdadbbdc1f857f55605802d4c.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-1-R4-L-4/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-724deffa667fc3a92d1d",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-5 หมวดตัวพิมพ์เล็ก",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4478,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:40.071Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/attachments/marks-73c20e10b54dde0a4ee20ce235ba70523765beb6.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-5-หมวดตัวพิมพ์เล็ก/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-584aa16fc18d64e37edb",
+          "file": "01-rules.spec.ts",
+          "line": 28,
+          "column": 3
+        },
+        {
+          "title": "TC-R4-6 ตัดช่องว่างหัวท้ายก่อนนับ L",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4545,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:44.557Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/attachments/marks-0f659377621da8af81abafd5b130434e5b7e6651.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/01-rules-TC-R4-6-ตัดช่องว่างหัวท้ายก่อนนับ-L/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "815c25df935e4e7c3de0-df8a1f7a16c9efae902d",
+          "file": "01-rules.spec.ts",
+          "line": 52,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "04-g4-g6.spec.ts",
+      "file": "04-g4-g6.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G6-1 G6 เพดาน 200 และด่วนไม่ถูกกัน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7117,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:49.128Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/attachments/marks-62383975432cb28071f8048b2670b63869f13360.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-1-G6-เพดาน-200-และด่วนไม่ถูกกัน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-b9ec1a4de932abc2d3b2",
+          "file": "04-g4-g6.spec.ts",
+          "line": 141,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-2 G6 สูตร Retry-After",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:56.252Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/attachments/marks-3c28d3b49081502807a865433ed48879efc1d95f.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-2-G6-สูตร-Retry-After/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-a8ab52ccf49fb0f9a279",
+          "file": "04-g4-g6.spec.ts",
+          "line": 176,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-3 G6 นับ PROCESSING ใน P และด่วนที่ค้างไม่ถูกนับ",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20873,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:19:59.063Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/attachments/marks-1cde2cc36b747729d9acdb496f51d0e1d35789e7.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-3-G6-นับ-PR-886e6-น-P-และด่วนที่ค้างไม่ถูกนับ/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-adf28a245b03c253243b",
+          "file": "04-g4-g6.spec.ts",
+          "line": 199,
+          "column": 1
+        },
+        {
+          "title": "TC-G6-4 G6 ส่ง 2 ชุดพร้อมกัน",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 7083,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:20:19.961Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/attachments/marks-08c93e2342773f1a95782f4f6a15847c02e95c15.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/04-g4-g6-TC-G6-4-G6-ส่ง-2-ชุดพร้อมกัน/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7336a7ca9b126c362efa-9f85d72e0a005f516c35",
+          "file": "04-g4-g6.spec.ts",
+          "line": 239,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "05-g8-g12.spec.ts",
+      "file": "05-g8-g12.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-G9-1 G9 อัตราปกติ 60.0 ไม่นับ INVALID และตัวหาร 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10773,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:20:27.081Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/attachments/marks-01989e2a28d0926848ecb4e0b6864af4f43023a2.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/05-g8-g12-TC-G9-1-G9-อัตรา-4ff2a--ไม่นับ-INVALID-และตัวหาร-0/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-869d7f8c7251690226cb",
+          "file": "05-g8-g12.spec.ts",
+          "line": 165,
+          "column": 1
+        },
+        {
+          "title": "TC-G11-1 G11 ไฟล์ CSV",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 15647,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-20T21:20:37.863Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "marks",
+                      "contentType": "application/json",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/attachments/marks-fba433c1f9e7cde8bbe1e1f58a92930c9047fbd3.json"
+                    },
+                    {
+                      "name": "video",
+                      "contentType": "video/webm",
+                      "path": "/workspace/plans/cwn6b/repo/hw/test/evidence/bughunt/raw-out-fixed/05-g8-g12-TC-G11-1-G11-ไฟล์-CSV/video.webm"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7ee7d2bfeed5a9b232e7-aceab113b89871984d47",
+          "file": "05-g8-g12.spec.ts",
+          "line": 302,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-20T21:19:20.110Z",
+    "duration": 93508.681,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

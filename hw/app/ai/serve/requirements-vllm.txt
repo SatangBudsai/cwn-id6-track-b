@@ -1,0 +1,6 @@
+# ai/serve · venv ของ vLLM (แยกจาก venv ของการเทรน · ดู ai/train/README.md หัวข้อ "ติดตั้ง")
+#   python3 -m venv ~/venv-vllm && ~/venv-vllm/bin/pip install -r requirements-vllm.txt
+#   แล้วเปิดด้วย VLLM_BIN=~/venv-vllm/bin/vllm ai/serve/cluster.sh up-c3
+# vllm 0.35.0 ล็อก torch==2.14.0 และ transformers>=5.16.1,<5.26.0 เอง (ตรวจจาก metadata บน PyPI 2026-12-21)
+# ยังไม่ได้ทดสอบบน GPU จริง · ถ้ารุ่นนี้ติดตั้งไม่ได้บน image ที่เช่า ให้ลอง vllm รุ่นล่าสุดแล้วบันทึกรุ่นที่ใช้ใน TEST.md
+vllm==0.35.0
