@@ -1,0 +1,4 @@
+# ค่า API key จริงและไฟล์ runtime ของ cluster.sh
+api_key.conf
+.secrets/
+.run/

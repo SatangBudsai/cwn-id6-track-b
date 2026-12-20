@@ -1,0 +1,16 @@
+# ทดสอบ ai/serve ในโหมด fake model (ไม่ใช้ GPU · ไม่เปิดพอร์ตออก host)
+#   COMPOSE_PROJECT_NAME=cwn6b-b10 docker compose -f ai/serve/test/docker-compose.test.yml run --rm serve-test
+#   COMPOSE_PROJECT_NAME=cwn6b-b10 docker compose -f ai/serve/test/docker-compose.test.yml down -v
+name: ${COMPOSE_PROJECT_NAME:-cwn6b-b10}
+services:
+  serve-test:
+    image: nginx:1.27-alpine
+    working_dir: /hw/app/ai/serve
+    volumes:
+      - ..:/hw/app/ai/serve:ro
+    environment:
+      FAKE_MODEL: "1"
+      FAKE_QUIET: "1"
+      RUN_DIR: /tmp/run
+      KEY_FILE: /tmp/secrets/api_key
+    entrypoint: ["sh", "-c", "apk add --no-cache -q bash curl python3 procps >/dev/null && exec bash test/fake_contract_test.sh"]

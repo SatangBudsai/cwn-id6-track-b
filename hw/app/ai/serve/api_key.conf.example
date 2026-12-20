@@ -1,0 +1,6 @@
+# ตัวอย่างไฟล์ /etc/nginx/api_key.conf (ไฟล์จริงสร้างโดย cluster.sh จาก AI_API_KEY · ห้าม commit)
+# include อยู่ในบล็อก server ของ nginx.conf · nginx_c1.conf · nginx_c2.conf และตั้งตัวแปร $key_ok
+set $key_ok 0;
+if ($http_authorization = "Bearer <AI_API_KEY>") {
+    set $key_ok 1;
+}

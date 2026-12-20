@@ -1,0 +1,10 @@
+# ai/train · ติดตั้งบนเครื่องที่เช่า (torch มากับ image CUDA แล้ว)
+# eval_val.py · check_outputs.py · common.py ใช้แค่ไลบรารีมาตรฐาน
+torch>=2.3
+transformers>=4.51
+peft>=0.13
+bitsandbytes>=0.43        # QLoRA (ไม่ต้องใช้ถ้า --method lora)
+accelerate>=0.34
+datasets>=2.20
+huggingface_hub>=0.24
+matplotlib>=3.8

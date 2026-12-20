@@ -1,0 +1,6 @@
+# ไฟล์ที่สร้างตอนรัน ไม่ต้อง commit
+.env
+logs/*.log
+web/node_modules/
+web/.next/
+__pycache__/

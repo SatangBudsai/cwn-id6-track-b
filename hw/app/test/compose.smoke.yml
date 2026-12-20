@@ -1,0 +1,6 @@
+# ใช้เฉพาะการทดสอบของ B12: ไม่เปิดพอร์ตบน host (ทดสอบผ่าน docker network) และใช้ .git จำลอง
+services:
+  web:
+    ports: !reset []
+    volumes: !override
+      - ./test/fixtures/git:/repo-git:ro

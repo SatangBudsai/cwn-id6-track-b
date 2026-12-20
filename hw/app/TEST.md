@@ -1,0 +1,82 @@
+# TEST.md · SupportTriage · hw-6b-lraogo (B12 รวมระบบและ smoke test)
+
+วันที่ทดสอบ: 2026-12-21 · Node v22.23.5 · Docker Compose v5.8.0 · project `cwn6b-b12` (ไม่เปิดพอร์ตบน host · ทดสอบผ่าน IP ของ container ใน docker network · `down -v` แล้ว)
+
+## สิ่งที่ B12 แก้เพื่อให้แต่ละบล็อกต่อกันได้
+- เพิ่ม `web/instrumentation.ts`: เรียก `ensureMigrated()` แล้วตามด้วย `startDispatcher()` (เฉพาะ runtime nodejs ถ้าล้มจะลองใหม่ทุก 2 วินาที) ถ้าไม่มีไฟล์นี้ทุกรายการจะค้างที่ QUEUED
+- `web/Dockerfile` stage run: เพิ่ม `COPY public` (ให้ `/logo.svg` ใช้ได้) และ `COPY db` (migrate.ts อ่าน `schema.sql` ตอนรัน)
+- ลบ `web/src/` ของ B01 เพราะไม่ถูกใช้แล้ว (Next.js ใช้ `web/app/` แทน)
+- `web/package.json`: เพิ่มสคริปต์ `npm test` (`node --test lib/rules.test.ts`)
+- `web/public/logo.svg` คัดลอกจาก B02 · `web/dispatcher/expected.json` คัดลอกจาก B13 (5 กรณี G4/G5/G6)
+- ไฟล์สำหรับทดสอบ: `test/smoke.mjs`, `test/compose.sh` (compose ของ project `cwn6b-b12` ใช้ `.env.example`), `test/compose.smoke.yml` (`ports: !reset []` และ mount `.git` จำลองจาก `test/fixtures/git`)
+
+## ผลที่รันจริง
+| ขั้น | คำสั่ง | ผล |
+|---|---|---|
+| ติดตั้ง | `cd web && npm ci` | ผ่าน |
+| build | `cd web && npm run build` | ผ่าน (25 เส้นทาง) |
+| unit test | `cd web && npm test` | ผ่าน **88/88** (13 suite, fail 0) |
+| เปิดระบบ | `test/compose.sh up -d --build` | ผ่าน ทั้ง 5 service healthy และ `/api/health` ตอบ `{"status":"ok"}` |
+| smoke | `node test/smoke.mjs --base http://<ip web>:3430 --compose test/compose.sh` | **PASS 17 · FAIL 0 · SKIP 0** |
+
+### smoke V1–V17 (ผลจริง)
+| รหัส | ผล | รายละเอียด |
+|---|---|---|
+| V1 | PASS | 5 service healthy · 4 บัญชีล็อกอินได้และไปหน้าที่ถูกต้อง · รหัสผิดได้ 401 และหน้าแสดง `login-error` · `build-stamp` มี STUDENT_TAG |
+| V2 | PASS | R1: TC-R1-1…5 ได้สถานะตรงทุกข้อ |
+| V3 | PASS | R2: TC-R2-1…3 |
+| V4 | PASS | R3: TC-R3-1…3 |
+| V5 | PASS | R4: TC-R4-1…4 |
+| V6 | PASS | G7: TC-PRI-1 ได้ ALERT · TC-PRI-2 ได้ INVALID |
+| V7 | PASS | G1/G2: 12 กรณี (1/29/30/31 บรรทัด, textarea ว่าง, 499/500/501 ตัว, มีบรรทัดว่าง, `a`, ส่วนนำ+500, `ก`×500) และชุดที่ถูกปฏิเสธไม่บันทึกแถวใดเลย |
+| V8 | PASS | G3: ด่วน 4 และ 5 รับ · 6 ได้ 422 และไม่บันทึก |
+| V9 | PASS | G4: ลำดับ `UUUUNUUUUNUUNNNNNNNN` ตรงกับ expected.json ของ B13 · seq 1..20 |
+| V10 | PASS | G5: fail2 ได้ OK ใน 3 ครั้ง · poison ได้ ERROR ใน 3 ครั้ง · ปกติได้ OK ใน 1 ครั้ง · ปุ่มส่งใหม่สร้างรายการใหม่และเก็บรายการเดิมไว้ |
+| V11 | PASS | G6: 199 รับ · ถึง 200 รับ · 201 ได้ 429 (`Retry-After` 60) · ด่วนรับ · P=200 ส่งเพิ่ม 8 ได้ 60 และ 9 ได้ 120 · telemetry pending=200 |
+| V12 | PASS | G8: เหตุผล 9 ตัวได้ 422 · 10 และ 11 ตัวรับ · staff/admin ได้ 403 · ไม่ล็อกอินได้ 401 · `original_status` คงเป็น WARN |
+| V13 | PASS | G9–G11: U1 OK 3 จาก 5 ได้ `60.0` ไม่แดง · U2 มีแต่ INVALID ได้ `NA`/none · `/api/report`, CSV และหน้า `/report` ตรงกัน (59.9/60.1 ตรวจใน unit test) |
+| V14 | PASS | G12: staff เห็นเฉพาะหน่วยงานตัวเอง · staff2 เปิด detail/stream/resubmit ของ U1 ได้ 403 ทั้งหมด · ไม่ล็อกอินได้ 401 |
+| V15 | PASS | 30 รายการเสร็จใน 2.8 วินาที · 2 upstream ได้ 15 และ 15 รายการ · nginx_access.log มี request_id ครบ 30/30 · SSE ได้ draft 12 ครั้ง ttft 204 ms |
+| V16 | PASS | config มี `proxy_next_upstream error timeout non_idempotent` และ `proxy_connect_timeout 2s` · `kill mock-ai-0` แล้วส่ง 20 รายการ ได้ OK ครบ 20 · X-Upstream มีหลายค่า 9 รายการ · telemetry แสดง down 1 ตัว |
+| V17 | PASS | สร้าง web ใหม่ด้วย BUG_MODE=1: `[[REFUND:75…]]` ได้ WARN · `help` ได้ OK · P+n=200 ได้ 429 · ค่าที่ไม่ใช่ขอบยังได้ผลถูก แล้วสร้างกลับเป็น BUG_MODE=0 |
+
+หมายเหตุ: รอบเต็มรอบแรกผ่าน 17/17 แต่ใน V16 รอบนั้นสั่ง `stop` ช้ากว่าที่รายการส่งเสร็จ จึงยังไม่ได้ทดสอบ failover จริง ผมเลยแก้ V16 ให้ `kill` ก่อนส่ง และตรวจว่ามี X-Upstream หลายค่าและมีตัวที่ down แล้วรันเฉพาะ V16 ใหม่ ผลผ่าน (ตามตาราง) แต่หลังแก้ V16 ยังไม่ได้รันครบทั้ง 17 ข้ออีกรอบ (รันครบแล้วในหัวข้อ [แก้ไขหลังรวมระบบ](#แก้ไขหลังรวมระบบ): 17/17)
+
+## สิ่งที่ยังไม่ได้รัน
+- ~~`npx tsx dispatcher/dispatcher.test.ts` (B06): B12 ไม่ได้รัน~~ → รันแล้วผ่าน 11/11 ดู [แก้ไขหลังรวมระบบ](#แก้ไขหลังรวมระบบ)
+- ฝั่ง AI ทั้งหมด (QLoRA train, vLLM บน 2 GPU, eval_hidden, loadgen, failover.py, dashboard) ยังไม่ได้รัน เพราะไม่มี GPU และห้ามเช่าเครื่อง (`train.py --smoke` และ fake_vllm ทดสอบไว้ในบล็อก B09/B10)
+- โหมด GPU ของเว็บ (`AI_MODE` ที่ไม่ใช่ mock) และการทดสอบผ่านเบราว์เซอร์จริง (Playwright) ยังไม่ได้รัน smoke ตรวจผ่าน API และ HTML ที่ render ฝั่ง server เท่านั้น
+- ~~การ build ใน container ยังได้คำเตือนว่า `next@15.1.6` มีช่องโหว่ (CVE-2025-66478)~~ → อัปเกรดเป็น `next@15.5.31` แล้ว ดู [แก้ไขหลังรวมระบบ](#แก้ไขหลังรวมระบบ)
+
+## แก้ไขหลังรวมระบบ
+
+วันที่ 2026-12-21 · project `cwn6b-fix` · ทดสอบในโครงจริงของ repository (`<repo>/hw/app`) ทุกผลด้านล่างรันจริง แล้ว `docker compose -p cwn6b-fix down -v` เรียบร้อย
+
+### สิ่งที่แก้
+| เรื่อง | แก้อะไร |
+|---|---|
+| ที่อยู่ `.git` | ตอนส่งงาน แอปอยู่ที่ `<repo>/hw/app` โฟลเดอร์ `.git` จึงอยู่ที่ **`../../.git`** ไม่ใช่ `../.git` แก้ค่าเริ่มต้นของ `GIT_DIR_HOST` ใน `docker-compose.yml` (`${GIT_DIR_HOST:-../../.git}`) และใน `.env.example` (`GIT_DIR_HOST=../../.git`) · ถ้าใช้ `../.git` ตามเดิม Docker จะสร้างโฟลเดอร์ว่าง `hw/.git` ขึ้นมาเอง ทำให้ `build-stamp` แสดง `unknown` · (TEST.md ฉบับ B12 ไม่ได้ระบุ `../.git` ไว้ตรง ๆ แต่ทดสอบด้วย `.git` จำลองจาก `test/fixtures/git` เท่านั้น จึงไม่เคยตรวจที่อยู่จริง) |
+| npm audit | `next` 15.1.6 → **15.5.31** (major 15 เดิม ไม่ใช้ `--force`) · `next@15.5.31` ยังล็อก `postcss@8.4.31` ที่มีช่องโหว่ระดับ high ไว้ จึงเพิ่ม `"overrides": {"postcss": "8.5.35"}` ใน `web/package.json` · ผล `npm audit` = **found 0 vulnerabilities** (ก่อนแก้: 1 critical + 2 high จาก next · postcss · sharp) |
+| ไฟล์ที่ไม่ต้อง commit | เพิ่ม `.gitignore` (`.env` · `logs/*.log` · `web/node_modules/` · `web/.next/` · `__pycache__/`) และ `logs/.gitkeep` เพื่อให้ clone มีโฟลเดอร์ `logs/` อยู่แล้ว |
+
+ไม่ได้แก้โค้ดของแอป เพราะทุกข้อด้านล่างผ่านโดยไม่พบบั๊ก และไม่ได้เปลี่ยนกติกาธุรกิจหรือชุดทดสอบ
+
+### ผลที่รันจริง
+| ขั้น | คำสั่ง | ผล |
+|---|---|---|
+| build | `cd web && npm run build` (next 15.5.31) | ผ่าน |
+| unit test | `cd web && npm test` | ผ่าน **88/88** |
+| npm audit | `cd web && npm audit` | **0 vulnerabilities** |
+| โครง repository จริง | `git init` ที่ `_tmp_b/src` · คัดลอกแอปไป `hw/app` (ไม่เอา `node_modules` `.next` `logs/*.log`) · commit · `git clone` ไป `_tmp_b/clone` | commit ของ clone `525cca1` |
+| เปิดระบบ | ใน `clone/hw/app`: `cp .env.example .env` · `COMPOSE_PROJECT_NAME=cwn6b-fix WEB_PORT=3479 docker compose up -d --build` (ไม่แก้ไฟล์ใด) | 5 service healthy ใน 81 วินาที · `GET /api/health` → **200** `{"status":"ok"}` |
+| build-stamp | `curl /login` | `data-student-tag="hw-6b-lraogo"` · `data-ai-mode="mock"` · `data-commit="525cca1"` = `git rev-parse --short HEAD` ของ clone ✔ |
+| git status ของ clone | `git status --short --ignored` · `find . -name .git` | ไม่มีไฟล์ที่ไม่ได้ track · มีเฉพาะ `.env` และ `logs/*.log` ที่ถูก ignore · ไม่มีโฟลเดอร์ `.git` แปลกปลอม (มีเฉพาะ `.git` ของ clone) |
+| next ใน image | `docker exec cwn6b-fix-web-1 …next/package.json` | 15.5.31 |
+| dispatcher test (B06) | หยุด `web` ชั่วคราว (ไม่ให้มี Dispatcher 2 ตัวแย่งงานกัน) แล้วรัน `npx tsx dispatcher/dispatcher.test.ts` ใน `node:22-alpine` บน network `cwn6b-fix_default` (`DATABASE_URL=…@db:5432/triage` · `AI_BASE_URL=http://nginx:8080` · `NGINX_LOG` = `logs` ของ clone) แล้วเปิด `web` คืน | **11/11 passed** (B13-1 G4 `UUUUNUUUUNUUNNNNNNNN` · B13-4 G5 · G6 P ≤ 200 · ชุด 30 รายการ 1.1 วินาที · pause · กู้ PROCESSING) |
+| smoke ครบชุด (หลังแก้ V16 ของ B12) | `node test/smoke.mjs --base http://127.0.0.1:3479 --compose <docker compose -p cwn6b-fix ใน clone>` | **PASS 17 · FAIL 0 · SKIP 0** (41 วินาที) |
+| V16 ตามสเปกตรง ๆ | `docker compose stop mock-ai-1` → รอ 10 วินาที → reset → staff1 ส่ง 20 รายการ | **OK 20/20 ไม่มี ERROR** ภายใน 3.8 วินาที · attempts = 1 ทุกรายการ · X-Upstream: 12 รายการตรงไป mock-ai-0 · 8 รายการ `172.19.0.3:8000, 172.19.0.4:8000` (nginx ย้ายไป upstream ที่ยังอยู่) · telemetry: mock-ai-1 `down` count 0 · mock-ai-0 `up` count 20 |
+
+smoke รอบนี้: V1 5 service healthy + 4 บัญชี · V2–V6 ตรงตาม TEST-DATA · V7 12 กรณี · V8 · V9 `UUUUNUUUUNUUNNNNNNNN` · V10 fail2 OK/3 poison ERROR/3 · V11 201 → 429 (60) · V12 · V13 · V14 · V15 30 รายการ 2.8 วินาที upstream 14/16 nginx log 30/30 · V16 (`kill mock-ai-0`) 20/20 OK · V17 BUG_MODE=1 จับได้ 3 ข้อแล้วสร้างกลับเป็น 0
+
+### เก็บกวาด
+`docker compose -p cwn6b-fix down -v` (ลบ container · volume · network และ image `cwn6b-fix-*`) · ลบ `/workspace/plans/_tmp_b` · ลบ `web/node_modules` · `web/.next` · `__pycache__` ในโฟลเดอร์แอป

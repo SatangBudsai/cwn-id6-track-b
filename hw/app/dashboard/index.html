@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><title>Live Training Dashboard · hw-6b-lraogo</title>
+<style>
+  :root { --bg:#0f1115; --panel:#181b22; --line:#2a2f3a; --fg:#e6e8ee; --mute:#9aa3b2; --a:#4f8cff; --b:#f2a33a; --ok:#3fb950; --bad:#f85149; }
+  * { box-sizing:border-box; margin:0; }
+  body { width:1280px; height:720px; overflow:hidden; background:var(--bg); color:var(--fg); font:14px/1.35 system-ui,sans-serif; }
+  header { height:40px; display:flex; align-items:center; gap:22px; padding:0 14px; border-bottom:1px solid var(--line); font-size:14px; }
+  header b { font-size:16px; } header .k { color:var(--mute); } #clock { margin-left:auto; font:600 18px ui-monospace,monospace; }
+  main { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:8px; padding:8px; height:680px; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:10px 12px; overflow:hidden; display:flex; flex-direction:column; }
+  h2 { font-size:13px; font-weight:600; color:var(--mute); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px; }
+  #vast { flex:1; min-height:0; display:flex; align-items:center; justify-content:center; }
+  #vast img { max-width:100%; max-height:100%; object-fit:contain; } .note { color:var(--mute); font-size:12px; }
+  .gpu { margin:10px 0 14px; } .gpu .row { display:flex; justify-content:space-between; margin-bottom:4px; }
+  .bar { height:16px; background:#0b0d11; border:1px solid var(--line); border-radius:3px; overflow:hidden; margin-bottom:6px; }
+  .bar i { display:block; height:100%; background:var(--a); } .bar.mem i { background:var(--b); }
+  svg { flex:1; min-height:0; width:100%; } .legend span { margin-right:14px; font-size:12px; }
+  .ev { margin-bottom:12px; } .big { font:600 26px ui-monospace,monospace; } .err0 { color:var(--ok); } .err1 { color:var(--bad); }
+  table { border-collapse:collapse; font-size:12px; } td { padding:1px 10px 1px 0; color:var(--mute); }
+</style></head>
+<body>
+<header><b>Live Training Dashboard</b><span><span class="k">tag</span> <span id="tag">-</span></span>
+  <span><span class="k">nonce</span> <span id="nonce">-</span></span><span><span class="k">evidence</span> <span id="sha">-</span></span>
+  <span><span class="k">phase</span> <b id="phase">-</b></span><span id="clock">--:--:-- UTC</span></header>
+<main>
+  <section><h2>1 · Vast.ai Instances</h2><div id="vast"><span class="note">ยังไม่มีภาพ (capture.py)</span></div><div class="note" id="vastAge"></div></section>
+  <section><h2>2 · nvidia-smi</h2><div id="gpus"><span class="note">ไม่มีข้อมูล GPU</span></div></section>
+  <section><h2>3 · Train / Val</h2>
+    <div class="legend"><span style="color:var(--a)">■ train loss</span><span style="color:var(--b)">● val loss</span><span id="vm"></span></div>
+    <svg id="chart" viewBox="0 0 600 270" preserveAspectRatio="none"></svg></section>
+  <section><h2>4 · Eval progress</h2><div id="eval"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+let skew = 0;
+function tick() { const d = new Date(Date.now() + skew); $("clock").textContent = `${d.getUTCFullYear()}-${pad(d.getUTCMonth()+1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())} UTC`; }
+setInterval(tick, 250); tick();
+function chart(train, val) {
+  const W = 600, H = 270, L = 40, B = 20, pts = train.filter(p => p.loss != null), vs = val.filter(p => p.loss != null);
+  if (!pts.length && !vs.length) { $("chart").innerHTML = `<text x="10" y="20" fill="#9aa3b2">ยังไม่มี train-log.csv</text>`; return; }
+  const all = pts.concat(vs), xs = all.map(p => p.step), ys = all.map(p => p.loss);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs, x0 + 1), y0 = 0, y1 = Math.max(...ys) * 1.05 || 1;
+  const X = v => L + (v - x0) / (x1 - x0) * (W - L - 5), Y = v => 5 + (1 - (v - y0) / (y1 - y0)) * (H - B - 5);
+  let s = `<line x1="${L}" y1="${H-B}" x2="${W}" y2="${H-B}" stroke="#2a2f3a"/><line x1="${L}" y1="5" x2="${L}" y2="${H-B}" stroke="#2a2f3a"/>`;
+  for (const f of [0, .5, 1]) s += `<text x="2" y="${Y(y1*f)+4}" fill="#9aa3b2" font-size="11">${(y1*f).toFixed(2)}</text>`;
+  s += `<text x="${L}" y="${H-4}" fill="#9aa3b2" font-size="11">step ${x0}</text><text x="${W-80}" y="${H-4}" fill="#9aa3b2" font-size="11">step ${x1}</text>`;
+  if (pts.length) s += `<polyline fill="none" stroke="#4f8cff" stroke-width="1.5" points="${pts.map(p => `${X(p.step)},${Y(p.loss)}`).join(" ")}"/>`;
+  for (const p of vs) s += `<circle cx="${X(p.step)}" cy="${Y(p.loss)}" r="4" fill="#f2a33a"/>`;
+  $("chart").innerHTML = s;
+  const last = val.filter(p => p.metric != null).pop();
+  $("vm").textContent = last ? `val_metric (macro-F1) ล่าสุด ${last.metric.toFixed(4)} · epoch ${last.epoch}` : "";
+}
+function evalPanel(e) {
+  const names = { "baseline_predictions.jsonl": "Baseline", "predictions.jsonl": "Trained" };
+  let h = "";
+  for (const [f, label] of Object.entries(names)) {
+    const d = (e.files || {})[f] || { done: 0, errors: 0, per_upstream: {} }, tot = e.total || 0;
+    const pct = tot ? Math.min(100, d.done / tot * 100) : 0;
+    h += `<div class="ev"><div class="row" style="display:flex;justify-content:space-between"><span>${label} <span class="note">${f}</span></span>
+      <span class="big">${d.done} / ${tot || "?"}</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+      <span class="${d.errors ? "err1" : "err0"}">errors ${d.errors}</span>
+      <table>${Object.entries(d.per_upstream).map(([u, n]) => `<tr><td>${u}</td><td>${n}</td></tr>`).join("")}</table></div>`;
+  }
+  $("eval").innerHTML = h;
+}
+async function poll() {
+  try {
+    const t0 = Date.now(), s = await (await fetch("/api/state", { cache: "no-store" })).json();
+    skew = s.server_utc * 1000 - (t0 + Date.now()) / 2;
+    $("tag").textContent = s.tag; $("nonce").textContent = s.nonce; $("sha").textContent = s.evidence_sha; $("phase").textContent = s.phase;
+    $("gpus").innerHTML = s.gpu.length ? s.gpu.map(g => `<div class="gpu"><div class="row"><b>GPU ${g.index}</b><span class="note">${g.name}</span></div>
+      <div class="row"><span>util</span><span>${g.util}%</span></div><div class="bar"><i style="width:${g.util}%"></i></div>
+      <div class="row"><span>memory</span><span>${g.mem_used} / ${g.mem_total} MiB</span></div><div class="bar mem"><i style="width:${g.mem_total ? g.mem_used / g.mem_total * 100 : 0}%"></i></div></div>`).join("")
+      : `<span class="note">ไม่มีข้อมูล GPU</span>`;
+    chart(s.train.train || [], s.train.val || []); evalPanel(s.eval || {});
+    if (s.vast_mtime) { $("vast").innerHTML = `<img src="/static/vast_latest.jpg?t=${s.vast_mtime}">`;
+      $("vastAge").textContent = `ภาพเมื่อ ${Math.round(Date.now() / 1000 - s.vast_mtime)} วินาทีก่อน`; }
+  } catch (e) { }
+}
+setInterval(poll, 2000); poll();
+</script></body></html>
