@@ -7,11 +7,11 @@
       "title": "โครง Docker Compose และ Next.js",
       "size": "S",
       "depends_on": [],
-      "skill": "cyolo",
+      "skill": "yolo",
       "difficulty": 2,
       "output": "docker-compose.yml",
       "done": "docker compose config ผ่าน และมี service web db nginx mock-ai-0 mock-ai-1 ครบ",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง docker-compose.yml · .env.example (ค่าตาม DESIGN หัวข้อ 7 ส่วนที่ 1) · web/Dockerfile · web/package.json (Next.js App Router + TypeScript + pg ล็อกรุ่นด้วย package-lock.json) · หน้าเปล่าพอร์ต 3430 · /api/health ที่ต่อฐานข้อมูลจริง · healthcheck ทุก service · mount .git แบบอ่านอย่างเดียวตาม DESIGN 6.9 · ห้ามใส่ key หรือรหัสผ่านจริงในไฟล์ใด อ่านจาก environment เท่านั้น",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง docker-compose.yml · .env.example (ค่าตาม DESIGN หัวข้อ 7 ส่วนที่ 1) · web/Dockerfile · web/package.json (Next.js App Router + TypeScript + pg ล็อกรุ่นด้วย package-lock.json) · หน้าเปล่าพอร์ต 3430 · /api/health ที่ต่อฐานข้อมูลจริง · healthcheck ทุก service · mount .git แบบอ่านอย่างเดียวตาม DESIGN 6.9 · ห้ามใส่ key หรือรหัสผ่านจริงในไฟล์ใด อ่านจาก environment เท่านั้น · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 1200
     },
     {
@@ -19,12 +19,13 @@
       "title": "โลโก้",
       "size": "S",
       "depends_on": [],
-      "skill": "image",
-      "difficulty": 1,
-      "output": "web/public/logo.png",
-      "done": "PNG สี่เหลี่ยมจัตุรัส อ่านออกที่ 32 px ไม่มีตัวอักษร",
-      "detail": "โลโก้แบนเรียบ 2 สี ไม่มีตัวอักษร: กล่องข้อความ 3 กล่องที่ถูกจัดเรียงเป็นชั้น ห้ามใช้เครื่องหมายการค้าของยี่ห้อจริง",
-      "timeout": 1200
+      "skill": "best_of",
+      "difficulty": 2,
+      "output": "web/public/logo.svg",
+      "done": "SVG ไฟล์เดียวที่ถูกต้องตาม XML viewBox จัตุรัส 2 สี อ่านออกที่ 32 px ไม่มีตัวอักษรและไม่มีลิงก์ภายนอก",
+      "detail": "โลโก้แบนเรียบ 2 สี ไม่มีตัวอักษร: กล่องข้อความ 3 กล่องที่ถูกจัดเรียงเป็นชั้น ห้ามใช้เครื่องหมายการค้าของยี่ห้อจริง · ตอบเป็นโค้ด SVG ล้วน ไม่มี code fence ไม่มีคำอธิบาย",
+      "timeout": 1200,
+      "n": 2
     },
     {
       "id": "B03",
@@ -33,11 +34,11 @@
       "depends_on": [
         "B01"
       ],
-      "skill": "cyolo",
+      "skill": "yolo",
       "difficulty": 2,
       "output": "web/db/schema.sql",
       "done": "รันซ้ำ 2 ครั้งบนฐานข้อมูลเปล่าและฐานข้อมูลเดิมไม่ error และมี 4 บัญชีเมื่อ AI_MODE=mock",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง web/db/schema.sql ตาม ER หัวข้อ 2 (index สำหรับ status+urgent+submitted_at และ unit+submitted_at) · web/db/migrate.ts รันตอนเริ่มเว็บ · seed 4 บัญชีด้วยรหัสผ่านที่ hash แล้ว เฉพาะ AI_MODE=mock · web/lib/db.ts (pool ใน globalThis)",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง web/db/schema.sql ตาม ER หัวข้อ 2 (index สำหรับ status+urgent+submitted_at และ unit+submitted_at) · web/db/migrate.ts รันตอนเริ่มเว็บ · seed 4 บัญชีด้วยรหัสผ่านที่ hash แล้ว เฉพาะ AI_MODE=mock · web/lib/db.ts (pool ใน globalThis) · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 2400
     },
     {
@@ -47,14 +48,12 @@
       "depends_on": [
         "B01"
       ],
-      "skill": "review",
+      "skill": "yolo",
       "difficulty": 3,
       "output": "web/lib/rules.ts",
       "done": "unit test ครบทุกแถวของ TEST-DATA.md ผ่านทั้งหมด และ BUG_MODE=1 ทำให้ผิดเฉพาะ 3 จุดใน BUGS-SECRET.md",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · และ /workspace/plans/cwn6b/spec/TEST-DATA.md /workspace/plans/cwn6b/spec/BUGS-SECRET.md · เขียน web/lib/rules.ts เป็นฟังก์ชันบริสุทธิ์: R1–R4 · G7 · ตรวจ G1 G2 G3 · เลือกกลุ่มของ G4 จาก urgent_streak · Retry-After ของ G6 · ความยาวเหตุผล G8 · อัตราปกติ G9 และสีแดง G10 คิดด้วยจำนวนเต็ม · วันตาม Asia/Bangkok · CSV G11 · ตารางสิทธิ์ G12 · web/lib/rules.test.ts ใช้ node:test",
-      "timeout": 2400,
-      "worker": "yolo",
-      "max_rounds": 2
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · และ /workspace/plans/cwn6b/spec/TEST-DATA.md /workspace/plans/cwn6b/spec/BUGS-SECRET.md · เขียน web/lib/rules.ts เป็นฟังก์ชันบริสุทธิ์: R1–R4 · G7 · ตรวจ G1 G2 G3 · เลือกกลุ่มของ G4 จาก urgent_streak · Retry-After ของ G6 · ความยาวเหตุผล G8 · อัตราปกติ G9 และสีแดง G10 คิดด้วยจำนวนเต็ม · วันตาม Asia/Bangkok · CSV G11 · ตารางสิทธิ์ G12 · web/lib/rules.test.ts ใช้ node:test · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
+      "timeout": 2400
     },
     {
       "id": "B05",
@@ -63,11 +62,11 @@
       "depends_on": [
         "B01"
       ],
-      "skill": "cyolo",
+      "skill": "yolo",
       "difficulty": 2,
       "output": "nginx/nginx.conf",
       "done": "curl ผ่าน nginx ได้ header X-Upstream และ X-Request-Id ล็อกตรงรูปแบบ hw และหยุด mock-ai-1 แล้วคำขอถัดไปยังได้ 200",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง nginx/nginx.conf (least_conn · max_fails=1 fail_timeout=10s · proxy_next_upstream error timeout non_idempotent · proxy_connect_timeout 2s · log_format hw · ตรวจ API key) และ mock-ai/ ตาม DESIGN หัวข้อ 5 และ 7 ส่วนที่ 3: poison · fail2 อ่านจาก X-Attempt · MOCK_DELAY_MS · สตรีม SSE รูปแบบ OpenAI พร้อม logprobs ที่คำนวณกลับแล้วได้ conf_pct ตรงกับส่วนนำทุกค่า 0–100 · reply เป็น x ทีละ 10 ตัวห่าง 100 ms · proxy_buffering off",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง nginx/nginx.conf (least_conn · max_fails=1 fail_timeout=10s · proxy_next_upstream error timeout non_idempotent · proxy_connect_timeout 2s · log_format hw · ตรวจ API key) และ mock-ai/ ตาม DESIGN หัวข้อ 5 และ 7 ส่วนที่ 3: poison · fail2 อ่านจาก X-Attempt · MOCK_DELAY_MS · สตรีม SSE รูปแบบ OpenAI พร้อม logprobs ที่คำนวณกลับแล้วได้ conf_pct ตรงกับส่วนนำทุกค่า 0–100 · reply เป็น x ทีละ 10 ตัวห่าง 100 ms · proxy_buffering off · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 1200
     },
     {
@@ -77,16 +76,17 @@
       "depends_on": [
         "B03",
         "B04",
-        "B05"
+        "B05",
+        "B13"
       ],
       "skill": "review",
       "difficulty": 3,
       "output": "web/dispatcher/index.ts",
       "done": "ทดสอบกับฐานข้อมูลและ mock จริง: ลำดับ ด4 ป1 ด4 ป1 ด2 ป8 · fail2 ได้ attempts 3 · poison ได้ ERROR attempts 3 · ส่งพร้อมกันหลายชุดแล้ว P ไม่เกิน 200",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · ทำ DESIGN หัวข้อ 6 ทั้งหมด: รับชุดใน transaction พร้อม advisory lock · หยิบงานโดยล็อก dispatcher_state · ส่งพร้อมกัน 16 ตัว · ลองซ้ำ 3 ครั้ง timeout 60 วินาที · กู้รายการ PROCESSING ตอนเปิดใหม่ · upstream_stats จาก X-Upstream ที่อาจมีหลายที่อยู่ · pause/resume/reset · อ่านสตรีม · แยกค่า reply ทีละ chunk · คิด conf_pct จาก logprobs ของค่า category · ส่ง chunk ผ่าน EventEmitter ใน globalThis",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · ทำ DESIGN หัวข้อ 6 ทั้งหมด: รับชุดใน transaction พร้อม advisory lock · หยิบงานโดยล็อก dispatcher_state · ส่งพร้อมกัน 16 ตัว · ลองซ้ำ 3 ครั้ง timeout 60 วินาที · กู้รายการ PROCESSING ตอนเปิดใหม่ · upstream_stats จาก X-Upstream ที่อาจมีหลายที่อยู่ · pause/resume/reset · อ่านสตรีม · แยกค่า reply ทีละ chunk · คิด conf_pct จาก logprobs ของค่า category · ส่ง chunk ผ่าน EventEmitter ใน globalThis · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · ใช้ค่าคาดหวังจากผลของ B13 ใน test ของ Dispatcher ถ้าเห็นว่าค่าใดขัดกับ DESIGN ให้รายงานพร้อมเหตุผล ห้ามแก้ให้ตรงเงียบ ๆ",
       "timeout": 3600,
       "worker": "yolo",
-      "max_rounds": 2
+      "max_rounds": 3
     },
     {
       "id": "B07",
@@ -100,7 +100,7 @@
       "difficulty": 3,
       "output": "web/app/api/submit/route.ts",
       "done": "ทุกเส้นทางตรวจสิทธิ์ที่ server: ไม่ล็อกอินได้ 401 บทบาทผิดได้ 403 และ staff2 อ่านรายการของ U1 ไม่ได้",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง API: auth login/logout · submit (422 · 429 พร้อม Retry-After) · items · resubmit · override · report และ report.csv · telemetry · test/reset และ test/dispatcher (เปิดเมื่อ ENABLE_TEST_API=1 และ X-Test-Key ตรง) · items/[id]/stream แบบ SSE ตาม DESIGN 5.3 ตรวจสิทธิ์ก่อนเปิดสตรีม · เรียกกติกาจาก web/lib/rules.ts เท่านั้น ไม่เขียนตัวเลขกติกาซ้ำ",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง API: auth login/logout · submit (422 · 429 พร้อม Retry-After) · items · resubmit · override · report และ report.csv · telemetry · test/reset และ test/dispatcher (เปิดเมื่อ ENABLE_TEST_API=1 และ X-Test-Key ตรง) · items/[id]/stream แบบ SSE ตาม DESIGN 5.3 ตรวจสิทธิ์ก่อนเปิดสตรีม · เรียกกติกาจาก web/lib/rules.ts เท่านั้น ไม่เขียนตัวเลขกติกาซ้ำ · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 3600
     },
     {
@@ -108,14 +108,13 @@
       "title": "หน้าเว็บทุกหน้า",
       "size": "L",
       "depends_on": [
-        "B02",
         "B07"
       ],
       "skill": "yolo",
       "difficulty": 3,
       "output": "web/app/results/page.tsx",
       "done": "data-testid และ data-* ครบทุกตัวใน DESIGN หัวข้อ 7 ส่วนที่ 4 และหน้า /results แสดง 300 แถวได้",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง /login /submit /results /report /telemetry /results/[id] (reply-draft · data-ttft-ms ต่อ SSE) และ build-stamp ทุกหน้า · ภาษาไทย · สถานะมีคำกำกับทุกครั้ง · ใช้ได้ที่จอกว้าง 390 px · /results อัปเดตเองทุก 1 วินาที · แสดงข้อความเต็ม หมวด เจตนา ความมั่นใจ · หลังแก้ผลแสดงสถานะเดิม ผู้แก้ เวลา เหตุผล",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้าง /login /submit /results /report /telemetry /results/[id] (reply-draft · data-ttft-ms ต่อ SSE) และ build-stamp ทุกหน้า · ภาษาไทย · สถานะมีคำกำกับทุกครั้ง · ใช้ได้ที่จอกว้าง 390 px · /results อัปเดตเองทุก 1 วินาที · แสดงข้อความเต็ม หมวด เจตนา ความมั่นใจ · หลังแก้ผลแสดงสถานะเดิม ผู้แก้ เวลา เหตุผล · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · โลโก้อยู่ที่ /logo.svg (บล็อก B12 จะวางไฟล์ให้) ต้องไม่พังถ้ายังไม่มีไฟล์",
       "timeout": 3600
     },
     {
@@ -129,10 +128,10 @@
       "difficulty": 3,
       "output": "ai/train/train.py",
       "done": "โหมด --smoke กับข้อมูลชุดเล็กสร้างไฟล์ครบและตรง schema ทุกช่อง ทุกบรรทัดมี tag ที่ถูก",
-      "detail": "อ่าน /workspace/plans/cwn6b/spec/PROBLEM.md หัวข้อ 2 3 6 และ /workspace/plans/cwn6b/spec/README_hw.md หัวข้อ 'รูปแบบของไฟล์ผล' · สร้าง ai/train/prepare_data.py train.py eval_val.py · SEED คิดจาก NONCE · เขียน split.json train-config.json train-log.csv (ทุก optimizer step) val-log.csv (ทุก epoch) model-card.json curves.png DATA-CARD.md · หยุดเองก่อนครบ 55 นาที · เลือกแถวตามสูตร random.Random(SEED) · ห้ามใช้แถวที่ i mod 10 = 9 · คำตอบเป้าหมาย JSON category intent reply (response 300 ตัวอักษรแรก) · system prompt มี 11 หมวดและ 27 เจตนา บันทึกที่ prompt.md · ใช้ warmup_steps ไม่ใช้ warmup_ratio",
+      "detail": "อ่าน /workspace/plans/cwn6b/spec/PROBLEM.md หัวข้อ 2 3 6 และ /workspace/plans/cwn6b/spec/README_hw.md หัวข้อ 'รูปแบบของไฟล์ผล' · สร้าง ai/train/prepare_data.py train.py eval_val.py · SEED คิดจาก NONCE · เขียน split.json train-config.json train-log.csv (ทุก optimizer step) val-log.csv (ทุก epoch) model-card.json curves.png DATA-CARD.md · หยุดเองก่อนครบ 55 นาที · เลือกแถวตามสูตร random.Random(SEED) · ห้ามใช้แถวที่ i mod 10 = 9 · คำตอบเป้าหมาย JSON category intent reply (response 300 ตัวอักษรแรก) · system prompt มี 11 หมวดและ 27 เจตนา บันทึกที่ prompt.md · ใช้ warmup_steps ไม่ใช้ warmup_ratio · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 3600,
       "worker": "yolo",
-      "max_rounds": 2
+      "max_rounds": 3
     },
     {
       "id": "B10",
@@ -141,11 +140,11 @@
       "depends_on": [
         "B01"
       ],
-      "skill": "cyolo",
+      "skill": "yolo",
       "difficulty": 3,
       "output": "ai/serve/cluster.sh",
       "done": "bash -n ผ่าน · nginx -t ผ่านทั้ง 3 ไฟล์ · server ในโหมด fake model ตอบตรง contract",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้างสคริปต์เปิด vLLM พอร์ต 8001 (GPU 0) และ 8002 (GPU 1) พร้อม adapter ชื่อ triage และโมเดลตั้งต้นชื่อ base · nginx_c1.conf nginx_c2.conf nginx.conf (c3) · cluster.sh มีคำสั่ง up-c1 up-c2 up-c3 stop-gpu1 down และรอจนพร้อม · ตั้ง CUDA_VISIBLE_DEVICES ต่อกลุ่ม · API key อยู่ในไฟล์แยกที่ include",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · สร้างสคริปต์เปิด vLLM พอร์ต 8001 (GPU 0) และ 8002 (GPU 1) พร้อม adapter ชื่อ triage และโมเดลตั้งต้นชื่อ base · nginx_c1.conf nginx_c2.conf nginx.conf (c3) · cluster.sh มีคำสั่ง up-c1 up-c2 up-c3 stop-gpu1 down และรอจนพร้อม · ตั้ง CUDA_VISIBLE_DEVICES ต่อกลุ่ม · API key อยู่ในไฟล์แยกที่ include · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 2400
     },
     {
@@ -160,23 +159,36 @@
       "difficulty": 3,
       "output": "ai/loadgen/loadgen.py",
       "done": "รันกับ mock แล้ว summary.json คำนวณซ้ำจาก loadgen_raw.jsonl ได้ตรง และนิยาม percentile ผ่านตัวอย่าง 20 ค่าในโจทย์",
-      "detail": "อ่าน /workspace/plans/cwn6b/spec/README_hw.md หัวข้อ 'การวัดคุณภาพบนชุดวัดผลลับ' 'การวัด Serving' และ 'ระบบหลักฐาน' ทั้งหมด · สร้าง ai/eval/eval_hidden.py (ลำดับ ORDER · พร้อมกัน 4 · ไม่ส่งซ้ำ) · ai/loadgen/loadgen.py (c1 c2 c3 ตามกติกาหยุด) · ai/loadgen/failover.py · ai/loadgen/summarize.py · dashboard/ (4 ช่องตามขั้นที่ 4) · dashboard/capture.py จับภาพทุก 20 วินาทีพร้อมเบลออีเมล ยอดเงิน และ key",
+      "detail": "อ่าน /workspace/plans/cwn6b/spec/README_hw.md หัวข้อ 'การวัดคุณภาพบนชุดวัดผลลับ' 'การวัด Serving' และ 'ระบบหลักฐาน' ทั้งหมด · สร้าง ai/eval/eval_hidden.py (ลำดับ ORDER · พร้อมกัน 4 · ไม่ส่งซ้ำ) · ai/loadgen/loadgen.py (c1 c2 c3 ตามกติกาหยุด) · ai/loadgen/failover.py · ai/loadgen/summarize.py · dashboard/ (4 ช่องตามขั้นที่ 4) · dashboard/capture.py จับภาพทุก 20 วินาทีพร้อมเบลออีเมล ยอดเงิน และ key · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน",
       "timeout": 2400
+    },
+    {
+      "id": "B13",
+      "title": "ค่าคาดหวังของ Dispatcher",
+      "size": "S",
+      "depends_on": [],
+      "skill": "debate",
+      "difficulty": 3,
+      "output": "web/dispatcher/expected.json",
+      "timeout": 1200,
+      "done": "JSON ล้วน มีครบ 5 กรณี ทุกกรณีมี input expected และ reason ที่อ้างรหัส BR หรือหัวข้อ DESIGN",
+      "detail": "อ่าน /workspace/plans/cwn6b/spec/REQUIREMENTS.md /workspace/plans/cwn6b/spec/DESIGN.md หัวข้อ 6 และ /workspace/plans/cwn6b/spec/TEST-DATA.md · คำนวณด้วยมือทีละขั้น ห้ามเดา: (1) ลำดับหยิบงานเมื่อค้างด่วน 4 ปกติ 1 ด่วน 4 ปกติ 1 ด่วน 2 ปกติ 8 ตามตัวอย่างใน TEST-DATA (2) ลำดับเมื่อมีด่วนอย่างเดียว 7 รายการ (3) ลำดับเมื่อ urgent_streak=4 ค้างมาจากรอบก่อนแล้วมีปกติเข้ามา 1 (4) attempts และสถานะสุดท้ายของ fail2 และ poison (5) รับหรือปฏิเสธเมื่อ P+n เท่ากับ 199 200 201 พร้อม Retry-After · โครง JSON: {\"cases\":[{\"id\",\"input\",\"expected\",\"reason\"}]} · ผู้ตัดสินต้องใส่ JSON ฉบับเต็มที่ถูกในช่อง answer"
     },
     {
       "id": "B12",
       "title": "รวมระบบและ smoke test",
       "size": "M",
       "depends_on": [
+        "B02",
         "B06",
         "B08",
         "B11"
       ],
-      "skill": "cyolo",
+      "skill": "yolo",
       "difficulty": 3,
       "output": "TEST.md",
       "done": "npm ci และ npm run build ผ่าน · unit test ผ่านทั้งหมด · สคริปต์ smoke ตรวจ V1–V17 มีครบ และ TEST.md บันทึกผลจริงรวมข้อที่ไม่ผ่าน",
-      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · แก้จุดที่แต่ละบล็อกต่อกันไม่ลงตัว · เขียน test/smoke.mjs ที่ไล่ V1–V17 ตาม DESIGN หัวข้อ 7 ส่วนที่ 5 · รันสิ่งที่รันได้ใน container แล้วบันทึกผลจริงใน TEST.md ข้อที่ยังไม่ได้รันให้เขียนว่ายังไม่ได้รัน",
+      "detail": "อ่านก่อนเริ่ม: /workspace/plans/cwn6b/spec/DESIGN.md และ /workspace/plans/cwn6b/spec/REQUIREMENTS.md · แก้จุดที่แต่ละบล็อกต่อกันไม่ลงตัว · เขียน test/smoke.mjs ที่ไล่ V1–V17 ตาม DESIGN หัวข้อ 7 ส่วนที่ 5 · รันสิ่งที่รันได้ใน container แล้วบันทึกผลจริงใน TEST.md ข้อที่ยังไม่ได้รันให้เขียนว่ายังไม่ได้รัน · สภาพแวดล้อม: docker ใน container นี้ใช้ทดสอบได้ ให้ตั้ง COMPOSE_PROJECT_NAME=cwn6b-<รหัสบล็อก> ไม่เปิดพอร์ตชนบล็อกอื่น (ทดสอบผ่าน docker network หรือพอร์ตสุ่ม) และ down -v เฉพาะ project ของตัวเองเมื่อทดสอบเสร็จ ห้ามแตะ container อื่น · ห้ามรัน git commit/push · ห้ามเช่าเครื่องหรือเรียกบริการที่เสียเงิน · คัดลอก SVG จากผลของ B02 ไปที่ web/public/logo.svg และ JSON จากผลของ B13 ไปที่ web/dispatcher/expected.json (ตัด code fence ถ้ามี)",
       "timeout": 2400,
       "exclusive": true
     }
