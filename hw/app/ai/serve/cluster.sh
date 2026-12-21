@@ -318,13 +318,16 @@ for e in events[:-1]:
     o = json.loads(e)
     if o.get("usage"): usage = o["usage"]
     for c in o.get("choices", []):
-        text += c.get("delta", {}).get("content") or ""
-        lps += (c.get("logprobs") or {}).get("content") or []
+        piece = c.get("delta", {}).get("content") or ""
+        text += piece
+        # vLLM 0.35 ส่ง logprob ของ token หยุด (<|im_end|>) มาในก้อนสุดท้ายที่ content ว่าง · นับเฉพาะก้อนที่มีข้อความ (แบบเดียวกับ dispatcher ของเว็บ)
+        if piece:
+            lps += (c.get("logprobs") or {}).get("content") or []
 ans = json.loads(text)
 assert list(ans) == ["category", "intent", "reply"], f"keys {list(ans)}"
 assert usage and usage["completion_tokens"] >= 2, "usage.completion_tokens"
 assert "".join(x["token"] for x in lps) == text, "logprob tokens must rebuild raw.text"
-i = text.index('"category": "') + len('"category": "'); j = i + len(ans["category"])
+i = re.search(r'"category"\s*:\s*"', text).end(); j = i + len(ans["category"])  # JSON ของ triage ไม่มีช่องว่างหลัง :
 pos, s = 0, 0.0
 for x in lps:
     if pos < j and pos + len(x["token"]) > i: s += x["logprob"]

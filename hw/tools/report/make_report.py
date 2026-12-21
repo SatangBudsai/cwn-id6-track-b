@@ -178,7 +178,7 @@ def plt_setup():
     import matplotlib.pyplot as plt
     from matplotlib import font_manager as fm
     have = {f.name for f in fm.fontManager.ttflist}
-    prefer = ["Noto Sans Thai", "Sarabun", "Garuda", "Loma", "Waree", "Laksaman", "Umpush", "Tlwg Typo"]
+    prefer = ["Noto Sans Thai", "Sarabun", "Garuda", "Loma", "Waree", "Laksaman", "Umpush", "Tlwg Typo", "Leelawadee UI", "Leelawadee", "Tahoma"]  # Linux · Windows
     fonts = [f for f in prefer if f in have]
     if not fonts:
         print("คำเตือน: ไม่พบฟอนต์ไทย (Garuda/Loma/Noto Sans Thai/Sarabun) · ตัวอักษรไทยในกราฟจะไม่แสดง", file=sys.stderr)

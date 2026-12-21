@@ -1,0 +1,1 @@
+{"model": "trained", "total": 200, "done": 200, "errors": 0, "per_upstream": {"127.0.0.1:8001": 99, "127.0.0.1:8002": 101}}

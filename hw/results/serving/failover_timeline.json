@@ -1,0 +1,13 @@
+{
+  "tag": "hw-6b-lraogo",
+  "t0_utc": "2026-12-21T08:59:16.335Z",
+  "stop_utc": "2026-12-21T08:59:46.490Z",
+  "restart_utc": null,
+  "stopped_upstreams": [
+    "127.0.0.1:8002"
+  ],
+  "n_users": 64,
+  "run": 1,
+  "duration_s": 90.0,
+  "stop_at_s": 30.0
+}

@@ -1,0 +1,23 @@
+{
+  "tag": "hw-6b-lraogo",
+  "n_val": 800,
+  "base_url": "http://127.0.0.1:8080",
+  "finished_utc": "2026-12-21T08:23:03.313Z",
+  "baseline": {
+    "M": 800,
+    "macro_f1_category": 0.912,
+    "acc_intent": 83.8,
+    "json_valid_pct": 100.0,
+    "macro_f1_category_raw": 0.9123013193257848,
+    "errors": 0
+  },
+  "trained": {
+    "M": 800,
+    "macro_f1_category": 0.993,
+    "acc_intent": 97.8,
+    "json_valid_pct": 100.0,
+    "macro_f1_category_raw": 0.9934641995726097,
+    "errors": 0
+  },
+  "delta_macro_f1": 0.081
+}

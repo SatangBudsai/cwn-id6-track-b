@@ -1,0 +1,30 @@
+{
+  "tag": "hw-6b-lraogo",
+  "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+  "train_seconds": 1065,
+  "best_epoch": 0.212,
+  "files": [
+    {
+      "name": "adapter.tar.gz",
+      "sha256": "d799ae95568f55d3f6631ac117df78953e408c648752d13a1e1cf835c6544c7e",
+      "bytes": 122375368
+    }
+  ],
+  "selected_checkpoint": "step-106",
+  "method": "lora",
+  "seed": 330301749,
+  "lora_rank": 16,
+  "best_step": 106,
+  "best_val_metric": 0.993,
+  "best_val_loss": 0.601787,
+  "val_metric": "macro_f1_category",
+  "train_loop_seconds": 1034,
+  "started_utc": "2026-12-21T05:36:22.881Z",
+  "finished_utc": "2026-12-21T05:54:08.319Z",
+  "stopped_early": "time_limit (15.15 นาที)",
+  "smoke": false,
+  "serve": {
+    "adapter_dir": "results/train/weights/adapter",
+    "vllm_lora_name": "triage"
+  }
+}

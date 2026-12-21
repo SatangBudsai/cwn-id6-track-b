@@ -171,9 +171,10 @@ import hashlib, json, random, sys
 nonce = sys.argv[1]; split = json.load(open(sys.argv[2]))
 seed = int(hashlib.sha256(nonce.encode()).hexdigest()[:8], 16)
 pool_t = [i for i in range(26872) if i % 10 <= 7]; pool_v = [i for i in range(26872) if i % 10 == 8]
-rng = random.Random(seed)
-t = sorted(rng.sample(pool_t, 8000)); v = sorted(rng.sample(pool_v, 800))
-st, sv = split.get('train', []), split.get('validation', split.get('val', []))
+# PROBLEM: train = sorted(random.Random(SEED).sample(...)) · val = sorted(random.Random(SEED).sample(...)) · สุ่มใหม่แยกกัน
+t = sorted(random.Random(seed).sample(pool_t, 8000)); v = sorted(random.Random(seed).sample(pool_v, 800))
+ids = lambda xs: [int(x['id']) if isinstance(x, dict) else int(x) for x in xs]  # split.json เก็บ {id, sha256}
+st, sv = ids(split.get('train', [])), ids(split.get('validation', split.get('val', [])))
 print(json.dumps({'seed': seed, 'train_eq': st == t, 'val_eq': sv == v, 'n_train': len(st), 'n_val': len(sv),
   'mod9': sum(1 for i in st + sv if i % 10 == 9), 'overlap': len(set(st) & set(sv))}))`;
     const res = JSON.parse(execFileSync('python3', ['-I', '-c', py, nonce, splitFile], { encoding: 'utf8' }));

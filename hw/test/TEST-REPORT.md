@@ -2,15 +2,15 @@
 
 > **ข้อสรุป (อ่านจบใน 1 นาที):** รัน 59 Test Case ครบ · **ผ่าน 58 · ไม่ผ่าน 1** · Test Case ขั้นต่ำของโจทย์ผ่าน 18/18 · Exit Criteria ผ่านครบ 7/7 ตามเกณฑ์ในแผน
 > **TC-R4-5 ผ่านแล้ว (แก้ที่ต้นทางครบ):** `parseAnswer()` ใน `web/dispatcher/index.ts` แปลง `category` ด้วย `normalizeCategory()` ก่อนบันทึก จึงเก็บ · แสดง (`row-category` · `item-category`) · อ่านกลับจาก API เป็นค่าเดียวกัน (`REFUND`) · ผลต่างของ TC-R4-5 เหลือ 0 ค่า (เดิม 3 ค่า → รอบ D 1 ค่า)
-> **ยังเหลือ 1 ข้อที่ไม่ผ่านและไม่ใช่บั๊กของเว็บ:** **TC-TRN-1 (แผนผิด)** · ยังไม่ผ่านเพราะรอผลระยะ M/C (ไม่มี `NONCE` และ `hw/results/train/split.json`) · ไม่แก้ค่าที่คาด
+> **รอบ F (2026-12-21 หลังระยะ M/C):** TC-TRN-1 ผ่านแล้ว → **ผ่านครบ 59/59** · ตอนรันพบว่าสคริปต์ตรวจผิด 2 จุด (สคริปต์ผิด): อ่าน `split.json` เป็นตัวเลขล้วนแต่ไฟล์จริงเก็บ `{id, sha256}` และใช้ RNG ตัวเดียวสุ่มต่อกันทั้ง train และ val ขณะที่โจทย์ใช้ `random.Random(SEED)` ใหม่แยกกัน · แก้สคริปต์ให้ตรงโจทย์โดยไม่แก้ค่าที่คาด · ผลดิบ `e2e/runs/results-F-TRN.json` · รันบน Windows กับเว็บโหมดจำลอง project `supporttriage-mock` พอร์ต 3472
 
 ## 1. สรุป
 
 | รายการ | ผลรอบ E (ล่าสุด) | รอบ D (แก้ครึ่งเดียว) | รอบ C (ก่อนแก้) |
 |---|---|---|---|
 | Test Case ในแผน · รันแล้ว | **59 · 59 (100%)** · ไม่ได้รัน 0 | 59 · 59 | 59 · 59 |
-| ผ่าน | **58** | 57 | 57 |
-| ไม่ผ่าน | **1** · เว็บผิด 0 · แผนผิด 1 (TC-TRN-1) · สคริปต์ผิด 0 | 2 · เว็บผิด 1 (TC-R4-5) · แผนผิด 1 | 2 · เหมือนกัน |
+| ผ่าน | **59** (รอบ F: TC-TRN-1) | 57 | 57 |
+| ไม่ผ่าน | **0** (รอบ F) · รอบ E: แผนผิด 1 (TC-TRN-1) | 2 · เว็บผิด 1 (TC-R4-5) · แผนผิด 1 | 2 · เหมือนกัน |
 | ค่าที่ไม่ตรงของ TC-R4-5 | **0 ค่า** (ผ่าน) | 1 ค่า (`row-category`) | 3 ค่า (`data-status` · `data-original-status` · `row-category`) |
 | Test Case ขั้นต่ำของโจทย์ (18 ข้อ) | **18 / 18** | 18 / 18 | 18 / 18 |
 | Exit Criteria (หัวข้อ 4) | **7 / 7** | 7 / 7 | 7 / 7 |
@@ -87,9 +87,12 @@
 | TC-TEL-2 | Failover เมื่อ upstream ดับ | ผ่าน | 35.6 | [GIF](../evidence/gif/TC-TEL-2.gif) 784 KB · 19.5 s |  |
 | TC-ENV-1 | เปิดระบบ 3 คำสั่ง และ build-stamp | ผ่าน | 28.9 | [GIF](../evidence/gif/TC-ENV-1.gif) 918 KB · 19.5 s |  |
 | TC-SEC-1 | key · ความลับ · config ฝั่ง GPU | ผ่าน | 10.0 | [GIF](../evidence/gif/TC-SEC-1.gif) 892 KB · 18.7 s |  |
-| TC-TRN-1 | split จาก SEED คำนวณซ้ำได้ | **ไม่ผ่าน** | 3.3 | [GIF](../evidence/gif/TC-TRN-1.gif) 230 KB · 3.8 s | NONCE (env NONCE หรือ hw/NONCE): ได้ "ไม่มี" คาด "มี" · hw/results/train/split.json: ได้ "ไม่มี" คาด "มี" |
+| TC-TRN-1 | split จาก SEED คำนวณซ้ำได้ | ผ่าน (รอบ F) | 3.7 | [GIF](../evidence/gif/TC-TRN-1.gif) 195 KB · 4.0 s | รอบ F หลังมีผลระยะ M/C: train 8000 · val 800 ตรงกับที่คำนวณซ้ำจาก SEED · รอบ E ไม่ผ่านเพราะยังไม่มี NONCE และ split.json |
 
 ## 3. ข้อที่ไม่ผ่านและสาเหตุ
+
+> รอบ F: ไม่มีข้อที่ไม่ผ่านแล้ว · ตารางด้านล่างเก็บไว้เป็นประวัติของรอบ E · TC-TRN-1 ผ่านในรอบ F หลังแก้สคริปต์ (อ่าน id จาก `{id, sha256}` · สุ่ม train และ val ด้วย `random.Random(SEED)` แยกกันตามโจทย์)
+
 
 | รหัส | สาเหตุ | หลักฐาน | ผลกระทบ / สิ่งที่ควรทำ |
 |---|---|---|---|
@@ -188,4 +191,5 @@
 | หลักฐาน | GIF 1 ไฟล์ต่อ 1 Test Case ใน [`hw/evidence/gif/`](../evidence/gif/) · ผลดิบของรอบ A B C D E ใน `e2e/runs/` (`results-*.json` · `run*.log`) |
 | รอบ D | ทดสอบซ้ำหลังแก้ TC-R4-5 · yolo1 (Claude Sonnet 5.5) · เว็บจาก working tree ที่แก้แล้ว (ยังไม่ commit · build-stamp ยังแสดง `b8f7bb1`) · `BUG_MODE=0` · ผลดิบ `e2e/runs/results-D.json` |
 | รอบ E | ทดสอบซ้ำหลังแก้ต้นทางของ TC-R4-5 (`parseAnswer` · `mapItem`) · yolo1 (Claude Sonnet 5.5 · run `cwn6b-fix3`) · เว็บจาก working tree ที่แก้แล้ว (ยังไม่ commit · build-stamp ยังแสดง `b8f7bb1`) · `BUG_MODE=0` · ผลดิบ `e2e/runs/results-E.json` · 58 ผ่าน 1 ไม่ผ่าน (TC-TRN-1 แผนผิด) |
+| รอบ F | รัน TC-TRN-1 ซ้ำหลังมีผลระยะ M/C (`NONCE=lraogo0tk7ae` · `hw/results/train/split.json` จากเครื่อง GPU) · แก้สคริปต์ตรวจ split 2 จุด · Windows + Chromium headless shell 1255 · เว็บโหมดจำลองพอร์ต 3472 · ผ่าน |
 | หมายเหตุ unit test | `node --test lib/rules.test.ts` 89/89 ผ่านจริงในรอบ E · test ใหม่ของ `parseAnswer` อยู่ใน `web/dispatcher/dispatcher.test.ts` ซึ่งต้องรันกับ PostgreSQL + nginx + mock-ai ครบ (`npx tsx dispatcher/dispatcher.test.ts` ใน `web/`) **ยังไม่ได้รันแยก** (เครื่องนี้ไม่มี `tsx`/`node_modules` ในโฟลเดอร์ `web`) · พฤติกรรมเดียวกันถูกตรวจแล้วผ่านเว็บจริงด้วย TC-R4-5 (mock-ai ส่ง `refund` → เก็บและแสดง `REFUND`) และ `next build` (type check) ผ่าน |
