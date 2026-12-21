@@ -1,0 +1,6 @@
+instance_id,label,item_type,description,period_start_utc,period_end_utc,amount_usd
+67060903,hw-6b-lraogo,gpu,5.707 hours at $0.320/hour,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,1.8260
+67060903,hw-6b-lraogo,disk,5.985 hours at $0.096/hour,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.5760
+67060903,hw-6b-lraogo,bwd,13.5 GB Downloaded at $0.016/GB,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.2110
+67060903,hw-6b-lraogo,bwu,0.3 GB Uploaded at $0.016/GB,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,0.0050
+67060903,hw-6b-lraogo,total,Instance 67060903 Charges - 1 day,2026-12-21T00:00:00Z,2026-12-21T00:00:00Z,2.6180
