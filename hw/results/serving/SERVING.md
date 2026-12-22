@@ -67,9 +67,9 @@
 
 | แบบ | จำนวน upstream (replica) | process ต่อ GPU / MAX_BATCH | `--max-num-seqs` | `max_fails` | `fail_timeout` | การกระจายงาน | upstream |
 |---|--:|---|--:|--:|--:|---|---|
-| แบบที่ 1 (c1) | 1 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | ⚠️ ไม่มีใน `serve_settings.json` | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` |
-| แบบที่ 2 (c2) | 1 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | ⚠️ ไม่มีใน `serve_settings.json` | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` |
-| แบบที่ 3 (c3) | 2 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | ⚠️ ไม่มีใน `serve_settings.json` | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` `127.0.0.1:8002` |
+| แบบที่ 1 (c1) | 1 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | **1** | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` |
+| แบบที่ 2 (c2) | 1 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | **256** | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` |
+| แบบที่ 3 (c3) | 2 | 1 replica ต่อ GPU (vLLM · แทร็ก B ไม่มี `MAX_BATCH`) | **256** | 1 | 30s | least_conn · tries 2 | `127.0.0.1:8001` `127.0.0.1:8002` |
 
 อ่านค่า `max_fails` · `fail_timeout` · upstream จาก `nginx.conf` / `nginx_c1.conf` / `nginx_c2.conf` ที่ commit ไว้ · `--max-num-seqs` อ่านจาก `results/serving/serve_settings.json` (ดู `hw/tools/report/README.md`)
 
@@ -92,7 +92,7 @@
 
 อ่านจากตัวเลขของ `loadgen` เท่านั้น (ไม่ได้วัดการใช้ GPU ภายใน) · ตัวเลขทุกค่าด้านล่างอ้างจากตารางหัวข้อ 2
 
-- **แบบที่ 1 (c1)**: ความจุ 2 (ที่ N = 2: TTFT p95 1,519 ms · speed p5 63.52 tps · throughput 0.75 คำขอ/วินาที) · throughput สูงสุด 0.75 คำขอ/วินาที (N = 1) และขั้นสุดท้าย N = 8 ได้ 0.73 · ล้มที่ N = 4: TTFT p95 4,418 ms > 2,000 → **คอขวดคือคิวรอเริ่มตอบ**: ความเร็วสตรีมต่อคำขอยังผ่าน แต่ chunk แรกมาช้าเพราะต้องรอที่นั่งของ replica
+- **แบบที่ 1 (c1)**: ความจุ 2 (ที่ N = 2: TTFT p95 1,519 ms · speed p5 63.52 tps · throughput 0.75 คำขอ/วินาที) · throughput สูงสุด 0.75 คำขอ/วินาที (N = 1) และขั้นสุดท้าย N = 8 ได้ 0.73 · ล้มที่ N = 4: TTFT p95 4,418 ms > 2,000 → **คอขวดคือคิวรอเริ่มตอบ**: ความเร็วสตรีมต่อคำขอยังผ่าน แต่ chunk แรกมาช้าเพราะต้องรอที่นั่งของ replica (`--max-num-seqs` = 1)
 - **แบบที่ 2 (c2)**: ความจุ 64 (ที่ N = 64: TTFT p95 263 ms · speed p5 24.84 tps · throughput 20.12 คำขอ/วินาที) · throughput สูงสุด 22.33 คำขอ/วินาที (N = 256) และขั้นสุดท้าย N = 256 ได้ 22.33 · ล้มที่ N = 128: speed p5 13.38 < 15 tps → **คอขวดคือความเร็วถอดรหัสต่อคำขอ**: batch ใหญ่ขึ้นทำให้แต่ละคำขอได้ token/วินาทีน้อยลง (GPU อิ่มตัวที่การคำนวณ)
 - **แบบที่ 3 (c3)**: ความจุ 128 (ที่ N = 128: TTFT p95 375 ms · speed p5 25.85 tps · throughput 41.42 คำขอ/วินาที) · throughput สูงสุด 44.77 คำขอ/วินาที (N = 512) และขั้นสุดท้าย N = 512 ได้ 44.77 · ล้มที่ N = 256: speed p5 13.86 < 15 tps → **คอขวดคือความเร็วถอดรหัสต่อคำขอ**: batch ใหญ่ขึ้นทำให้แต่ละคำขอได้ token/วินาทีน้อยลง (GPU อิ่มตัวที่การคำนวณ)
 

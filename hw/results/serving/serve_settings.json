@@ -1,0 +1,6 @@
+{
+  "_source": "ค่าที่ตั้งจริง อ่านจากบรรทัด 'เปิด replica GPU <g> พอร์ต <port> (... max-num-seqs <n> ...)' ใน ~/hw-run/nohup-load.out และ ~/hw-run/logs/cluster_*.log ของ instance 67060903",
+  "c1": {"max_num_seqs": 1},
+  "c2": {"max_num_seqs": 256},
+  "c3": {"max_num_seqs": 256}
+}
